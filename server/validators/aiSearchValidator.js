@@ -1,0 +1,78 @@
+﻿// Allowed values mirror the team's Dish schema (server/models/Dish.js).
+const SPICE_LEVELS = ["mild", "medium", "spicy", "extra-spicy"];
+
+const MAX_QUERY_LENGTH = 300;
+
+// Validates the user's raw craving text.
+const validateSearchInput = (body = {}) => {
+  const q = body.query;
+  if (typeof q !== "string") return { error: "query is required and must be a string" };
+  const query = q.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  if (!query) return { error: "query must not be empty" };
+  if (query.length > MAX_QUERY_LENGTH) return { error: `query must be at most ${MAX_QUERY_LENGTH} characters` };
+  return { query };
+};
+
+const cleanStrings = (v, max = 8) =>
+  Array.isArray(v)
+    ? [...new Set(
+        v.filter((s) => typeof s === "string")
+          .map((s) => s.toLowerCase().replace(/[^a-z0-9 \-]/g, "").replace(/\s+/g, " ").trim())
+          .filter((s) => s.length >= 2 && s.length <= 40)
+      )].slice(0, max)
+    : [];
+
+const cleanPhrase = (v) => (typeof v === "string" ? cleanStrings([v], 1)[0] || null : null);
+
+const cleanNumber = (v, min, max) => {
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+  return Number.isFinite(n) && n >= min && n <= max ? n : null;
+};
+
+// Turns UNTRUSTED AI output into a safe, fixed-shape filter object.
+// Anything unknown is dropped; throws if the input is not a JSON object at all.
+//   mainDish : the dish/food type asked for (REQUIRED to match in search)
+//   extras   : other food words (ingredient, taste, style) - used to rank, not to exclude
+const sanitizeFilters = (raw) => {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("AI response is not a JSON object");
+
+  let minPrice = cleanNumber(raw.minPrice, 0, 1_000_000);
+  let maxPrice = cleanNumber(raw.maxPrice, 0, 1_000_000);
+  if (minPrice !== null && maxPrice !== null && minPrice > maxPrice) [minPrice, maxPrice] = [maxPrice, minPrice];
+
+  return {
+    isFoodRelated: raw.isFoodRelated === true, // anything but a real `true` counts as "not food"
+    mainDish: cleanPhrase(raw.mainDish),
+    extras: cleanStrings(raw.extras),
+    cuisine: cleanPhrase(raw.cuisine),
+    // The Dish schema has no dietary field, so these are matched as text (tags/description).
+    dietaryPreferences: cleanStrings(raw.dietaryPreferences, 4),
+    spiceLevel: cleanStrings(raw.spiceLevel).filter((s) => SPICE_LEVELS.includes(s)),
+    minPrice,
+    maxPrice,
+    minRating: cleanNumber(raw.minRating, 0, 5),
+  };
+};
+
+// Food gate helper: true if there is at least something concrete to search for.
+// Prevents "no filters" from returning the whole menu.
+const hasSearchableFilters = (f) =>
+  !!(f.mainDish || f.extras.length || f.cuisine || f.dietaryPreferences.length || f.spiceLevel.length ||
+     f.minPrice !== null || f.maxPrice !== null || f.minRating !== null);
+
+// Normal form of a craving, used as the Alias cache key.
+const normalizePhrase = (q) =>
+  String(q).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+
+// Sanitises the tags Gemini writes for a dish (open-ended, but still cleaned and capped).
+const sanitizeDishTags = (raw) => {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("AI response is not a JSON object");
+  const tags = cleanStrings(raw.tags, 12);
+  if (!tags.length) throw new Error("AI returned no tags");
+  return { tags, ingredients: cleanStrings(raw.ingredients, 10), synonyms: cleanStrings(raw.synonyms, 8) };
+};
+
+module.exports = {
+  validateSearchInput, sanitizeFilters, hasSearchableFilters, normalizePhrase, sanitizeDishTags,
+  cleanStrings, MAX_QUERY_LENGTH, SPICE_LEVELS,
+};
