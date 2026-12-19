@@ -3,8 +3,18 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import { Routes, Route } from 'react-router-dom'
+import { ROLES } from './context/AuthContext'
+import Navbar from './pages/auth/Navbar'
+import ProtectedRoute from './pages/auth/ProtectedRoute'
+import Login from './pages/auth/Login'
+import Register from './pages/auth/Register'
+import Profile from './pages/auth/Profile'
+import RoleDashboard from './pages/auth/RoleDashboard'
+import CravingSearch from './pages/ai/CravingSearch'
 
-function App() {
+// The original Vite starter page, unchanged, now served at "/"
+function Home() {
   const [count, setCount] = useState(0)
 
   return (
@@ -115,6 +125,31 @@ function App() {
 
       <div className="ticks"></div>
       <section id="spacer"></section>
+    </>
+  )
+}
+
+const dashboard = (role, title, endpoint) => (
+  <ProtectedRoute roles={[role]}>
+    <RoleDashboard title={title} endpoint={endpoint} />
+  </ProtectedRoute>
+)
+
+function App() {
+  return (
+    <>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        {/* Ayaan: AI Craving Search + Auth & RBAC */}
+        <Route path="/ai" element={<CravingSearch />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/account/me" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/account/user" element={dashboard(ROLES.USER, 'Registered User Dashboard', '/auth/access/user')} />
+        <Route path="/account/restaurant" element={dashboard(ROLES.RESTAURANT, 'Restaurant Dashboard', '/auth/access/restaurant')} />
+        <Route path="/account/admin" element={dashboard(ROLES.ADMIN, 'Admin Dashboard', '/auth/access/admin')} />
+      </Routes>
     </>
   )
 }

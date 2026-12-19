@@ -2,6 +2,7 @@ const dns = require('dns');
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
 const User = require('./models/User');
@@ -23,11 +24,12 @@ async function seedDatabase() {
     Collection.deleteMany({})
   ]);
 
-  // 1. Fake Users (Ayaan will wire up real hashed passwords in Auth)
+  // 1. Fake Users (passwords are bcrypt-hashed so these accounts can log in; password is still 'password123')
+  const hashedPassword = await bcrypt.hash('password123', 10);
   const [normalUser, ownerUser, adminUser] = await User.create([
-    { name: 'Test Foodie', email: 'foodie@dishdive.com', password: 'password123', role: 'user' },
-    { name: 'Test Owner', email: 'owner@dishdive.com', password: 'password123', role: 'owner' },
-    { name: 'Test Admin', email: 'admin@dishdive.com', password: 'password123', role: 'admin' }
+    { name: 'Test Foodie', email: 'foodie@dishdive.com', password: hashedPassword, role: 'user' },
+    { name: 'Test Owner', email: 'owner@dishdive.com', password: hashedPassword, role: 'owner' },
+    { name: 'Test Admin', email: 'admin@dishdive.com', password: hashedPassword, role: 'admin' }
   ]);
 
   // 2. Fake Restaurants

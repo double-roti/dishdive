@@ -10,6 +10,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Ayaan: Auth & RBAC and AI Craving Search
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/ai-search', require('./routes/aiRoutes'));
+
 // test link to prove the backend works
 app.get('/api/test', (req, res) => {
     res.json({ message: 'DishDive Backend is working!' });
