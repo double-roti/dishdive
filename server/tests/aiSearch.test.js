@@ -1,0 +1,365 @@
+﻿const { test, before, after, beforeEach, mock } = require("node:test");
+const assert = require("node:assert/strict");
+const h = require("./helpers");
+const { app, request } = h;
+const gemini = require("../services/geminiService");
+const { sanitizeFilters, hasSearchableFilters, normalizePhrase } = require("../validators/aiSearchValidator");
+const { buildMongoFilter, requiredTerms } = require("../services/dishSearchService");
+const { tagDish, tagUntaggedDishes } = require("../services/tagService");
+const AppError = require("../utils/AppError");
+
+const base = { isFoodRelated: true, mainDish: null, extras: [], cuisine: null, dietaryPreferences: [], spiceLevel: [], minPrice: null, maxPrice: null, minRating: null };
+let restaurantId;
+
+before(h.connect);
+after(h.disconnect);
+beforeEach(async () => {
+  mock.restoreAll();
+  gemini.setClientForTests(undefined);
+  await h.reset();
+  const owner = await h.User.create({ name: "Seed", email: "seed@example.com", password: "x", role: "owner" });
+  restaurantId = (await h.Restaurant.create({ owner: owner._id, name: "Test Kitchen", location: "F-7" }))._id;
+  const d = { restaurant: restaurantId, cuisine: "desi", category: "Breakfast" };
+  await h.Dish.insertMany([
+    { ...d, name: "Spicy Cheese Pizza", description: "hot and cheesy", price: 900, avgRating: 4.5, tags: ["spicy", "cheesy", "vegetarian"], spiceLevel: "spicy", category: "Pizza" },
+    { ...d, name: "Creamy Pasta", description: "alfredo cream sauce", price: 800, avgRating: 4.2, tags: ["creamy", "vegetarian"], spiceLevel: "mild", category: "Pasta" },
+    { ...d, name: "Pricey Cheese Platter", description: "cheesy", price: 2500, avgRating: 4.9, tags: ["cheesy"], category: "Platter" },
+    { ...d, name: "Hidden Dish", description: "cheesy", price: 100, avgRating: 5, tags: ["cheesy"], isAvailable: false },
+    { ...d, name: "Paratha Omelette", description: "crispy paratha folded with a masala omelette", price: 250, avgRating: 4.0, tags: ["breakfast"] },
+    { ...d, name: "Egg Paratha", description: "paratha with fried egg", price: 200, avgRating: 4.6, tags: ["breakfast"] },
+    { ...d, name: "Boiled Egg", description: "two hard boiled eggs", price: 80, avgRating: 4.9, tags: ["breakfast", "egg"] },
+    { ...d, name: "Naan", description: "fresh tandoori bread", price: 50, avgRating: 4.4, tags: ["bread"], category: "Bread" },
+    { ...d, name: "Egg Anda Burger", description: "burger with a fried egg", price: 400, avgRating: 4.1, tags: ["burger"], category: "Burger" },
+  ]);
+});
+
+const stub = (f) => (mock.restoreAll(), mock.method(gemini, "interpretCraving", async () => ({ ...base, ...f })));
+const search = (body) => request(app).post("/api/ai-search").send(body);
+const names = (res) => res.body.dishes.map((x) => x.name);
+
+// ---------------------------------------------------------------- basic flow
+test("1. valid craving returns interpreted filters + DB dishes", async () => {
+  stub({ mainDish: "pasta", extras: ["creamy"] });
+  const res = await search({ query: "Find me creamy pasta" });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.dishes[0].name, "Creamy Pasta");
+  assert.deepEqual(res.body.filters.extras, ["creamy"]);
+  assert.equal(res.body.source, "gemini");
+});
+
+test("2. maximum price is enforced", async () => {
+  stub({ extras: ["cheesy"], maxPrice: 1000 });
+  const res = await search({ query: "cheesy under Rs. 1000" });
+  assert.ok(res.body.dishes.length >= 1);
+  assert.ok(res.body.dishes.every((d) => d.price <= 1000));
+  assert.ok(!names(res).includes("Pricey Cheese Platter"));
+});
+
+test("3. several preferences: best match ranks first", async () => {
+  stub({ mainDish: "pizza", extras: ["spicy", "cheesy"], maxPrice: 1000 });
+  assert.equal((await search({ query: "spicy cheesy pizza under Rs. 1000" })).body.dishes[0].name, "Spicy Cheese Pizza");
+});
+
+test("4. no matches -> empty list + message, nothing fabricated", async () => {
+  stub({ mainDish: "sushi" });
+  const res = await search({ query: "sushi" });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.count, 0);
+  assert.match(res.body.message, /no dishes/i);
+});
+
+test("5. invalid / empty input is rejected before Gemini is called", async () => {
+  const spy = stub({});
+  for (const body of [{}, { query: "" }, { query: "   " }, { query: 123 }, { query: { $ne: 1 } }, { query: "a".repeat(301) }])
+    assert.equal((await search(body)).status, 400, JSON.stringify(body).slice(0, 40));
+  assert.equal(spy.mock.callCount(), 0);
+});
+
+test("8. results are real DB records, never AI inventions", async () => {
+  stub({ mainDish: "pizza" });
+  const res = await search({ query: "pizza" });
+  assert.ok(res.body.dishes.length > 0);
+  for (const d of res.body.dishes) assert.ok(await h.Dish.exists({ _id: d._id }));
+  stub({ mainDish: "unicorn burger" });
+  assert.equal((await search({ query: "unicorn burger" })).body.count, 0);
+});
+
+test("spice + rating hard filters; unavailable dishes excluded", async () => {
+  stub({ extras: ["cheesy"], spiceLevel: ["spicy"], minRating: 4 });
+  assert.deepEqual(names(await search({ query: "hot cheesy, well rated" })), ["Spicy Cheese Pizza"]);
+  stub({ extras: ["cheesy"] });
+  assert.ok(!names(await search({ query: "cheesy" })).includes("Hidden Dish"));
+});
+
+test("dietary preference is matched against dish tags", async () => {
+  stub({ dietaryPreferences: ["vegetarian"], maxPrice: 850 });
+  assert.deepEqual(names(await search({ query: "vegetarian under 850" })), ["Creamy Pasta"]);
+});
+
+// ---------------------------------------------------------------- food gate
+test("FOOD GATE: non-food query never queries or dumps the menu", async () => {
+  stub({ isFoodRelated: false });
+  const res = await search({ query: "what is the weather today" });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.foodRelated, false);
+  assert.equal(res.body.count, 0);
+  assert.deepEqual(res.body.dishes, []);
+  assert.match(res.body.message, /food craving/i);
+});
+
+test("FOOD GATE: food-related but no concrete filters -> no menu dump", async () => {
+  stub({ isFoodRelated: true });
+  const res = await search({ query: "food" });
+  assert.equal(res.body.foodRelated, false);
+  assert.deepEqual(res.body.dishes, []);
+});
+
+test("FOOD GATE: only a price limit is still a valid search", async () => {
+  stub({ maxPrice: 100 });
+  const res = await search({ query: "anything under Rs. 100" });
+  assert.equal(res.body.foodRelated, true);
+  assert.ok(res.body.dishes.length > 0 && res.body.dishes.every((d) => d.price <= 100));
+});
+
+test("FOOD GATE: isFoodRelated must be a real boolean true", () => {
+  for (const v of ["true", 1, "yes", undefined, null]) assert.equal(sanitizeFilters({ isFoodRelated: v }).isFoodRelated, false);
+  assert.equal(sanitizeFilters({ isFoodRelated: true }).isFoodRelated, true);
+  assert.equal(hasSearchableFilters(sanitizeFilters({ isFoodRelated: true })), false);
+});
+
+// ---------------------------------------------------------------- required main dish + extras
+test("RANKING: 'paratha omelette' returns paratha dishes, never boiled egg; omelette ranks first", async () => {
+  stub({ mainDish: "paratha", extras: ["omelette"] });
+  const res = await search({ query: "paratha omelette" });
+  assert.equal(res.body.dishes[0].name, "Paratha Omelette");
+  assert.ok(names(res).includes("Egg Paratha"));
+  assert.ok(!names(res).includes("Boiled Egg"));
+});
+
+test("RANKING: 'boiled egg' does not return paratha omelette", async () => {
+  stub({ mainDish: "boiled egg" });
+  assert.deepEqual(names(await search({ query: "boiled egg" })), ["Boiled Egg"]);
+});
+
+test("RANKING: 'anday waala burger' (main burger, extra egg) puts the egg burger first", async () => {
+  stub({ mainDish: "burger", extras: ["egg"] });
+  assert.equal((await search({ query: "anday waala burger" })).body.dishes[0].name, "Egg Anda Burger");
+});
+
+test("RANKING: relevance beats rating (4.9 boiled egg does not outrank the exact match)", async () => {
+  stub({ mainDish: "paratha", extras: ["egg"] });
+  const res = await search({ query: "egg paratha" });
+  assert.equal(res.body.dishes[0].name, "Egg Paratha");
+});
+
+test("AI RENAMING: Gemini says 'naan bread' but the user typed 'naan' -> still finds Naan", async () => {
+  stub({ mainDish: "naan bread", maxPrice: 200 });
+  const res = await search({ query: "naan under 200" });
+  assert.deepEqual(names(res), ["Naan"]);
+  assert.deepEqual(requiredTerms({ ...base, mainDish: "naan bread" }, "naan under 200").sort(), ["naan", "naan bread"]);
+});
+
+// ---------------------------------------------------------------- Alias cache
+test("ALIAS: a repeated craving is answered without calling Gemini again", async () => {
+  const spy = stub({ mainDish: "burger", extras: ["egg"] });
+  const first = await search({ query: "Anday waala burger" });
+  assert.equal(first.body.source, "gemini");
+  const second = await search({ query: "  anday  WAALA burger!! " }); // same after normalising
+  assert.equal(second.body.source, "alias");
+  assert.equal(spy.mock.callCount(), 1);
+  assert.equal(second.body.dishes[0].name, "Egg Anda Burger");
+  assert.equal((await h.Alias.findOne({ phrase: "anday waala burger" })).uses, 2);
+});
+
+test("ALIAS: dishes are NOT cached - a newly added dish appears on a cached search", async () => {
+  stub({ mainDish: "burger" });
+  await search({ query: "burger" });
+  await h.Dish.create({ restaurant: restaurantId, name: "Zinger Burger", price: 500, cuisine: "fast", category: "Burger" });
+  const res = await search({ query: "burger" });
+  assert.equal(res.body.source, "alias");
+  assert.ok(names(res).includes("Zinger Burger"));
+});
+
+test("ALIAS: non-food rejections are cached too", async () => {
+  const spy = stub({ isFoodRelated: false });
+  await search({ query: "tell me a joke" });
+  const again = await search({ query: "tell me a joke" });
+  assert.equal(again.body.source, "alias");
+  assert.equal(again.body.foodRelated, false);
+  assert.equal(spy.mock.callCount(), 1);
+});
+
+test("ALIAS: Gemini failures are never cached", async () => {
+  mock.method(gemini, "interpretCraving", async () => { throw new AppError("down", 502); });
+  assert.equal((await search({ query: "pizza" })).status, 502);
+  assert.equal(await h.Alias.countDocuments(), 0);
+});
+
+test("ALIAS: entries from an older prompt version are ignored and replaced", async () => {
+  await h.Alias.create({ phrase: "pizza", filters: { ...base, mainDish: "wrong" }, promptVersion: "search-v0" });
+  const spy = stub({ mainDish: "pizza" });
+  const res = await search({ query: "pizza" });
+  assert.equal(res.body.source, "gemini");
+  assert.equal(spy.mock.callCount(), 1);
+  assert.equal((await h.Alias.findOne({ phrase: "pizza" })).promptVersion, gemini.PROMPT_VERSION);
+});
+
+test("ALIAS: tampered cache content is re-sanitised before use", async () => {
+  await h.Alias.create({ phrase: "pizza", promptVersion: gemini.PROMPT_VERSION, filters: { isFoodRelated: true, mainDish: "pizza", extras: [{ $ne: 1 }], minPrice: "abc", $where: "1" } });
+  const res = await search({ query: "pizza" });
+  assert.equal(res.body.source, "alias");
+  assert.equal(res.body.filters.$where, undefined);
+  assert.deepEqual(res.body.filters.extras, []);
+});
+
+test("normalizePhrase: case, punctuation, spacing", () => {
+  assert.equal(normalizePhrase("  Anday WAALA   burger!! Under Rs. 500 "), "anday waala burger under rs 500");
+});
+
+// ---------------------------------------------------------------- DishTags (dynamic tagging)
+const fakeGemini = (obj) => gemini.setClientForTests({ models: { generateContent: async () => ({ text: JSON.stringify(obj) }) } });
+
+test("TAGS: tagDish stores open-ended, sanitised tags in DishTags (Dish untouched)", async () => {
+  fakeGemini({ tags: ["Slime", "jelly", "dessert", "x", "bad;tag!"], ingredients: ["gelatin"], synonyms: ["edible goo"], junk: 1 });
+  const dish = await h.Dish.create({ restaurant: restaurantId, name: "Edible Slime Dessert", price: 300, cuisine: "dessert", category: "Dessert" });
+  const r = await tagDish(dish._id);
+  assert.equal(r.skipped, false);
+  const doc = await h.DishTags.findOne({ dish: dish._id });
+  assert.deepEqual(doc.tags, ["slime", "jelly", "dessert", "badtag"]);
+  assert.deepEqual(doc.synonyms, ["edible goo"]);
+  assert.equal(doc.junk, undefined);
+  assert.deepEqual((await h.Dish.findById(dish._id)).tags.toObject(), []);
+});
+
+test("TAGS: a dish with a brand-new vocabulary word becomes searchable through its generated tags", async () => {
+  fakeGemini({ tags: ["slime", "jelly", "dessert"], ingredients: [], synonyms: [] });
+  const dish = await h.Dish.create({ restaurant: restaurantId, name: "Mystery Cup", price: 300, cuisine: "dessert", category: "Dessert" });
+  stub({ mainDish: "slime" });
+  assert.equal((await search({ query: "edible slime" })).body.count, 0); // not tagged yet
+  await h.Alias.deleteMany({});
+  await tagDish(dish._id);
+  const res = await search({ query: "edible slime" });
+  assert.deepEqual(names(res), ["Mystery Cup"]);
+  assert.ok(res.body.dishes[0].autoTags.includes("slime"));
+});
+
+test("TAGS: tagUntaggedDishes only tags dishes without current tags and reports failures", async () => {
+  let calls = 0;
+  gemini.setClientForTests({ models: { generateContent: async () => { calls += 1; return { text: JSON.stringify({ tags: ["a1"], ingredients: [], synonyms: [] }) }; } } });
+  const total = await h.Dish.countDocuments();
+  const first = await tagUntaggedDishes({ limit: 100 });
+  assert.equal(first.tagged, total);
+  const second = await tagUntaggedDishes({ limit: 100 });
+  assert.equal(second.tagged, 0);
+  assert.equal(calls, total);
+  gemini.setClientForTests({ models: { generateContent: async () => ({ text: "not json" }) } });
+  await h.DishTags.deleteMany({});
+  const failed = await tagUntaggedDishes({ limit: 2 });
+  assert.equal(failed.failed, 2);
+});
+
+test("TAGS: unknown dish id -> 404 error", async () => {
+  await assert.rejects(() => tagDish("000000000000000000000000"), /not found/i);
+});
+
+// ---------------------------------------------------------------- Gemini failure paths (real service code)
+test("6. Gemini API failure -> 502, no internals leaked", async () => {
+  mock.method(gemini, "interpretCraving", async () => { throw new AppError("The AI service is currently unavailable. Please try again.", 502); });
+  const res = await search({ query: "pizza" });
+  assert.equal(res.status, 502);
+  assert.equal(res.body.success, false);
+});
+
+test("6b. missing API key -> 503", async () => {
+  const saved = process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  try { assert.equal((await search({ query: "pizza" })).status, 503); } finally { process.env.GEMINI_API_KEY = saved; }
+});
+
+test("6c. SDK throws -> 502, details not leaked", async () => {
+  gemini.setClientForTests({ models: { generateContent: async () => { throw new Error("quota exceeded secret-detail"); } } });
+  const res = await search({ query: "pizza" });
+  assert.equal(res.status, 502);
+  assert.doesNotMatch(JSON.stringify(res.body), /secret-detail/);
+});
+
+test("7a. malformed / non-object Gemini text -> 502", async () => {
+  for (const text of ["I think you want pizza!", "", "[1,2,3]", "null"]) {
+    gemini.setClientForTests({ models: { generateContent: async () => ({ text }) } });
+    assert.equal((await search({ query: "pizza" })).status, 502, `text: ${text}`);
+  }
+});
+
+test("7c. real service: valid Gemini JSON flows through to MongoDB results", async () => {
+  fakeGemini({ isFoodRelated: true, mainDish: "pasta", extras: ["creamy"], maxPrice: 1000, junk: 1 });
+  const res = await search({ query: "creamy pasta under 1000" });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.dishes[0].name, "Creamy Pasta");
+  assert.equal(res.body.filters.junk, undefined);
+});
+
+test("7. parse + sanitize reject malformed AI output", () => {
+  const { parseModelJson } = gemini;
+  assert.throws(() => parseModelJson("not json at all"));
+  assert.throws(() => parseModelJson(""));
+  assert.deepEqual(parseModelJson("```json\n{\"extras\":[\"a1\"]}\n```"), { extras: ["a1"] });
+  for (const bad of ["string", [1, 2], null]) assert.throws(() => sanitizeFilters(bad));
+});
+
+test("7b. sanitizer drops hostile / out-of-vocabulary content", () => {
+  const f = sanitizeFilters({
+    isFoodRelated: true, mainDish: "Pasta; DROP", extras: ["pasta", { $where: "1" }, 5, "a", "x".repeat(100)],
+    cuisine: "Italian", dietaryPreferences: ["vegetarian"], spiceLevel: ["spicy", "nuclear"],
+    minPrice: "900", maxPrice: 100, minRating: 99, $evil: { $ne: null },
+  });
+  assert.equal(f.mainDish, "pasta drop");
+  assert.deepEqual(f.extras, ["pasta"]);
+  assert.equal(f.cuisine, "italian");
+  assert.deepEqual(f.spiceLevel, ["spicy"]);
+  assert.equal(f.minPrice, 100); assert.equal(f.maxPrice, 900); // swapped
+  assert.equal(f.minRating, null);
+  assert.equal(f.$evil, undefined);
+});
+
+test("WHOLE WORD: egg matches egg/eggs but not eggplant; plural typed matches singular dish", async () => {
+  await h.Dish.create({ restaurant: restaurantId, name: "Eggplant Curry", description: "roasted eggplant", price: 300, cuisine: "desi", category: "Curry", tags: ["vegetarian"] });
+  stub({ extras: ["egg"] });
+  const res = await search({ query: "egg" });
+  assert.ok(names(res).includes("Boiled Egg") && names(res).includes("Egg Paratha"));
+  assert.ok(!names(res).includes("Eggplant Curry"));
+  stub({ mainDish: "burgers" });
+  assert.deepEqual(names(await search({ query: "burgers" })), ["Egg Anda Burger"]);
+});
+
+test("SINGULAR RULE: both prompts ask for singular forms and prompt versions were bumped", () => {
+  assert.match(gemini.SEARCH_INSTRUCTION, /SINGULAR/);
+  assert.match(gemini.TAG_INSTRUCTION, /SINGULAR/);
+  assert.equal(gemini.PROMPT_VERSION, "search-v3");
+  assert.equal(gemini.TAG_PROMPT_VERSION, "tags-v2");
+});
+
+test("SINGULAR RULE: aliases from the old prompt version are ignored and re-asked", async () => {
+  await h.Alias.create({ phrase: "burgers", filters: { ...base, mainDish: "burgers" }, promptVersion: "search-v2" });
+  const spy = stub({ mainDish: "burger" });
+  const res = await search({ query: "burgers" });
+  assert.equal(res.body.source, "gemini");
+  assert.equal(spy.mock.callCount(), 1);
+  assert.deepEqual(names(res), ["Egg Anda Burger"]);
+});
+
+test("SINGULAR RULE: dishes tagged by the old tag prompt get re-tagged", async () => {
+  const dish = await h.Dish.create({ restaurant: restaurantId, name: "Burgers Platter", price: 600, cuisine: "fast", category: "Platter" });
+  await h.DishTags.create({ dish: dish._id, tags: ["burgers"], promptVersion: "tags-v1" });
+  fakeGemini({ tags: ["burger", "platter"], ingredients: [], synonyms: [] });
+  const r = await tagUntaggedDishes({ limit: 100 });
+  assert.ok(r.tagged >= 1);
+  assert.deepEqual((await h.DishTags.findOne({ dish: dish._id })).tags, ["burger", "platter"]);
+});
+
+test("regex special characters in terms are escaped", () => {
+  const q = JSON.stringify(buildMongoFilter({ ...base, mainDish: "pi.*zza" }, ["pi.*zza"]), (_k, v) => (v instanceof RegExp ? v.source : v));
+  assert.match(q, /pi\\\\\.\\\\\*zza/);
+});
+
+
+
