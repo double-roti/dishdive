@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import MyCollections from './pages/collections/MyCollections';
+import DishDetailPreview from './pages/reviews/DishDetailPreview';
 // Teammates will uncomment / add their 1 import line here when ready:
 // import Login from './pages/auth/Login';
 // import CravingSearch from './pages/ai/CravingSearch';
@@ -34,8 +35,8 @@ export default function App() {
 
         {/* Haider's routes */}
         <Route path="/collections" element={<MyCollections />} />
-        <Route path="/dishes/:id" element={<h1>Dish Detail Page (Aimen + Your Reviews go here)</h1>} />
-<Route path="/restaurants/:id" element={<h1>Restaurant Menu Page (Aimen/Malaika go here)</h1>} />
+        <Route path="/dishes/:id" element={<DishDetailPreview />} />
+        <Route path="/restaurants/:id" element={<h1>Restaurant Menu Page (Aimen/Malaika go here)</h1>} />
 
         {/* Malaika's routes */}
         <Route path="/owner" element={<h1>Owner Dashboard (Malaika)</h1>} />

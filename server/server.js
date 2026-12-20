@@ -10,6 +10,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/api/collections', require('./routes/collectionRoutes'));
+app.use('/api/reviews', require('./routes/reviewRoutes'));
 
 // test link to prove the backend works
 app.get('/api/test', (req, res) => {
