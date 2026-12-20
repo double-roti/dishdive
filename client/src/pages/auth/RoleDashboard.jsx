@@ -33,7 +33,7 @@ export default function RoleDashboard({ title, endpoint }) {
         {error && <p className="alert">{error}</p>}
         {data && <p>{data.message}</p>}
         {data?.stats && <div className="tags">{Object.entries(data.stats).map(([k, v]) => <span key={k} className="tag filter"><b>{k}:</b> {v}</span>)}</div>}
-        {data?.restaurant && <p className="muted">Restaurant profile: <strong>{data.restaurant.name}</strong> Â· {data.dishCount} dish(es)</p>}
+        {data?.restaurant && <p className="muted">Restaurant profile: <strong>{data.restaurant.name}</strong> · {data.dishCount} dish(es)</p>}
       </div>
 
       <div className="card">
@@ -42,7 +42,7 @@ export default function RoleDashboard({ title, endpoint }) {
         {PROBES.map((p) => (
           <p key={p.path}>
             <button className="btn small" onClick={() => probe(p)}>{p.label}</button>{" "}
-            <code>GET /api{p.path}</code> â†’ <strong>{probes[p.path] || "not tried"}</strong>
+            <code>GET /api{p.path}</code> → <strong>{probes[p.path] || "not tried"}</strong>
           </p>
         ))}
       </div>

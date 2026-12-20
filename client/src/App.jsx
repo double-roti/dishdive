@@ -1,23 +1,23 @@
-import './App.css';
+import './styles/theme.css';
+import './styles/discover.css';
 import {
   BrowserRouter,
   Routes,
   Route,
   NavLink,
   Link,
-  useParams,
+  useNavigate,
   useInRouterContext,
 } from 'react-router-dom';
 
-// Aimen: dish discovery, restaurant menus, details, comparison
-import UnifiedDiscoverPage from './pages/discovery/UnifiedDiscoverPage';
-import UnifiedComparePage from './pages/discovery/UnifiedComparePage';
+// Discovery, menus, details & comparison
+import FoodDiscoverPage from './pages/discovery/FoodDiscoverPage';
+import ComparePage from './pages/discovery/ComparePage';
 import CataloguePage from './pages/discovery/CataloguePage';
 import DishDetailsPage from './pages/discovery/DishDetailsPage';
 
 // Ayaan: authentication, role-based access and AI craving search
-import { ROLES } from './context/AuthContext';
-import Navbar from './pages/auth/Navbar';
+import { useAuth, ROLES } from './context/AuthContext';
 import ProtectedRoute from './pages/auth/ProtectedRoute';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
@@ -25,90 +25,144 @@ import Profile from './pages/auth/Profile';
 import RoleDashboard from './pages/auth/RoleDashboard';
 import CravingSearch from './pages/ai/CravingSearch';
 
-// Haider: collections and reviews
+// Haider: collections
 import MyCollections from './pages/collections/MyCollections';
-import DishDetailPreview from './pages/reviews/DishDetailPreview';
 
 const dashboard = (role, title, endpoint) => (
   <ProtectedRoute roles={[role]}>
-    <RoleDashboard title={title} endpoint={endpoint} />
+    <div className="dd-container">
+      <RoleDashboard title={title} endpoint={endpoint} />
+    </div>
   </ProtectedRoute>
 );
 
-// Give Haider's reviews their own route without losing Aimen's dish details.
-function DishView({ reviews = false }) {
-  const { id } = useParams();
+function TopBar() {
+  const { user, role, logout } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    await logout();
+    navigate('/');
+  }
+
   return (
-    <>
-      <nav aria-label="Dish sections" style={{ display: 'flex', gap: '1rem', padding: '1rem 5%' }}>
-        <Link to={`/dishes/${id}`}>Dish details</Link>
-        <Link to={`/dishes/${id}/reviews`}>Reviews & collections</Link>
-      </nav>
-      {reviews ? <DishDetailPreview /> : <DishDetailsPage />}
-    </>
+    <header className="dd-topbar">
+      <div className="dd-topbar-inner">
+        <Link to="/" className="dd-brand-link">
+          🍽️ DishDive
+        </Link>
+
+        <nav className="dd-topbar-links" aria-label="Main navigation">
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
+            Discover
+          </NavLink>
+          <NavLink to="/catalogue" className={({ isActive }) => (isActive ? 'active' : '')}>
+            Menus
+          </NavLink>
+          <NavLink to="/compare" className={({ isActive }) => (isActive ? 'active' : '')}>
+            Compare
+          </NavLink>
+          <NavLink to="/collections" className={({ isActive }) => (isActive ? 'active' : '')}>
+            My Collections
+          </NavLink>
+          {role === ROLES.RESTAURANT && (
+            <NavLink to="/account/restaurant" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Owner Dashboard
+            </NavLink>
+          )}
+          {role === ROLES.ADMIN && (
+            <NavLink to="/account/admin" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Admin Panel
+            </NavLink>
+          )}
+        </nav>
+
+        <div className="dd-topbar-auth">
+          {!user ? (
+            <>
+              <Link to="/login" className="dd-btn-outline">Login</Link>
+              <Link to="/register" className="dd-btn-solid">Register</Link>
+            </>
+          ) : (
+            <>
+              <Link to="/account/me" className="dd-user-pill">
+                {user.name} · {role}
+              </Link>
+              <button type="button" className="dd-btn-outline" onClick={handleLogout}>
+                Logout
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
   );
 }
 
 function AppContent() {
   return (
     <div className="dd-shell">
-      <Navbar />
-      <header className="dd-header">
-        <div className="dd-header-inner">
-          <nav className="dd-nav" aria-label="Explore DISHDIVE">
-            <NavLink to="/discover" className={({ isActive }) => isActive ? 'dd-nav-link active' : 'dd-nav-link'}>Discover</NavLink>
-            <NavLink to="/catalogue" className={({ isActive }) => isActive ? 'dd-nav-link active' : 'dd-nav-link'}>Restaurant menus</NavLink>
-            <NavLink to="/compare" className={({ isActive }) => isActive ? 'dd-nav-link active' : 'dd-nav-link'}>Compare</NavLink>
-            <NavLink to="/ai" className={({ isActive }) => isActive ? 'dd-nav-link active' : 'dd-nav-link'}>AI Search</NavLink>
-            <NavLink to="/collections" className={({ isActive }) => isActive ? 'dd-nav-link active' : 'dd-nav-link'}>My Collections</NavLink>
-            <NavLink to="/owner" className={({ isActive }) => isActive ? 'dd-nav-link active' : 'dd-nav-link'}>Owner</NavLink>
-            <NavLink to="/admin" className={({ isActive }) => isActive ? 'dd-nav-link active' : 'dd-nav-link'}>Admin</NavLink>
-          </nav>
-        </div>
-      </header>
+      <TopBar />
 
-      <Routes>
-        {/* Aimen's fully implemented pages */}
-        <Route path="/" element={<UnifiedDiscoverPage />} />
-        <Route path="/discover" element={<UnifiedDiscoverPage />} />
-        <Route path="/catalogue" element={<CataloguePage />} />
-        <Route path="/compare" element={<UnifiedComparePage />} />
-        <Route path="/dishes/:id" element={<DishView />} />
+      <div className="dd-main">
+        <Routes>
+          {/* Discovery, menus, details & comparison */}
+          <Route path="/" element={<FoodDiscoverPage />} />
+          <Route path="/discover" element={<FoodDiscoverPage />} />
+          <Route path="/catalogue" element={<CataloguePage />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="/dishes/:id" element={<DishDetailsPage />} />
+          <Route path="/dishes/:id/reviews" element={<DishDetailsPage />} />
 
-        {/* Haider's collections and reviews */}
-        <Route path="/collections" element={<MyCollections />} />
-        <Route path="/dishes/:id/reviews" element={<DishView reviews />} />
+          {/* Collections */}
+          <Route
+            path="/collections"
+            element={<div className="dd-container"><MyCollections /></div>}
+          />
 
-        {/* Ayaan's auth, RBAC and AI search */}
-        <Route path="/ai" element={<CravingSearch />} />
-        <Route path="/ai-search" element={<CravingSearch />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/account/me" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="/account/user" element={dashboard(ROLES.USER, 'Registered User Dashboard', '/auth/access/user')} />
-        <Route path="/account/restaurant" element={dashboard(ROLES.RESTAURANT, 'Restaurant Dashboard', '/auth/access/restaurant')} />
-        <Route path="/account/admin" element={dashboard(ROLES.ADMIN, 'Admin Dashboard', '/auth/access/admin')} />
+          {/* Auth, RBAC & AI search */}
+          <Route path="/ai" element={<div className="dd-container"><CravingSearch /></div>} />
+          <Route path="/ai-search" element={<div className="dd-container"><CravingSearch /></div>} />
+          <Route path="/login" element={<div className="dd-container"><Login /></div>} />
+          <Route path="/register" element={<div className="dd-container"><Register /></div>} />
+          <Route
+            path="/account/me"
+            element={<ProtectedRoute><div className="dd-container"><Profile /></div></ProtectedRoute>}
+          />
+          <Route path="/account/user" element={dashboard(ROLES.USER, 'Registered User Dashboard', '/auth/access/user')} />
+          <Route path="/account/restaurant" element={dashboard(ROLES.RESTAURANT, 'Restaurant Dashboard', '/auth/access/restaurant')} />
+          <Route path="/account/admin" element={dashboard(ROLES.ADMIN, 'Admin Dashboard', '/auth/access/admin')} />
 
-        {/* Shared restaurant and future Malaika views (team placeholders for now) */}
-        <Route path="/restaurants/:id" element={<h1>Restaurant Menu Page (Aimen/Malaika go here)</h1>} />
-        <Route path="/owner" element={<h1>Owner Dashboard (Malaika)</h1>} />
-        <Route path="/admin" element={<h1>Profile &amp; Admin (Malaika)</h1>} />
-      </Routes>
+          {/* Role-gated placeholders for Malaika's upcoming views */}
+          <Route path="/restaurants/:id" element={<div className="dd-container"><h1>Restaurant Menu Page</h1></div>} />
+          <Route
+            path="/owner"
+            element={
+              <ProtectedRoute roles={[ROLES.RESTAURANT, ROLES.ADMIN]}>
+                <div className="dd-container"><h1>Owner Dashboard</h1></div>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute roles={[ROLES.ADMIN]}>
+                <div className="dd-container"><h1>Admin Panel</h1></div>
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </div>
 
       <footer className="dd-footer">
-        <strong>DISHDIVE</strong>
-        <span>Discover food, not restaurants. · Semester project demo</span>
+        <strong>DishDive</strong>
+        <span>Discover food, not restaurants. · Islamabad Edition</span>
       </footer>
     </div>
   );
 }
 
 export default function App() {
-  // Works whether main.jsx already wraps <App /> in BrowserRouter or not.
   const alreadyInsideRouter = useInRouterContext();
-  return alreadyInsideRouter ? (
-    <AppContent />
-  ) : (
-    <BrowserRouter><AppContent /></BrowserRouter>
-  );
+  return alreadyInsideRouter ? <AppContent /> : <BrowserRouter><AppContent /></BrowserRouter>;
 }

@@ -1,0 +1,492 @@
+/* Food-first homepage, dish cards, unified dish page & save-to-list modal */
+.dd-discover-page {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 28px 28px 96px;
+}
+
+.dd-hero-banner {
+  border: 1px solid var(--dd-border);
+  border-radius: 28px;
+  padding: 46px clamp(24px, 4vw, 60px);
+  margin-bottom: 34px;
+  background:
+    radial-gradient(circle at 95% 8%, #e4edd9 0%, transparent 40%),
+    radial-gradient(circle at 4% 96%, #f5ecd8 0%, transparent 38%),
+    #ffffff;
+}
+
+.dd-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #557559;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.dd-hero-banner h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4.6vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 4px 0 14px;
+  color: var(--dd-ink);
+}
+
+.dd-hero-sub {
+  max-width: 680px;
+  color: var(--dd-muted);
+  font-size: 16px;
+  margin: 0 0 22px;
+}
+
+.dd-ai-bar {
+  display: flex;
+  gap: 10px;
+  max-width: 820px;
+  flex-wrap: wrap;
+}
+
+.dd-ai-bar input {
+  flex: 1 1 300px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid #cbd7c8;
+  font-size: 15px;
+  background: #fff;
+  color: var(--dd-ink);
+}
+
+.dd-ai-bar input:focus {
+  outline: none;
+  border-color: var(--dd-green);
+  box-shadow: 0 0 0 3px rgba(37, 73, 49, 0.12);
+}
+
+.dd-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dd-chip-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid #d4dfd1;
+  background: #f6f9f4;
+  color: var(--dd-green);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.dd-chip-btn:hover {
+  background: #e6f0e3;
+}
+
+.dd-ai-results-box {
+  background: #fff;
+  border: 1px solid #cfe0cb;
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 34px;
+}
+
+.dd-shelves {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  margin-bottom: 48px;
+}
+
+.dd-shelf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.dd-shelf-head h2 {
+  font-size: clamp(22px, 2.5vw, 30px);
+  margin: 0;
+  letter-spacing: -0.03em;
+  color: var(--dd-ink);
+}
+
+.dd-text-action {
+  color: var(--dd-green);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.dd-text-action:hover {
+  text-decoration: underline;
+}
+
+.dd-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dd-food-card {
+  background: #fff;
+  border: 1px solid var(--dd-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dd-food-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(34, 58, 41, 0.1);
+}
+
+.dd-food-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #eff2ed;
+  overflow: hidden;
+}
+
+.dd-food-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dd-food-card-quick {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.dd-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(37, 73, 49, 0.18);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--dd-ink);
+  font-size: 16px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dd-icon-btn:hover {
+  background: #fff;
+  border-color: var(--dd-green);
+  transform: scale(1.06);
+}
+
+.dd-icon-btn.is-favorited {
+  color: #d97706;
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.dd-food-card-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.dd-food-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.dd-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #f3f5f0;
+  color: #49604f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dd-food-card h3 {
+  margin: 4px 0 0;
+  font-size: 17px;
+  line-height: 1.28;
+}
+
+.dd-food-card h3 a {
+  text-decoration: none;
+  color: var(--dd-ink);
+}
+
+.dd-food-card h3 a:hover {
+  color: var(--dd-green);
+  text-decoration: underline;
+}
+
+.dd-food-card-where {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3c6548;
+  margin: 0;
+}
+
+.dd-food-card-desc {
+  font-size: 12px;
+  color: var(--dd-muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dd-food-card-rating {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dd-muted);
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.dd-food-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #eef1ec;
+}
+
+.dd-compare-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--dd-border);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  color: #3d4d42;
+}
+
+.dd-compare-pill.is-selected {
+  background: var(--dd-green-soft);
+  border-color: var(--dd-green);
+  color: var(--dd-green);
+}
+
+.dd-filter-bar {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.dd-filter-bar input,
+.dd-filter-bar select {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid #d3ddd0;
+  background: #fff;
+  color: var(--dd-ink);
+  font-size: 14px;
+}
+
+.dd-inline-alert {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--dd-danger-bg);
+  color: var(--dd-danger);
+  border: 1px solid #fecdca;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dd-state-box {
+  padding: 28px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--dd-border);
+  border-radius: 16px;
+  color: var(--dd-muted);
+}
+
+.dd-compare-floating {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(680px, calc(100vw - 28px));
+  background: #1f3326;
+  color: #fff;
+  border-radius: 16px;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.dd-compare-floating > div:first-child {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+.dd-compare-floating span {
+  color: #c5d6c9;
+  font-size: 12px;
+}
+
+.dd-compare-floating-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Unified Dish Page */
+.dd-detail-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dd-detail-save-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.dd-detail-reviews-wrap {
+  margin-top: 32px;
+  padding: 28px 0 0 !important;
+  max-width: none !important;
+}
+
+/* Save-to-list modal */
+.dd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(18, 28, 21, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.dd-modal-card {
+  background: #fff;
+  color: var(--dd-ink);
+  border-radius: 20px;
+  width: min(420px, 100%);
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.dd-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.dd-modal-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.dd-modal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dd-modal-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dd-modal-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dd-border);
+}
+
+.dd-modal-create {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dd-modal-create input {
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd7c8;
+  font: inherit;
+}
+
+.dd-modal-create-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.dd-modal-error {
+  color: var(--dd-danger);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.dd-modal-muted {
+  color: var(--dd-muted);
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+@media (max-width: 1120px) {
+  .dd-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dd-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dd-filter-bar input[type='search'] { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .dd-discover-page { padding: 18px 14px 90px; }
+  .dd-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+
+@media (max-width: 500px) {
+  .dd-cards-grid { grid-template-columns: 1fr; }
+  .dd-filter-bar { grid-template-columns: 1fr; }
+}

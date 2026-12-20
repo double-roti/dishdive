@@ -12,7 +12,7 @@ export default function Profile() {
     <div className="card narrow">
       <h2>My profile</h2>
       {error && <p className="alert">{error}</p>}
-      {!user && !error && <p className="muted">Loadingâ€¦</p>}
+      {!user && !error && <p className="muted">Loading…</p>}
       {user && (
         <dl>
           <dt>Name</dt><dd>{user.name}</dd>

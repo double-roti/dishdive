@@ -1,43 +1,43 @@
 import { useState } from 'react';
 import api from '../../api/axios';
+import { loadCollections } from './collectionsStore';
 
-// Drag-and-drop usage anywhere in the app:
-// <DishListMenu dishId={dish._id} />
 export default function DishListMenu({ dishId, onChange }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [popupOpen, setPopupOpen] = useState(false);
   const [customLists, setCustomLists] = useState([]);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [newListName, setNewListName] = useState('');
   const [error, setError] = useState('');
 
-  async function loadCustomLists() {
+  async function refreshLists() {
     try {
-      const res = await api.get('/collections');
-      // Filter out default Favorites since the Star button handles that
-      setCustomLists(res.data.filter((c) => !c.isDefaultFavorites));
+      const all = await loadCollections(true);
+      setCustomLists(all.filter((c) => !c.isDefaultFavorites));
       setError('');
-    } catch (err) {
+    } catch {
       setError('Could not load your lists.');
     }
   }
 
-  async function openSavePopup() {
-    setMenuOpen(false);
+  async function openPopup(e) {
+    e.preventDefault();
+    e.stopPropagation();
     setPopupOpen(true);
     setShowCreateForm(false);
-    await loadCustomLists();
+    await refreshLists();
   }
 
   async function handleToggleList(list) {
-    const isAlreadyInList = list.dishes.some((d) => (d._id || d) === dishId);
+    const isAlreadyInList = list.dishes.some(
+      (d) => String(d._id || d) === String(dishId)
+    );
     try {
       if (isAlreadyInList) {
         await api.delete(`/collections/${list._id}/dishes/${dishId}`);
       } else {
         await api.post(`/collections/${list._id}/dishes`, { dishId });
       }
-      await loadCustomLists();
+      await refreshLists();
       if (onChange) onChange();
     } catch (err) {
       setError(err.response?.data?.message || 'Could not update list.');
@@ -48,13 +48,11 @@ export default function DishListMenu({ dishId, onChange }) {
     e.preventDefault();
     if (!newListName.trim()) return;
     try {
-      // 1. Create the new custom list
       const createRes = await api.post('/collections', { name: newListName });
-      // 2. Immediately save this dish into it
       await api.post(`/collections/${createRes.data._id}/dishes`, { dishId });
       setNewListName('');
       setShowCreateForm(false);
-      await loadCustomLists();
+      await refreshLists();
       if (onChange) onChange();
     } catch (err) {
       setError(err.response?.data?.message || 'Could not create list.');
@@ -62,86 +60,106 @@ export default function DishListMenu({ dishId, onChange }) {
   }
 
   return (
-    <span>
-      {/* Hamburger / options button */}
+    <>
       <button
         type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          setMenuOpen((prev) => !prev);
-        }}
-        title="More options"
+        className="dd-icon-btn"
+        onClick={openPopup}
+        aria-label="Save to collection"
+        title="Save to collection"
       >
         ☰
       </button>
 
-      {/* Dropdown options */}
-      {menuOpen && (
-        <div>
-          <button type="button" onClick={openSavePopup}>
-            Add to List
-          </button>
+      {popupOpen && (
+        <div
+          className="dd-modal-backdrop"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setPopupOpen(false);
+          }}
+        >
+          <div className="dd-modal-card" role="dialog" aria-modal="true">
+            <div className="dd-modal-head">
+              <h3>Save dish to list</h3>
+              <button
+                type="button"
+                className="dd-icon-btn"
+                onClick={() => setPopupOpen(false)}
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+
+            {error && <p className="dd-modal-error">{error}</p>}
+
+            {customLists.length === 0 ? (
+              <p className="dd-modal-muted">No custom lists yet.</p>
+            ) : (
+              <ul className="dd-modal-list">
+                {customLists.map((list) => {
+                  const checked = list.dishes.some(
+                    (d) => String(d._id || d) === String(dishId)
+                  );
+                  return (
+                    <li key={list._id}>
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => handleToggleList(list)}
+                        />
+                        <span>{list.name}</span>
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            <div className="dd-modal-footer">
+              {!showCreateForm ? (
+                <button
+                  type="button"
+                  className="dd-btn-outline"
+                  onClick={() => setShowCreateForm(true)}
+                >
+                  + Create new list
+                </button>
+              ) : (
+                <form className="dd-modal-create" onSubmit={handleCreateAndAdd}>
+                  <input
+                    type="text"
+                    placeholder="e.g. Weekend Cravings"
+                    value={newListName}
+                    onChange={(e) => setNewListName(e.target.value)}
+                    autoFocus
+                  />
+                  <div className="dd-modal-create-btns">
+                    <button type="submit" className="dd-btn-solid">
+                      Create &amp; Save
+                    </button>
+                    <button
+                      type="button"
+                      className="dd-btn-outline"
+                      onClick={() => setShowCreateForm(false)}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              )}
+              <button
+                type="button"
+                className="dd-btn-solid"
+                onClick={() => setPopupOpen(false)}
+              >
+                Done
+              </button>
+            </div>
+          </div>
         </div>
       )}
-
-      {/* YouTube-style Save to List popup */}
-      {popupOpen && (
-        <dialog open>
-          <h3>Save dish to...</h3>
-
-          {error && <p><strong>{error}</strong></p>}
-
-          {customLists.length === 0 ? (
-            <p>No custom lists yet.</p>
-          ) : (
-            <ul>
-              {customLists.map((list) => {
-                const checked = list.dishes.some((d) => (d._id || d) === dishId);
-                return (
-                  <li key={list._id}>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => handleToggleList(list)}
-                      />{' '}
-                      {list.name}
-                    </label>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-
-          <hr />
-
-          {!showCreateForm ? (
-            <button type="button" onClick={() => setShowCreateForm(true)}>
-              + Create new list
-            </button>
-          ) : (
-            <form onSubmit={handleCreateAndAdd}>
-              <input
-                type="text"
-                placeholder="Enter list name..."
-                value={newListName}
-                onChange={(e) => setNewListName(e.target.value)}
-                autoFocus
-              />{' '}
-              <button type="submit">Create &amp; Save</button>{' '}
-              <button type="button" onClick={() => setShowCreateForm(false)}>
-                Cancel
-              </button>
-            </form>
-          )}
-
-          <p>
-            <button type="button" onClick={() => setPopupOpen(false)}>
-              Done
-            </button>
-          </p>
-        </dialog>
-      )}
-    </span>
+    </>
   );
 }

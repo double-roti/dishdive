@@ -41,14 +41,14 @@ export default function CravingSearch() {
         <p>Describe it in your own words. AI understands your craving; the dishes come from our database.</p>
         <form onSubmit={(e) => { e.preventDefault(); run(); }} className="searchbar">
           <input value={query} onChange={(e) => setQuery(e.target.value)} maxLength={300} placeholder="e.g. something spicy and cheesy under Rs. 1000" aria-label="Craving" />
-          <button className="btn" disabled={loading}>{loading ? "Thinkingâ€¦" : "Search"}</button>
+          <button className="btn" disabled={loading}>{loading ? "Thinking…" : "Search"}</button>
         </form>
         <div className="examples">
           {EXAMPLES.map((ex) => <button key={ex} type="button" className="chip" disabled={loading} onClick={() => run(ex)}>{ex}</button>)}
         </div>
       </section>
 
-      {loading && <p className="center"><span className="spinner" /> Gemini is interpreting your cravingâ€¦</p>}
+      {loading && <p className="center"><span className="spinner" /> Gemini is interpreting your craving…</p>}
       {error && <p className="alert" role="alert">{error}</p>}
 
       {result && result.foodRelated === false && <p className="card muted">{result.message}</p>}

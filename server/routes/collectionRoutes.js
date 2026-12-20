@@ -7,7 +7,7 @@ require('../models/Restaurant');
 
 const dishPopulate = {
   path: 'dishes',
-  select: 'name price cuisine category avgRating restaurant',
+  select: 'name price cuisine category avgRating reviewCount photos description tags restaurant',
   populate: { path: 'restaurant', select: 'name location' }
 };
 

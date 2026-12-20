@@ -10,7 +10,7 @@ export default function Navbar() {
 
   return (
     <header className="nav">
-      <Link to="/" className="brand">ðŸ½ï¸ DishDive</Link>
+      <Link to="/" className="brand">🍽️ DishDive</Link>
       <nav>
         <NavLink to="/ai">Craving Search</NavLink>
         {role === ROLES.GUEST && (<><NavLink to="/login">Login</NavLink><NavLink to="/register">Register</NavLink></>)}
@@ -20,7 +20,7 @@ export default function Navbar() {
         {user && <NavLink to="/account/me">My Account</NavLink>}
       </nav>
       <div className="who">
-        <span className={`badge role-${role.replace(/\s/g, "").toLowerCase()}`}>{user ? `${user.name} Â· ${role}` : "Guest"}</span>
+        <span className={`badge role-${role.replace(/\s/g, "").toLowerCase()}`}>{user ? `${user.name} · ${role}` : "Guest"}</span>
         {user && <button className="btn small" onClick={onLogout}>Logout</button>}
       </div>
     </header>

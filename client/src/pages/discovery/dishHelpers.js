@@ -10,10 +10,15 @@ const demoPhotos = {
   food: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=85'
 };
 
-export function priceText(price) {
-  return price === undefined || price === null
-    ? 'Price unavailable'
-    : `Rs. ${Number(price).toLocaleString('en-PK')}`;
+export function priceText(price, tags = []) {
+  if (
+    price === undefined ||
+    price === null ||
+    (Number(price) === 0 && Array.isArray(tags) && tags.includes('price-not-listed'))
+  ) {
+    return 'Check menu';
+  }
+  return `Rs. ${Number(price).toLocaleString('en-PK')}`;
 }
 
 export function ratingText(rating, reviewCount) {
@@ -24,6 +29,7 @@ export function ratingText(rating, reviewCount) {
 export function photoUrl(path) {
   if (!path) return '';
   if (/^https?:\/\//i.test(path)) return path;
+  if (String(path).startsWith('/images/')) return path;
   return `http://localhost:5000/${String(path).replace(/^\//, '')}`;
 }
 

@@ -39,7 +39,7 @@ export default function Register() {
           <option>{ROLES.RESTAURANT}</option>
         </select>
       </label>
-      <button className="btn" disabled={busy}>{busy ? "Creatingâ€¦" : "Register"}</button>
+      <button className="btn" disabled={busy}>{busy ? "Creating…" : "Register"}</button>
       <p className="muted">Already registered? <Link to="/login">Login</Link></p>
     </form>
   );

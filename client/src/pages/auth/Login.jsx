@@ -29,7 +29,7 @@ export default function Login() {
       {error && <p className="alert" role="alert">{error}</p>}
       <label>Email<input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
       <label>Password<input type="password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
-      <button className="btn" disabled={busy}>{busy ? "Signing inâ€¦" : "Login"}</button>
+      <button className="btn" disabled={busy}>{busy ? "Signing in…" : "Login"}</button>
       <p className="muted">No account? <Link to="/register">Register</Link></p>
     </form>
   );

@@ -5,7 +5,7 @@ import { useAuth } from "../../context/AuthContext";
 export default function ProtectedRoute({ roles, children }) {
   const { user, role, loading } = useAuth();
   const location = useLocation();
-  if (loading) return <p className="center muted">Loadingâ€¦</p>;
+  if (loading) return <p className="center muted">Loading…</p>;
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   if (roles && !roles.includes(role))
     return (

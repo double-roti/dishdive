@@ -3,17 +3,20 @@ import { Link } from 'react-router-dom';
 import api from '../../api/axios';
 import FavoriteButton from './FavoriteButton';
 import DishListMenu from './DishListMenu';
+import { loadCollections } from './collectionsStore';
+import { dishPhoto, imageFallback, priceText } from '../discovery/dishHelpers';
+import './collections.css';
 
 export default function MyCollections() {
   const [collections, setCollections] = useState([]);
-  const [allDishes, setAllDishes] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [activeCollectionId, setActiveCollectionId] = useState(null);
 
-  // Create-list popup state
+  // Create-list modal state
   const [showCreatePopup, setShowCreatePopup] = useState(false);
   const [newListName, setNewListName] = useState('');
 
-  // Delete confirmation popup state
+  // Delete confirmation modal state
   const [listToDelete, setListToDelete] = useState(null);
 
   // Rename state inside detail view
@@ -25,26 +28,18 @@ export default function MyCollections() {
 
   async function fetchCollections() {
     try {
-      const res = await api.get('/collections');
-      setCollections(res.data);
+      const data = await loadCollections(true);
+      setCollections(data);
       setError('');
     } catch (err) {
       setError(err.response?.data?.message || 'Could not load collections.');
-    }
-  }
-
-  async function fetchDishes() {
-    try {
-      const res = await api.get('/collections/dishes-preview');
-      setAllDishes(res.data);
-    } catch (err) {
-      console.error('Could not load dishes preview:', err);
+    } finally {
+      setLoading(false);
     }
   }
 
   useEffect(() => {
     fetchCollections();
-    fetchDishes();
   }, []);
 
   function syncAll() {
@@ -65,7 +60,8 @@ export default function MyCollections() {
     }
   }
 
-  async function handleRenameList(id) {
+  async function handleRenameList(e, id) {
+    e.preventDefault();
     if (!editName.trim()) return;
     try {
       await api.put(`/collections/${id}`, { name: editName });
@@ -105,201 +101,348 @@ export default function MyCollections() {
 
   return (
     <div>
-      {error && <p><strong>Error:</strong> {error}</p>}
+      {error && <p className="alert" role="alert">{error}</p>}
 
-      {/* Delete Confirmation Popup (works from both Card View and Detail View) */}
-      {listToDelete && (
-        <dialog open>
-          <h3>Delete List</h3>
-          <p>
-            Are you sure you want to delete <strong>&quot;{listToDelete.name}&quot;</strong>?
-          </p>
-          <button type="button" onClick={confirmDeleteList}>
-            Yes, Delete
-          </button>{' '}
-          <button type="button" onClick={() => setListToDelete(null)}>
-            Cancel
-          </button>
-        </dialog>
+      {/* Create New Collection Modal */}
+      {showCreatePopup && (
+        <div
+          className="dd-modal-backdrop"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowCreatePopup(false);
+          }}
+        >
+          <div className="dd-modal-card" role="dialog" aria-modal="true">
+            <div className="dd-modal-head">
+              <h3>New Custom Collection</h3>
+              <button
+                type="button"
+                className="dd-icon-btn"
+                onClick={() => setShowCreatePopup(false)}
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+            <form onSubmit={handleCreateList}>
+              <label>
+                Collection name
+                <input
+                  type="text"
+                  placeholder="e.g. Late Night Cravings, Best Pastas"
+                  value={newListName}
+                  onChange={(e) => setNewListName(e.target.value)}
+                  autoFocus
+                />
+              </label>
+              <div className="dd-modal-create-btns" style={{ marginTop: 14 }}>
+                <button type="submit" className="dd-btn-solid">Create List</button>
+                <button
+                  type="button"
+                  className="dd-btn-outline"
+                  onClick={() => setShowCreatePopup(false)}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
 
-      {/* VIEW 1: COLLECTION CARDS GRID */}
-      {!activeCollection ? (
-        <div>
-          <h1>
-            My Collections{' '}
+      {/* Delete Confirmation Modal */}
+      {listToDelete && (
+        <div
+          className="dd-modal-backdrop"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setListToDelete(null);
+          }}
+        >
+          <div className="dd-modal-card" role="dialog" aria-modal="true">
+            <div className="dd-modal-head">
+              <h3>Delete Collection</h3>
+              <button
+                type="button"
+                className="dd-icon-btn"
+                onClick={() => setListToDelete(null)}
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+            <p style={{ margin: '0 0 18px', fontSize: 14 }}>
+              Are you sure you want to delete <strong>&quot;{listToDelete.name}&quot;</strong>?
+              Your saved dishes themselves won&apos;t be affected.
+            </p>
+            <div className="dd-modal-create-btns">
+              <button
+                type="button"
+                className="dd-col-danger-btn"
+                onClick={confirmDeleteList}
+              >
+                Yes, Delete
+              </button>
+              <button
+                type="button"
+                className="dd-btn-outline"
+                onClick={() => setListToDelete(null)}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {loading ? (
+        <p className="dd-state-box">Loading your collections…</p>
+      ) : !activeCollection ? (
+        /* VIEW 1: COLLECTION CARDS GRID */
+        <>
+          <div className="dd-col-header">
+            <div>
+              <span className="dd-eyebrow">YOUR SAVED PLATES</span>
+              <h1>My Collections</h1>
+              <p>Organize your favorite dishes into custom craving lists.</p>
+            </div>
             <button
               type="button"
+              className="dd-col-plus-btn"
               onClick={() => {
                 setNewListName('');
                 setShowCreatePopup(true);
               }}
-              title="Create new collection"
             >
-              +
+              <span>+</span> New Collection
             </button>
-          </h1>
+          </div>
 
-          {/* Popup triggered by the "+" button */}
-          {showCreatePopup && (
-            <dialog open>
-              <h3>New Custom Collection</h3>
-              <form onSubmit={handleCreateList}>
+          <div className="dd-col-grid">
+            {collections.map((col) => {
+              const thumbs = (col.dishes || []).slice(0, 4);
+              return (
+                <article
+                  key={col._id}
+                  className="dd-col-card"
+                  onClick={() => {
+                    setActiveCollectionId(col._id);
+                    setIsRenaming(false);
+                  }}
+                >
+                  <div className={`dd-col-cover count-${Math.min(thumbs.length, 4)}`}>
+                    {thumbs.length === 0 ? (
+                      <div className="dd-col-cover-empty">
+                        {col.isDefaultFavorites ? '★' : '🍽️'}
+                      </div>
+                    ) : (
+                      thumbs.map((dish) => (
+                        <img
+                          key={dish._id}
+                          src={dishPhoto(dish)}
+                          onError={imageFallback}
+                          alt={dish.name}
+                          loading="lazy"
+                        />
+                      ))
+                    )}
+                  </div>
+
+                  <div className="dd-col-card-body">
+                    <span
+                      className={`dd-col-badge ${col.isDefaultFavorites ? 'is-default' : ''}`}
+                    >
+                      {col.isDefaultFavorites ? '★ Default Favorites' : 'Custom List'}
+                    </span>
+                    <h2>{col.name}</h2>
+                    <p className="dd-col-count">
+                      {col.dishes.length} {col.dishes.length === 1 ? 'dish' : 'dishes'}
+                    </p>
+
+                    <div className="dd-col-card-actions">
+                      <span className="dd-col-open-label">Open list →</span>
+                      {!col.isDefaultFavorites && (
+                        <button
+                          type="button"
+                          className="dd-col-danger-btn"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setListToDelete(col);
+                          }}
+                        >
+                          Delete
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+
+            {/* Dashed "+" Card to create a new collection */}
+            <button
+              type="button"
+              className="dd-col-create-card"
+              onClick={() => {
+                setNewListName('');
+                setShowCreatePopup(true);
+              }}
+            >
+              <span className="dd-col-create-plus">+</span>
+              <strong>Create new collection</strong>
+            </button>
+          </div>
+        </>
+      ) : (
+        /* VIEW 2: SINGLE COLLECTION DETAIL VIEW */
+        <>
+          <button
+            type="button"
+            className="dd-col-back"
+            onClick={() => {
+              setActiveCollectionId(null);
+              setIsRenaming(false);
+            }}
+          >
+            ← Back to My Collections
+          </button>
+
+          <div className="dd-col-detail-bar">
+            {isRenaming ? (
+              <form
+                className="dd-col-rename-form"
+                onSubmit={(e) => handleRenameList(e, activeCollection._id)}
+              >
                 <input
                   type="text"
-                  placeholder="e.g. Late Night Cravings"
-                  value={newListName}
-                  onChange={(e) => setNewListName(e.target.value)}
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
                   autoFocus
-                />{' '}
-                <button type="submit">Create</button>{' '}
-                <button type="button" onClick={() => setShowCreatePopup(false)}>
+                />
+                <button type="submit" className="dd-btn-solid">Save Name</button>
+                <button
+                  type="button"
+                  className="dd-btn-outline"
+                  onClick={() => setIsRenaming(false)}
+                >
                   Cancel
                 </button>
               </form>
-            </dialog>
-          )}
+            ) : (
+              <div>
+                <span className="dd-eyebrow">
+                  {activeCollection.isDefaultFavorites ? 'DEFAULT COLLECTION' : 'CUSTOM COLLECTION'}
+                </span>
+                <h1>
+                  {activeCollection.isDefaultFavorites ? '★ ' : ''}
+                  {activeCollection.name}
+                </h1>
+                <p className="muted small">
+                  {activeCollection.dishes.length}{' '}
+                  {activeCollection.dishes.length === 1 ? 'dish saved' : 'dishes saved'}
+                </p>
+              </div>
+            )}
 
-          {/* Clickable Collection Cards */}
-          <div>
-            {collections.map((col) => (
-              <fieldset
-                key={col._id}
-                onClick={() => {
-                  setActiveCollectionId(col._id);
-                  setIsRenaming(false);
-                }}
-              >
-                <legend>{col.isDefaultFavorites ? '★ Default' : 'Custom List'}</legend>
-                <h2>{col.name}</h2>
-                <p>{col.dishes.length} {col.dishes.length === 1 ? 'dish' : 'dishes'}</p>
-                <button type="button">Open List →</button>
-                {!col.isDefaultFavorites && (
-                  <>
-                    {' '}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation(); // don't open the card when clicking Delete
-                        setListToDelete(col);
-                      }}
-                    >
-                      Delete
-                    </button>
-                  </>
-                )}
-              </fieldset>
-            ))}
+            {!activeCollection.isDefaultFavorites && !isRenaming && (
+              <div className="dd-col-detail-actions">
+                <button
+                  type="button"
+                  className="dd-btn-outline"
+                  onClick={() => {
+                    setIsRenaming(true);
+                    setEditName(activeCollection.name);
+                  }}
+                >
+                  Rename
+                </button>
+                <button
+                  type="button"
+                  className="dd-col-danger-btn"
+                  onClick={() => setListToDelete(activeCollection)}
+                >
+                  Delete List
+                </button>
+              </div>
+            )}
           </div>
-        </div>
-      ) : (
-        /* VIEW 2: SINGLE COLLECTION DETAIL VIEW */
-        <div>
-          <button type="button" onClick={() => setActiveCollectionId(null)}>
-            ← Back to All Collections
-          </button>
-
-          {isRenaming ? (
-            <div>
-              <input
-                type="text"
-                value={editName}
-                onChange={(e) => setEditName(e.target.value)}
-                autoFocus
-              />{' '}
-              <button type="button" onClick={() => handleRenameList(activeCollection._id)}>
-                Save Name
-              </button>{' '}
-              <button type="button" onClick={() => setIsRenaming(false)}>
-                Cancel
-              </button>
-            </div>
-          ) : (
-            <h1>
-              {activeCollection.isDefaultFavorites ? '★ ' : ''}
-              {activeCollection.name}{' '}
-              {!activeCollection.isDefaultFavorites && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsRenaming(true);
-                      setEditName(activeCollection.name);
-                    }}
-                  >
-                    Rename
-                  </button>{' '}
-                  <button type="button" onClick={() => setListToDelete(activeCollection)}>
-                    Delete List
-                  </button>
-                </>
-              )}
-            </h1>
-          )}
 
           {activeCollection.dishes.length === 0 ? (
-            <p>No dishes saved in this list yet.</p>
+            <div className="dd-col-empty-box">
+              <h3>No dishes saved here yet</h3>
+              <p>
+                Tap the ☆ or ☰ button on any dish across DishDive to add it to this list.
+              </p>
+              <Link to="/" className="dd-btn-solid">
+                Discover Dishes →
+              </Link>
+            </div>
           ) : (
-            <ul>
+            <div className="dd-col-dishes-grid">
               {activeCollection.dishes.map((dish) => (
-                <li key={dish._id}>
-                  <strong>{dish.name}</strong> — Rs. {dish.price} | {dish.cuisine} | ★ {dish.avgRating}
-                  {dish.restaurant && (
-                    <span> — at <em>{dish.restaurant.name}</em> ({dish.restaurant.location})</span>
-                  )}
-
-                  <div>
-                    <Link to={`/dishes/${dish._id}`}>View Dish</Link> |{' '}
-                    {dish.restaurant && (
-                      <>
-                        <Link to={`/restaurants/${dish.restaurant._id}`}>
-                          View in Restaurant
-                        </Link>{' '}
-                        |{' '}
-                      </>
-                    )}
-                    <FavoriteButton
-                      dishId={dish._id}
-                      onChange={syncAll}
-                      refreshKey={refreshKey}
-                    />{' '}
-                    <DishListMenu dishId={dish._id} onChange={syncAll} />{' '}
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveDish(activeCollection._id, dish._id)}
-                    >
-                      Remove from List
-                    </button>
+                <article className="dd-food-card" key={dish._id}>
+                  <div className="dd-food-card-media">
+                    <Link to={`/dishes/${dish._id}`} aria-label={`View ${dish.name}`}>
+                      <img
+                        src={dishPhoto(dish)}
+                        onError={imageFallback}
+                        alt={dish.name}
+                        loading="lazy"
+                      />
+                    </Link>
+                    <div className="dd-food-card-quick">
+                      <FavoriteButton
+                        dishId={dish._id}
+                        onChange={syncAll}
+                        refreshKey={refreshKey}
+                      />
+                      <DishListMenu dishId={dish._id} onChange={syncAll} />
+                    </div>
                   </div>
-                </li>
+
+                  <div className="dd-food-card-body">
+                    <div className="dd-food-card-meta">
+                      <span className="dd-pill">{dish.category || 'Dish'}</span>
+                      <strong>{priceText(dish.price, dish.tags)}</strong>
+                    </div>
+
+                    <h3>
+                      <Link to={`/dishes/${dish._id}`}>{dish.name}</Link>
+                    </h3>
+
+                    {dish.restaurant && (
+                      <p className="dd-food-card-where">
+                        {dish.restaurant.name}
+                        {dish.restaurant.location ? ` · ${dish.restaurant.location}` : ''}
+                      </p>
+                    )}
+
+                    <div className="dd-food-card-rating">
+                      <span>
+                        {dish.avgRating > 0
+                          ? `★ ${Number(dish.avgRating).toFixed(1)}`
+                          : 'No reviews yet'}
+                      </span>
+                      {dish.cuisine && <span>{dish.cuisine}</span>}
+                    </div>
+
+                    <div className="dd-food-card-actions">
+                      <Link className="dd-btn-solid" to={`/dishes/${dish._id}`}>
+                        View Dish →
+                      </Link>
+                      <button
+                        type="button"
+                        className="dd-col-danger-btn"
+                        onClick={() => handleRemoveDish(activeCollection._id, dish._id)}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </article>
               ))}
-            </ul>
+            </div>
           )}
-        </div>
+        </>
       )}
-
-      <hr />
-
-      {/* Temporary Sandbox so you can test the modular buttons before Aimen's feed exists */}
-      <details open>
-        <summary>
-          <strong>Test Sandbox: Simulated Food Feed (Delete once Aimen&apos;s Feed is done)</strong>
-        </summary>
-        <ul>
-          {allDishes.map((dish) => (
-            <li key={dish._id}>
-              <strong>{dish.name}</strong> — Rs. {dish.price}
-              {dish.restaurant && <span> ({dish.restaurant.name})</span>}{' '}
-              <FavoriteButton
-                dishId={dish._id}
-                onChange={syncAll}
-                refreshKey={refreshKey}
-              />{' '}
-              <DishListMenu dishId={dish._id} onChange={syncAll} />
-            </li>
-          ))}
-        </ul>
-      </details>
     </div>
   );
 }
