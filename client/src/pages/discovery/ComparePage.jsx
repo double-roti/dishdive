@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import UnifiedComparePage from './UnifiedComparePage';
+import { readCatalogueSelection } from './catalogueSelection';
 import api from '../../axios';
 import {
   dishPhoto,
@@ -21,7 +23,7 @@ function readSavedIds() {
   }
 }
 
-export default function ComparePage() {
+function DatabaseComparePage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const ids = params.get('ids') || readSavedIds();
@@ -124,4 +126,18 @@ export default function ComparePage() {
       </div>
     </main>
   );
+}
+
+// Keep both comparison modes on the same /compare URL:
+// - Restaurant Menus: locally selected items from the 159-dish catalogue.
+// - Discover (MongoDB): compare actual database dish IDs via ?ids=...
+// The source parameter disambiguates the two without altering other routes.
+export default function ComparePage() {
+  const [params] = useSearchParams();
+  const source = params.get('source');
+  const hasDatabaseIds = Boolean(params.get('ids'));
+  const showCatalogue = source === 'catalogue' ||
+    (!hasDatabaseIds && source !== 'database' && readCatalogueSelection().length > 0);
+
+  return showCatalogue ? <UnifiedComparePage /> : <DatabaseComparePage />;
 }

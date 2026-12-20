@@ -3,7 +3,7 @@ import { readCatalogueSelection, saveCatalogueSelection } from './catalogueSelec
 import './cataloguePolish.css';
 import { dishImage } from './cataloguePhotoLibrary';
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { catalogueRestaurants, catalogueDishes } from './catalogueData';
 import './catalogue.css';
 
@@ -54,6 +54,7 @@ function MenuCard({ dish, selected, onToggle, onOpen }) {
 }
 
 export default function CataloguePage() {
+  const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [restaurant, setRestaurant] = useState('all');
   const [category, setCategory] = useState('All');
@@ -61,7 +62,6 @@ export default function CataloguePage() {
   const [selected, setSelected] = useState(readCatalogueSelection);
   useEffect(() => { saveCatalogueSelection(selected); }, [selected]);
   const [openDish, setOpenDish] = useState(null);
-  const [showCompare, setShowCompare] = useState(false);
   const [notice, setNotice] = useState('');
 
   const visible = useMemo(() => {
@@ -78,7 +78,12 @@ export default function CataloguePage() {
   }, [query, restaurant, category, sort]);
 
   const count = visible.reduce((n,r) => n + r.sections.reduce((m,s) => m + s.items.length,0),0);
-  const picked = selected.map(id => catalogueDishes.find(d => d.id === id)).filter(Boolean);
+
+  function openComparisonPage() {
+    if (selected.length < 2) return;
+    saveCatalogueSelection(selected);
+    navigate('/compare?source=catalogue');
+  }
 
   function toggle(id) {
     setNotice('');
@@ -139,7 +144,7 @@ export default function CataloguePage() {
     </section>)}
     <div className="menu-disclaimer">This is a student-built menu-discovery prototype, not an ordering service or an official partnership. Menu names and snapshot prices are based on publicly listed menus; availability and prices can vary. Cards show local illustrative food photographs matched by dish type. Photos may differ from the restaurant serving or plating. Published photos remain property of their publishers. Visit the linked restaurant menus for current details.</div>
 
-    {selected.length>0 && <div className="menu-compare-bar"><div><b>{selected.length} / 3 selected</b><small>{notice || (selected.length<2?'Choose one more dish to compare':'Ready to compare your choices')}</small></div><div><button type="button" onClick={()=>setSelected([])} className="menu-secondary-btn">Clear</button><button className="menu-primary-btn" type="button" disabled={selected.length<2} onClick={()=>setShowCompare(true)}>Compare dishes →</button></div></div>}
+    {selected.length>0 && <div className="menu-compare-bar"><div><b>{selected.length} / 3 selected</b><small>{notice || (selected.length<2?'Choose one more dish to compare':'Ready to compare your choices')}</small></div><div><button type="button" onClick={()=>setSelected([])} className="menu-secondary-btn">Clear</button><button className="menu-primary-btn" type="button" disabled={selected.length<2} onClick={openComparisonPage}>Compare dishes →</button></div></div>}
     {openDish && <div className="menu-modal-backdrop" role="presentation" onMouseDown={e => { if(e.target===e.currentTarget)setOpenDish(null); }}>
       <div className="menu-modal" role="dialog" aria-modal="true" aria-label={openDish.name}>
         <button className="menu-modal-close" type="button" onClick={()=>setOpenDish(null)} aria-label="Close">×</button>
@@ -147,6 +152,5 @@ export default function CataloguePage() {
         <div className="menu-modal-body"><span className="menu-kicker">{openDish.restaurantName} · {openDish.category}</span><h2>{openDish.name}</h2><h3>{money(openDish.price)}</h3><p>{openDish.description}</p><p className="menu-muted">{openDish.restaurantLocation}</p><a target="_blank" rel="noopener noreferrer" href={openDish.publishedMenuUrl}>See restaurant's current menu ↗</a><button type="button" className="menu-primary-btn" onClick={()=>toggle(openDish.id)}>{selected.includes(openDish.id)?'Remove from comparison':'Add to comparison'}</button></div>
       </div>
     </div>}
-    {showCompare && <div className="menu-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setShowCompare(false);}}><div className="menu-compare-modal" role="dialog" aria-modal="true" aria-label="Dish comparison"><button className="menu-modal-close" onClick={()=>setShowCompare(false)} aria-label="Close">×</button><span className="menu-kicker">YOUR SHORTLIST</span><h2>Dish battle</h2><div className="menu-table-wrap"><table><thead><tr><th>Compare</th>{picked.map(d=><th key={d.id}>{d.name}</th>)}</tr></thead><tbody><tr><th>Photo</th>{picked.map(d=><td key={d.id}><FoodPhoto dish={d}/></td>)}</tr><tr><th>Restaurant</th>{picked.map(d=><td key={d.id}>{d.restaurantName}</td>)}</tr><tr><th>Course</th>{picked.map(d=><td key={d.id}>{d.category}</td>)}</tr><tr><th>Listed price</th>{picked.map(d=><td key={d.id}><strong>{money(d.price)}</strong></td>)}</tr><tr><th>Details</th>{picked.map(d=><td key={d.id}>{d.description}</td>)}</tr></tbody></table></div><p className="menu-muted">Prices are published-menu snapshots, not live quotes.</p></div></div>}
   </main>;
 }
