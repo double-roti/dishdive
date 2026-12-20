@@ -21,6 +21,8 @@ app.get('/api/test', (req, res) => {
     res.json({ message: 'DishDive Backend is working!' });
 });
 
+app.use('/api/dishes', require('./routes/dishRoutes'));
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
 
