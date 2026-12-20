@@ -1,0 +1,2996 @@
+{
+  "restaurants": [
+    {
+      "refId": "howdy",
+      "name": "Howdy",
+      "description": "Bold burgers, loaded starters and indulgent shakes. Discover by dish, not by restaurant.",
+      "location": "F-7/3, Islamabad",
+      "address": "Gol Market, F-7/3, Islamabad",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=howdy.pk&sz=128",
+      "site": "https://howdy.pk/menu",
+      "tag": "Burgers · Grill · Shakes",
+      "cuisine": "Fast Food"
+    },
+    {
+      "refId": "ranchers",
+      "name": "Ranchers",
+      "description": "A loaded fast-food menu of burgers, pizzas, quick bites and refreshing drinks.",
+      "location": "I-8 Markaz, Islamabad",
+      "address": "Time Square Plaza, I-8 Markaz, Islamabad",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=rancherscafe.com&sz=128",
+      "site": "https://rancherscafe.com/",
+      "tag": "Burgers · Pizzas · Fries",
+      "cuisine": "Fast Food"
+    },
+    {
+      "refId": "burning-brownie",
+      "name": "Burning Brownie",
+      "description": "Coffee dates, breakfast plates, warm brownies and beautiful little desserts.",
+      "location": "Beverly Centre, Blue Area, Islamabad",
+      "address": "Beverly Centre, F-6/1, Blue Area, Islamabad",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=burningbrownie.com&sz=128",
+      "site": "https://burningbrownie.com/",
+      "tag": "Cafe · Breakfast · Desserts",
+      "cuisine": "Continental"
+    },
+    {
+      "refId": "sage",
+      "name": "Sage Cafe & Grill",
+      "description": "Comfort food, signature pastas and starters. Published Foodpanda listing used for reference.",
+      "location": "F-7 Markaz, Islamabad",
+      "address": "Bhittai Road, F-7 Markaz, Islamabad, Pakistan",
+      "logoUrl": null,
+      "site": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7",
+      "tag": "Café & Grill · Pasta · Steaks",
+      "cuisine": "Continental"
+    },
+    {
+      "refId": "butlers",
+      "name": "Butlers Chocolate Café",
+      "description": "Chocolate, coffee, breakfast and savory café plates. Islamabad listing used for menu snapshots.",
+      "location": "F-6 Markaz, Islamabad",
+      "address": "24 School Road, F-6 Markaz, Islamabad, Pakistan",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=butlerschocolates.com&sz=128",
+      "site": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe",
+      "tag": "Chocolate · Café Dining · Coffee",
+      "cuisine": "Continental"
+    },
+    {
+      "refId": "loafology",
+      "name": "Loafology",
+      "description": "All-day bakery café menus from Loafology’s own website (prices exclude GST).",
+      "location": "Blue Area, Islamabad",
+      "address": "108-W Jinnah Avenue, G-7/2 Blue Area, Islamabad, Pakistan",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=loafology.com&sz=128",
+      "site": "https://loafology.com/pages/our-menu",
+      "tag": "Artisan Bakery · Breakfast · Coffee",
+      "cuisine": "Continental"
+    },
+    {
+      "refId": "english-tea-house",
+      "name": "English Tea House",
+      "description": "Breakfast, tea, dessert and continental dining. Items verified on the published menu.",
+      "location": "F-7/2, Islamabad",
+      "address": "Street 16, F-7/2, Islamabad, Pakistan",
+      "logoUrl": "https://www.google.com/s2/favicons?domain=englishteahouse.pk&sz=128",
+      "site": "https://englishteahouse.pk/menu",
+      "tag": "Tea Room · All-day Dining · Pastries",
+      "cuisine": "Continental"
+    },
+    {
+      "refId": "tuscany",
+      "name": "Tuscany Courtyard",
+      "description": "Italian-style pastas, flatbreads and café drinks, as published for the Islamabad branch.",
+      "location": "Kohsar Market F-6, Islamabad",
+      "address": "Kohsar Market, F-6/3, Islamabad, Pakistan",
+      "logoUrl": null,
+      "site": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm",
+      "tag": "Italian · Continental · Courtyard Dining",
+      "cuisine": "Italian"
+    },
+    {
+      "refId": "asian-wok",
+      "name": "Asian Wok",
+      "description": "Dumplings, soups, wok dishes and sides from the F-11 branch listing.",
+      "location": "F-11 Markaz, Islamabad",
+      "address": "Aura Square, F-11 Markaz, Islamabad, Pakistan",
+      "logoUrl": null,
+      "site": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11",
+      "tag": "Pan-Asian · Chinese · Thai",
+      "cuisine": "Asian"
+    }
+  ],
+  "dishes": [
+    {
+      "refId": "catalogue-howdy-billy-s-chillies-0-0",
+      "restaurantRef": "howdy",
+      "name": "Billy’s Chillies",
+      "description": "Twisted chilli-cheese bites.",
+      "price": 995,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [
+        "cheese"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-billy-s-chillies-0-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-buckshots-0-1",
+      "restaurantRef": "howdy",
+      "name": "Buckshots",
+      "description": "Chicken jalapeño poppers.",
+      "price": 1195,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-buckshots-0-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-chick-teasers-0-2",
+      "restaurantRef": "howdy",
+      "name": "Chick Teasers",
+      "description": "Chicken cheese bites with fries.",
+      "price": 1195,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [
+        "cheese",
+        "chicken",
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-chick-teasers-0-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-fried-wings-0-3",
+      "restaurantRef": "howdy",
+      "name": "Fried Wings",
+      "description": "Crispy seasoned chicken wings.",
+      "price": 995,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [
+        "crispy",
+        "fried",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-fried-wings-0-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-frizza-0-4",
+      "restaurantRef": "howdy",
+      "name": "Frizza",
+      "description": "Cheesy loaded fries with jalapeños.",
+      "price": 1245,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [
+        "cheesy",
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-frizza-0-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-mooozarella-0-5",
+      "restaurantRef": "howdy",
+      "name": "Mooozarella",
+      "description": "Mozzarella sticks with marinara sauce.",
+      "price": 1095,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-mooozarella-0-5.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-rango-tango-1-0",
+      "restaurantRef": "howdy",
+      "name": "Rango Tango",
+      "description": "Grilled chicken burger with jalapeños.",
+      "price": 1045,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "grilled",
+        "chicken",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-rango-tango-1-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-wrangler-1-1",
+      "restaurantRef": "howdy",
+      "name": "Wrangler",
+      "description": "Grilled chicken breast burger.",
+      "price": 1045,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "grilled",
+        "chicken",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-wrangler-1-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-son-of-a-bun-1-2",
+      "restaurantRef": "howdy",
+      "name": "Son Of A Bun",
+      "description": "Double steak beef burger with cheese.",
+      "price": 1495,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "cheese",
+        "beef",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-son-of-a-bun-1-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-shroom-boom-1-3",
+      "restaurantRef": "howdy",
+      "name": "Shroom Boom",
+      "description": "Double beef patty with mushroom sauce.",
+      "price": 1295,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "beef",
+        "mushroom"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-shroom-boom-1-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-stinger-1-4",
+      "restaurantRef": "howdy",
+      "name": "Stinger",
+      "description": "Spicy crispy fried chicken burger.",
+      "price": 995,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "spicy",
+        "crispy",
+        "fried",
+        "chicken",
+        "burger"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-stinger-1-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-nash-1-5",
+      "restaurantRef": "howdy",
+      "name": "Nash",
+      "description": "Nashville-style fried chicken burger.",
+      "price": 895,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "fried",
+        "chicken",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-nash-1-5.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-classic-smash-1-6",
+      "restaurantRef": "howdy",
+      "name": "Classic Smash",
+      "description": "Double-smash beef burger.",
+      "price": 999,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "beef",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-classic-smash-1-6.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-curly-fries-2-0",
+      "restaurantRef": "howdy",
+      "name": "Curly Fries",
+      "description": "Curly seasoned fries.",
+      "price": 645,
+      "cuisine": "Fast Food",
+      "category": "Sides",
+      "tags": [
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-curly-fries-2-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-straight-fries-2-1",
+      "restaurantRef": "howdy",
+      "name": "Straight Fries",
+      "description": "Classic straight-cut fries.",
+      "price": 495,
+      "cuisine": "Fast Food",
+      "category": "Sides",
+      "tags": [
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-straight-fries-2-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-chocaine-3-0",
+      "restaurantRef": "howdy",
+      "name": "Chocaine",
+      "description": "Chocolate-Nutella cake.",
+      "price": 745,
+      "cuisine": "Fast Food",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-chocaine-3-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-lotus-3-1",
+      "restaurantRef": "howdy",
+      "name": "Lotus",
+      "description": "Lotus three-milk cake.",
+      "price": 995,
+      "cuisine": "Fast Food",
+      "category": "Desserts",
+      "tags": [
+        "lotus"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-lotus-3-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-mad-tilda-3-2",
+      "restaurantRef": "howdy",
+      "name": "Mad-Tilda",
+      "description": "Chocolate cake with chocolate sauce.",
+      "price": 795,
+      "cuisine": "Fast Food",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-mad-tilda-3-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-tease-cake-3-3",
+      "restaurantRef": "howdy",
+      "name": "Tease Cake",
+      "description": "San Sebastian-style cheesecake.",
+      "price": 1095,
+      "cuisine": "Fast Food",
+      "category": "Desserts",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-tease-cake-3-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-chocolate-shake-4-0",
+      "restaurantRef": "howdy",
+      "name": "Chocolate Shake",
+      "description": "Chocolate milkshake.",
+      "price": 695,
+      "cuisine": "Fast Food",
+      "category": "Drinks",
+      "tags": [
+        "chocolate",
+        "shake"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-chocolate-shake-4-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-oreo-shake-4-1",
+      "restaurantRef": "howdy",
+      "name": "Oreo Shake",
+      "description": "Oreo milkshake.",
+      "price": 895,
+      "cuisine": "Fast Food",
+      "category": "Drinks",
+      "tags": [
+        "shake",
+        "oreo"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-oreo-shake-4-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-pina-colada-4-2",
+      "restaurantRef": "howdy",
+      "name": "Pina Colada",
+      "description": "Pineapple-coconut cooler.",
+      "price": 695,
+      "cuisine": "Fast Food",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-pina-colada-4-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-howdy-zippy-lemonade-4-3",
+      "restaurantRef": "howdy",
+      "name": "Zippy Lemonade",
+      "description": "Lemonade.",
+      "price": 445,
+      "cuisine": "Fast Food",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-howdy-zippy-lemonade-4-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://howdy.pk/menu"
+    },
+    {
+      "refId": "catalogue-ranchers-messy-wings-hot-0-0",
+      "restaurantRef": "ranchers",
+      "name": "Messy Wings — Hot",
+      "description": "Six wings in hot sauce.",
+      "price": 574,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-messy-wings-hot-0-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-messy-wings-buffalo-0-1",
+      "restaurantRef": "ranchers",
+      "name": "Messy Wings — Buffalo",
+      "description": "Six wings coated in Buffalo sauce.",
+      "price": 574,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-messy-wings-buffalo-0-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-nuggets-0-2",
+      "restaurantRef": "ranchers",
+      "name": "Nuggets",
+      "description": "Crispy chicken nuggets.",
+      "price": 524,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [
+        "crispy",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-nuggets-0-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-chicken-piece-0-3",
+      "restaurantRef": "ranchers",
+      "name": "Chicken Piece",
+      "description": "Fried chicken piece.",
+      "price": 299,
+      "cuisine": "Fast Food",
+      "category": "Starters",
+      "tags": [
+        "fried",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-chicken-piece-0-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-krunch-burger-1-0",
+      "restaurantRef": "ranchers",
+      "name": "Krunch Burger",
+      "description": "Crunchy chicken fillet with mild sauce.",
+      "price": 299,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-krunch-burger-1-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-cowboy-burger-1-1",
+      "restaurantRef": "ranchers",
+      "name": "Cowboy Burger",
+      "description": "BBQ grilled chicken with cheese.",
+      "price": 699,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "cheese",
+        "grilled",
+        "chicken",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-cowboy-burger-1-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-pablito-burger-1-2",
+      "restaurantRef": "ranchers",
+      "name": "Pablito Burger",
+      "description": "Classic crispy chicken burger.",
+      "price": 699,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "crispy",
+        "chicken",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-pablito-burger-1-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-texas-jack-burger-1-3",
+      "restaurantRef": "ranchers",
+      "name": "Texas Jack Burger",
+      "description": "Double beef patty with mushrooms.",
+      "price": 999,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "beef",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-texas-jack-burger-1-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-butcher-burger-1-4",
+      "restaurantRef": "ranchers",
+      "name": "Butcher Burger",
+      "description": "Double beef patty with cheese.",
+      "price": 899,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "cheese",
+        "beef",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-butcher-burger-1-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-big-ben-burger-1-5",
+      "restaurantRef": "ranchers",
+      "name": "Big Ben Burger",
+      "description": "Crispy chicken with salad and sauce.",
+      "price": 999,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "crispy",
+        "chicken",
+        "burger",
+        "salad"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-big-ben-burger-1-5.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-crown-pizza-1-6",
+      "restaurantRef": "ranchers",
+      "name": "Crown Pizza",
+      "description": "Signature stuffed-corner pizza.",
+      "price": 1599,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "pizza"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-crown-pizza-1-6.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-chicken-tikka-pan-pizza-1-7",
+      "restaurantRef": "ranchers",
+      "name": "Chicken Tikka Pan Pizza",
+      "description": "Chicken tikka pizza; starting price.",
+      "price": 649,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "pizza"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-chicken-tikka-pan-pizza-1-7.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-chicken-fajita-pan-pizza-1-8",
+      "restaurantRef": "ranchers",
+      "name": "Chicken Fajita Pan Pizza",
+      "description": "Chicken fajita pizza; starting price.",
+      "price": 649,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "pizza"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-chicken-fajita-pan-pizza-1-8.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-ranch-special-pizza-1-9",
+      "restaurantRef": "ranchers",
+      "name": "Ranch Special Pizza",
+      "description": "Ranch special pizza; starting price.",
+      "price": 649,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "pizza"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-ranch-special-pizza-1-9.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-mughlai-pizza-1-10",
+      "restaurantRef": "ranchers",
+      "name": "Mughlai Pizza",
+      "description": "Mughlai chicken and stuffed-kebab pizza.",
+      "price": 1499,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "pizza"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-mughlai-pizza-1-10.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-tandoori-pizza-1-11",
+      "restaurantRef": "ranchers",
+      "name": "Tandoori Pizza",
+      "description": "Tandoori chicken stuffed-kebab pizza.",
+      "price": 1499,
+      "cuisine": "Fast Food",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "pizza"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-tandoori-pizza-1-11.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-whackerrr-wrap-2-0",
+      "restaurantRef": "ranchers",
+      "name": "Whackerrr Wrap",
+      "description": "Grilled chicken wrap with fresh vegetables.",
+      "price": 474,
+      "cuisine": "Fast Food",
+      "category": "Sides",
+      "tags": [
+        "grilled",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-whackerrr-wrap-2-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-frizza-2-1",
+      "restaurantRef": "ranchers",
+      "name": "Frizza",
+      "description": "Loaded fries with creamy sauce.",
+      "price": 624,
+      "cuisine": "Fast Food",
+      "category": "Sides",
+      "tags": [
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-frizza-2-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-gun-smoked-fries-2-2",
+      "restaurantRef": "ranchers",
+      "name": "Gun Smoked Fries",
+      "description": "Signature loaded fries.",
+      "price": 775,
+      "cuisine": "Fast Food",
+      "category": "Sides",
+      "tags": [
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-gun-smoked-fries-2-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-mac-n-cheese-fries-2-3",
+      "restaurantRef": "ranchers",
+      "name": "Mac N Cheese Fries",
+      "description": "Mac-and-cheese loaded fries.",
+      "price": 999,
+      "cuisine": "Fast Food",
+      "category": "Sides",
+      "tags": [
+        "cheese",
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-mac-n-cheese-fries-2-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-masala-fries-2-4",
+      "restaurantRef": "ranchers",
+      "name": "Masala Fries",
+      "description": "Fries with chaat masala.",
+      "price": 349,
+      "cuisine": "Fast Food",
+      "category": "Sides",
+      "tags": [
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-masala-fries-2-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-gourmet-cola-3-0",
+      "restaurantRef": "ranchers",
+      "name": "Gourmet Cola",
+      "description": "Regular chilled cola.",
+      "price": 110,
+      "cuisine": "Fast Food",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-gourmet-cola-3-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-ranchers-gourmet-lemon-3-1",
+      "restaurantRef": "ranchers",
+      "name": "Gourmet Lemon",
+      "description": "Regular chilled lemon drink.",
+      "price": 110,
+      "cuisine": "Fast Food",
+      "category": "Drinks",
+      "tags": [
+        "lemon"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-ranchers-gourmet-lemon-3-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://rancherscafe.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-morning-bowl-0-0",
+      "restaurantRef": "burning-brownie",
+      "name": "Morning Bowl",
+      "description": "Breakfast bowl.",
+      "price": 1300,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-morning-bowl-0-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-mushroom-up-0-1",
+      "restaurantRef": "burning-brownie",
+      "name": "Mushroom Up",
+      "description": "Breakfast with mushroom flavors.",
+      "price": 950,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "mushroom",
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-mushroom-up-0-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-waffle-0-2",
+      "restaurantRef": "burning-brownie",
+      "name": "Waffle",
+      "description": "Fresh waffle.",
+      "price": 1000,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "waffle",
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-waffle-0-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-eggwich-0-3",
+      "restaurantRef": "burning-brownie",
+      "name": "Eggwich",
+      "description": "Egg breakfast sandwich.",
+      "price": 1000,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-eggwich-0-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-green-healthy-salad-1-0",
+      "restaurantRef": "burning-brownie",
+      "name": "Green & Healthy Salad",
+      "description": "Fresh greens and salad.",
+      "price": 1100,
+      "cuisine": "Continental",
+      "category": "Starters & salads",
+      "tags": [
+        "salad"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-green-healthy-salad-1-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-combo-salad-chicken-1-1",
+      "restaurantRef": "burning-brownie",
+      "name": "Combo Salad Chicken",
+      "description": "Chicken salad.",
+      "price": 1100,
+      "cuisine": "Continental",
+      "category": "Starters & salads",
+      "tags": [
+        "chicken",
+        "salad"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-combo-salad-chicken-1-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-grilled-chicken-sandwich-2-0",
+      "restaurantRef": "burning-brownie",
+      "name": "Grilled Chicken Sandwich",
+      "description": "Grilled chicken sandwich.",
+      "price": 1100,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "grilled",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-grilled-chicken-sandwich-2-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-steak-cheese-sandwich-2-1",
+      "restaurantRef": "burning-brownie",
+      "name": "Steak & Cheese Sandwich",
+      "description": "Steak and melted cheese.",
+      "price": 1200,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "cheese"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-steak-cheese-sandwich-2-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-cheese-melt-2-0-2-2",
+      "restaurantRef": "burning-brownie",
+      "name": "Cheese Melt 2.0",
+      "description": "Cheesy toasted sandwich.",
+      "price": 1300,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "cheesy",
+        "cheese"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-cheese-melt-2-0-2-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-deli-beef-2-3",
+      "restaurantRef": "burning-brownie",
+      "name": "Deli Beef",
+      "description": "Deli-style beef sandwich.",
+      "price": 1000,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "beef"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-deli-beef-2-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-plain-brownie-3-0",
+      "restaurantRef": "burning-brownie",
+      "name": "Plain Brownie",
+      "description": "Classic chocolate brownie.",
+      "price": 375,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-plain-brownie-3-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-chocolate-tart-3-1",
+      "restaurantRef": "burning-brownie",
+      "name": "Chocolate Tart",
+      "description": "Rich chocolate tart.",
+      "price": 525,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-chocolate-tart-3-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-baked-cheese-cake-slice-3-2",
+      "restaurantRef": "burning-brownie",
+      "name": "Baked Cheese Cake Slice",
+      "description": "Slice of baked cheesecake.",
+      "price": 581,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [
+        "cheese"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-baked-cheese-cake-slice-3-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-nutella-pastry-3-3",
+      "restaurantRef": "burning-brownie",
+      "name": "Nutella Pastry",
+      "description": "Nutella pastry.",
+      "price": 482,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-nutella-pastry-3-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-eclair-3-4",
+      "restaurantRef": "burning-brownie",
+      "name": "Eclair",
+      "description": "Filled choux pastry.",
+      "price": 320,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-eclair-3-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-milk-cake-3-5",
+      "restaurantRef": "burning-brownie",
+      "name": "Milk Cake",
+      "description": "Milk cake.",
+      "price": 515,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-milk-cake-3-5.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-chocolate-fudge-pastry-3-6",
+      "restaurantRef": "burning-brownie",
+      "name": "Chocolate Fudge Pastry",
+      "description": "Chocolate fudge pastry.",
+      "price": 482,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-chocolate-fudge-pastry-3-6.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-cappuccino-4-0",
+      "restaurantRef": "burning-brownie",
+      "name": "Cappuccino",
+      "description": "Hot cappuccino.",
+      "price": 652,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-cappuccino-4-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-iced-spanish-latte-4-1",
+      "restaurantRef": "burning-brownie",
+      "name": "Iced Spanish Latte",
+      "description": "Chilled Spanish latte.",
+      "price": 829,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-iced-spanish-latte-4-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-iced-latte-4-2",
+      "restaurantRef": "burning-brownie",
+      "name": "Iced Latte",
+      "description": "Classic iced latte.",
+      "price": 662,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-iced-latte-4-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-mocha-4-3",
+      "restaurantRef": "burning-brownie",
+      "name": "Mocha",
+      "description": "Chocolate-coffee drink.",
+      "price": 829,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [
+        "chocolate",
+        "coffee"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-mocha-4-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-chocolate-shake-4-4",
+      "restaurantRef": "burning-brownie",
+      "name": "Chocolate Shake",
+      "description": "Chocolate milkshake.",
+      "price": 810,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [
+        "chocolate",
+        "shake"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-chocolate-shake-4-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-mint-lemon-soda-chiller-4-5",
+      "restaurantRef": "burning-brownie",
+      "name": "Mint & Lemon Soda Chiller",
+      "description": "Mint and lemon soda.",
+      "price": 548,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [
+        "lemon"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-mint-lemon-soda-chiller-4-5.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-burning-brownie-doodh-patti-4-6",
+      "restaurantRef": "burning-brownie",
+      "name": "Doodh Patti",
+      "description": "Classic milk tea.",
+      "price": 380,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [
+        "tea"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-burning-brownie-doodh-patti-4-6.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://burningbrownie.com/"
+    },
+    {
+      "refId": "catalogue-sage-mozzarella-cheese-sticks-0-0",
+      "restaurantRef": "sage",
+      "name": "Mozzarella Cheese Sticks",
+      "description": "Crispy cheese fingers.",
+      "price": 1095,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "cheese",
+        "crispy"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-mozzarella-cheese-sticks-0-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-buffalo-bites-0-1",
+      "restaurantRef": "sage",
+      "name": "Buffalo Bites",
+      "description": "Chicken bites and buffalo sauce.",
+      "price": 1095,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-buffalo-bites-0-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-honey-bbq-chicken-bites-0-2",
+      "restaurantRef": "sage",
+      "name": "Honey BBQ Chicken Bites",
+      "description": "Sweet barbecue-coated chicken bites.",
+      "price": 1095,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "sweet",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-honey-bbq-chicken-bites-0-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-sage-combo-platter-0-3",
+      "restaurantRef": "sage",
+      "name": "Sage Combo Platter",
+      "description": "An assortment of starters.",
+      "price": 1395,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-sage-combo-platter-0-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-dynamite-shrimps-0-4",
+      "restaurantRef": "sage",
+      "name": "Dynamite Shrimps",
+      "description": "Crispy spicy shrimps.",
+      "price": 1395,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "spicy",
+        "crispy"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-dynamite-shrimps-0-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-sage-signature-chicken-pasta-1-0",
+      "restaurantRef": "sage",
+      "name": "Sage Signature Chicken Pasta",
+      "description": "Chicken pasta in a creamy sauce.",
+      "price": 1995,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "pasta"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-sage-signature-chicken-pasta-1-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-chicken-fettuccine-alfredo-1-1",
+      "restaurantRef": "sage",
+      "name": "Chicken Fettuccine Alfredo",
+      "description": "Fettuccine in Alfredo sauce.",
+      "price": 1995,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-chicken-fettuccine-alfredo-1-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-pesto-chicken-pasta-1-2",
+      "restaurantRef": "sage",
+      "name": "Pesto Chicken Pasta",
+      "description": "Chicken pasta with basil pesto.",
+      "price": 1995,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "pasta"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-pesto-chicken-pasta-1-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-parmesan-chicken-pasta-1-3",
+      "restaurantRef": "sage",
+      "name": "Parmesan Chicken Pasta",
+      "description": "Creamy parmesan chicken pasta.",
+      "price": 1995,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "pasta"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-parmesan-chicken-pasta-1-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-classic-beef-cheese-burger-1-4",
+      "restaurantRef": "sage",
+      "name": "Classic Beef Cheese Burger",
+      "description": "Beef and cheese in a toasted bun.",
+      "price": 1495,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "cheese",
+        "beef",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-classic-beef-cheese-burger-1-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-tarragon-chicken-1-5",
+      "restaurantRef": "sage",
+      "name": "Tarragon Chicken",
+      "description": "Chicken with tarragon sauce.",
+      "price": 2195,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-tarragon-chicken-1-5.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-chicken-chilli-dry-1-6",
+      "restaurantRef": "sage",
+      "name": "Chicken Chilli Dry",
+      "description": "Spiced chicken served with rice.",
+      "price": 1795,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-chicken-chilli-dry-1-6.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-french-fries-2-0",
+      "restaurantRef": "sage",
+      "name": "French Fries",
+      "description": "French fries.",
+      "price": 595,
+      "cuisine": "Continental",
+      "category": "Sides",
+      "tags": [
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-french-fries-2-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-potato-wedges-2-1",
+      "restaurantRef": "sage",
+      "name": "Potato Wedges",
+      "description": "Golden wedges.",
+      "price": 495,
+      "cuisine": "Continental",
+      "category": "Sides",
+      "tags": [],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-potato-wedges-2-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-sage-baked-potato-2-2",
+      "restaurantRef": "sage",
+      "name": "Baked Potato",
+      "description": "Baked potato.",
+      "price": 595,
+      "cuisine": "Continental",
+      "category": "Sides",
+      "tags": [],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-sage-baked-potato-2-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/r5mb/sage-cafe-and-grill-f-7"
+    },
+    {
+      "refId": "catalogue-butlers-mediterranean-omelette-0-0",
+      "restaurantRef": "butlers",
+      "name": "Mediterranean Omelette",
+      "description": "Omelette with feta, olives and sundried tomatoes.",
+      "price": 1450,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-mediterranean-omelette-0-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-chocolate-croissant-0-1",
+      "restaurantRef": "butlers",
+      "name": "Chocolate Croissant",
+      "description": "Flaky pastry filled with chocolate.",
+      "price": 660,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "chocolate",
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-chocolate-croissant-0-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-french-toast-with-chocolate-and-berries-0-2",
+      "restaurantRef": "butlers",
+      "name": "French Toast with Chocolate and Berries",
+      "description": "Brioche French toast with chocolate and berries.",
+      "price": 1390,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "chocolate",
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-french-toast-with-chocolate-and-berries-0-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-mozzarella-sticks-1-0",
+      "restaurantRef": "butlers",
+      "name": "Mozzarella Sticks",
+      "description": "Crispy mozzarella and dip.",
+      "price": 1350,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "crispy"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-mozzarella-sticks-1-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-dynamite-chicken-1-1",
+      "restaurantRef": "butlers",
+      "name": "Dynamite Chicken",
+      "description": "Chicken bites in dynamite sauce.",
+      "price": 1300,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-dynamite-chicken-1-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-garlic-bread-1-2",
+      "restaurantRef": "butlers",
+      "name": "Garlic Bread",
+      "description": "Garlic butter toast.",
+      "price": 450,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "garlic"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-garlic-bread-1-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-penne-arrabiata-2-0",
+      "restaurantRef": "butlers",
+      "name": "Penne Arrabiata",
+      "description": "Spicy tomato penne, listed from this price.",
+      "price": 1490,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "spicy"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-penne-arrabiata-2-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-smoked-chicken-penne-2-1",
+      "restaurantRef": "butlers",
+      "name": "Smoked Chicken Penne",
+      "description": "Creamy smoked chicken penne, listed from this price.",
+      "price": 1520,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-smoked-chicken-penne-2-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-pesto-chicken-panini-2-2",
+      "restaurantRef": "butlers",
+      "name": "Pesto Chicken Panini",
+      "description": "Chicken panini with basil pesto.",
+      "price": 1450,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-pesto-chicken-panini-2-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-grilled-chicken-sandwich-2-3",
+      "restaurantRef": "butlers",
+      "name": "Grilled Chicken Sandwich",
+      "description": "Chicken on toasted focaccia.",
+      "price": 1480,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "grilled",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-grilled-chicken-sandwich-2-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-hot-chocolate-lava-cake-3-0",
+      "restaurantRef": "butlers",
+      "name": "Hot Chocolate Lava Cake",
+      "description": "Warm chocolate cake with molten center.",
+      "price": 1190,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-hot-chocolate-lava-cake-3-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-triple-chocolate-brownie-3-1",
+      "restaurantRef": "butlers",
+      "name": "Triple Chocolate Brownie",
+      "description": "Three-chocolate fudge brownie.",
+      "price": 1050,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-triple-chocolate-brownie-3-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-classic-cheesecake-3-2",
+      "restaurantRef": "butlers",
+      "name": "Classic Cheesecake",
+      "description": "Traditional cheesecake.",
+      "price": 900,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-classic-cheesecake-3-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-cappuccino-4-0",
+      "restaurantRef": "butlers",
+      "name": "Cappuccino",
+      "description": "Espresso with steamed milk, listed from this price.",
+      "price": 725,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-cappuccino-4-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-butlers-marshmallow-hot-chocolate-milk-4-1",
+      "restaurantRef": "butlers",
+      "name": "Marshmallow Hot Chocolate - Milk",
+      "description": "Milk chocolate with marshmallows.",
+      "price": 1050,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-butlers-marshmallow-hot-chocolate-milk-4-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/v1va/butlers-chocolate-cafe"
+    },
+    {
+      "refId": "catalogue-loafology-loafology-omelette-0-0",
+      "restaurantRef": "loafology",
+      "name": "Loafology Omelette",
+      "description": "Eggs, artisan cheese and sourdough.",
+      "price": 1599,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "cheese",
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-loafology-omelette-0-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-khageena-0-1",
+      "restaurantRef": "loafology",
+      "name": "Khageena",
+      "description": "Spiced scrambled eggs on sourdough.",
+      "price": 695,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-khageena-0-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-french-toast-0-2",
+      "restaurantRef": "loafology",
+      "name": "French Toast",
+      "description": "House brioche French toast.",
+      "price": 1599,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-french-toast-0-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-spinach-benedict-0-3",
+      "restaurantRef": "loafology",
+      "name": "Spinach Benedict",
+      "description": "Poached eggs and spinach on muffins.",
+      "price": 1199,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-spinach-benedict-0-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-poached-eggs-paratha-0-4",
+      "restaurantRef": "loafology",
+      "name": "Poached Eggs & Paratha",
+      "description": "Eggs, yogurt, halloumi and paratha.",
+      "price": 1995,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-poached-eggs-paratha-0-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-lasagna-1-0",
+      "restaurantRef": "loafology",
+      "name": "Lasagna",
+      "description": "Beef lasagna with cheesy béchamel.",
+      "price": 1799,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "cheesy",
+        "beef"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-lasagna-1-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-chicken-kiev-1-1",
+      "restaurantRef": "loafology",
+      "name": "Chicken Kiev",
+      "description": "Breaded chicken with garlic butter.",
+      "price": 2449,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "garlic"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-chicken-kiev-1-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-philly-cheese-stuffed-bagel-1-2",
+      "restaurantRef": "loafology",
+      "name": "Philly Cheese Stuffed Bagel",
+      "description": "Philly cheese steak bagel.",
+      "price": 1499,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "cheese"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-philly-cheese-stuffed-bagel-1-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-hen-solo-with-pesto-1-3",
+      "restaurantRef": "loafology",
+      "name": "Hen Solo with Pesto",
+      "description": "Grilled chicken and pesto on sourdough.",
+      "price": 2449,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "grilled",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-hen-solo-with-pesto-1-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-halloumi-fries-2-0",
+      "restaurantRef": "loafology",
+      "name": "Halloumi Fries",
+      "description": "Halloumi fries with yogurt dip.",
+      "price": 1549,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-halloumi-fries-2-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-seasonal-soup-2-1",
+      "restaurantRef": "loafology",
+      "name": "Seasonal Soup",
+      "description": "Ask the branch for the soup of the day.",
+      "price": 899,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "soup"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-seasonal-soup-2-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-san-sebastia-n-cheese-cake-3-0",
+      "restaurantRef": "loafology",
+      "name": "San Sebastián Cheese Cake",
+      "description": "Basque-style cheesecake.",
+      "price": 1129,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [
+        "cheese"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-san-sebastia-n-cheese-cake-3-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-caramel-crunch-cake-3-1",
+      "restaurantRef": "loafology",
+      "name": "Caramel Crunch Cake",
+      "description": "Caramel cake.",
+      "price": 785,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-caramel-crunch-cake-3-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-cinnamon-scrolls-3-2",
+      "restaurantRef": "loafology",
+      "name": "Cinnamon Scrolls",
+      "description": "Cinnamon pastry.",
+      "price": 379,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-cinnamon-scrolls-3-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-spanish-latte-4-0",
+      "restaurantRef": "loafology",
+      "name": "Spanish Latte",
+      "description": "Sweet Spanish-style latte.",
+      "price": 1349,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [
+        "sweet"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-spanish-latte-4-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-mint-margarita-4-1",
+      "restaurantRef": "loafology",
+      "name": "Mint Margarita",
+      "description": "Mint and citrus cooler.",
+      "price": 399,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-mint-margarita-4-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-loafology-iced-coffee-4-2",
+      "restaurantRef": "loafology",
+      "name": "Iced Coffee",
+      "description": "Chilled espresso and milk.",
+      "price": 999,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [
+        "coffee"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-loafology-iced-coffee-4-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://loafology.com/pages/our-menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-breakfast-wrap-0-0",
+      "restaurantRef": "english-tea-house",
+      "name": "Breakfast Wrap",
+      "description": "Egg and chicken breakfast wrap.",
+      "price": 1995,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "chicken",
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-breakfast-wrap-0-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-belgian-waffles-0-1",
+      "restaurantRef": "english-tea-house",
+      "name": "Belgian Waffles",
+      "description": "Waffles with maple syrup.",
+      "price": 1675,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-belgian-waffles-0-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-classic-french-toast-0-2",
+      "restaurantRef": "english-tea-house",
+      "name": "Classic French Toast",
+      "description": "Thick toast with sweet toppings.",
+      "price": 1545,
+      "cuisine": "Continental",
+      "category": "Breakfast",
+      "tags": [
+        "sweet",
+        "breakfast"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-classic-french-toast-0-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-nachos-fries-1-0",
+      "restaurantRef": "english-tea-house",
+      "name": "Nachos Fries",
+      "description": "Nachos cheese, salsa and jalapeños.",
+      "price": 1395,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "cheese",
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-nachos-fries-1-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-croquettes-1-1",
+      "restaurantRef": "english-tea-house",
+      "name": "Croquettes",
+      "description": "Chicken and mozzarella croquettes.",
+      "price": 1875,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-croquettes-1-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-honey-mustard-glazed-wings-1-2",
+      "restaurantRef": "english-tea-house",
+      "name": "Honey Mustard Glazed Wings",
+      "description": "Chicken wings glazed with mustard.",
+      "price": 1795,
+      "cuisine": "Continental",
+      "category": "Starters",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-honey-mustard-glazed-wings-1-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-chicken-parmesan-2-0",
+      "restaurantRef": "english-tea-house",
+      "name": "Chicken Parmesan",
+      "description": "Crusted chicken with cheese and spaghetti.",
+      "price": 2395,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "cheese",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-chicken-parmesan-2-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-fettuccine-alfredo-2-1",
+      "restaurantRef": "english-tea-house",
+      "name": "Fettuccine Alfredo",
+      "description": "Chicken Alfredo and mushrooms.",
+      "price": 2195,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-fettuccine-alfredo-2-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-fish-chips-2-2",
+      "restaurantRef": "english-tea-house",
+      "name": "Fish & Chips",
+      "description": "Battered fish and fries.",
+      "price": 2695,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-fish-chips-2-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-signature-burger-2-3",
+      "restaurantRef": "english-tea-house",
+      "name": "Signature Burger",
+      "description": "Grilled beef and cheese burger.",
+      "price": 2145,
+      "cuisine": "Continental",
+      "category": "Main courses",
+      "tags": [
+        "cheese",
+        "grilled",
+        "beef",
+        "burger"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-signature-burger-2-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-skillet-brownie-3-0",
+      "restaurantRef": "english-tea-house",
+      "name": "Skillet Brownie",
+      "description": "Brownie with warm chocolate sauce.",
+      "price": 1495,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-skillet-brownie-3-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-home-style-tiramisu-3-1",
+      "restaurantRef": "english-tea-house",
+      "name": "Home Style Tiramisu",
+      "description": "Creamy tiramisu.",
+      "price": 1495,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-home-style-tiramisu-3-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-matilda-cake-slice-3-2",
+      "restaurantRef": "english-tea-house",
+      "name": "Matilda Cake Slice",
+      "description": "Chocolate cake slice.",
+      "price": 1445,
+      "cuisine": "Continental",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-matilda-cake-slice-3-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-spanish-latte-4-0",
+      "restaurantRef": "english-tea-house",
+      "name": "Spanish Latte",
+      "description": "Spanish latte.",
+      "price": 995,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-spanish-latte-4-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-cold-coffee-4-1",
+      "restaurantRef": "english-tea-house",
+      "name": "Cold Coffee",
+      "description": "Cold coffee.",
+      "price": 975,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [
+        "coffee"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-cold-coffee-4-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-english-tea-house-cappuccino-4-2",
+      "restaurantRef": "english-tea-house",
+      "name": "Cappuccino",
+      "description": "Classic cappuccino.",
+      "price": 795,
+      "cuisine": "Continental",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-english-tea-house-cappuccino-4-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://englishteahouse.pk/menu"
+    },
+    {
+      "refId": "catalogue-tuscany-starter-sampler-serves-4-0-0",
+      "restaurantRef": "tuscany",
+      "name": "Starter Sampler (Serves 4)",
+      "description": "Selection of starters; check live menu price.",
+      "price": null,
+      "cuisine": "Italian",
+      "category": "Starters",
+      "tags": [],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-starter-sampler-serves-4-0-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-tuscany-special-nachos-0-1",
+      "restaurantRef": "tuscany",
+      "name": "Tuscany Special Nachos",
+      "description": "Tuscany-style nachos; check live menu price.",
+      "price": null,
+      "cuisine": "Italian",
+      "category": "Starters",
+      "tags": [],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-tuscany-special-nachos-0-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-tuscany-chicken-panini-1-0",
+      "restaurantRef": "tuscany",
+      "name": "Tuscany Chicken Panini",
+      "description": "Chicken panini in Tuscan sauce.",
+      "price": 1695,
+      "cuisine": "Italian",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-tuscany-chicken-panini-1-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-spicy-fettuccine-pasta-1-1",
+      "restaurantRef": "tuscany",
+      "name": "Spicy Fettuccine Pasta",
+      "description": "Creamy chicken fettuccine with peppers.",
+      "price": 1895,
+      "cuisine": "Italian",
+      "category": "Main courses",
+      "tags": [
+        "spicy",
+        "chicken",
+        "pasta"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-spicy-fettuccine-pasta-1-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-fettuccine-alfredo-pasta-1-2",
+      "restaurantRef": "tuscany",
+      "name": "Fettuccine Alfredo Pasta",
+      "description": "Grilled chicken Alfredo fettuccine.",
+      "price": 1975,
+      "cuisine": "Italian",
+      "category": "Main courses",
+      "tags": [
+        "grilled",
+        "chicken",
+        "pasta"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-fettuccine-alfredo-pasta-1-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-penne-arabiata-pasta-1-3",
+      "restaurantRef": "tuscany",
+      "name": "Penne Arabiata Pasta",
+      "description": "Tomato penne with grilled chicken.",
+      "price": 1875,
+      "cuisine": "Italian",
+      "category": "Main courses",
+      "tags": [
+        "grilled",
+        "chicken",
+        "pasta"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-penne-arabiata-pasta-1-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-chicken-parmigiana-1-4",
+      "restaurantRef": "tuscany",
+      "name": "Chicken Parmigiana",
+      "description": "Breaded chicken with tomato and cheese.",
+      "price": 2345,
+      "cuisine": "Italian",
+      "category": "Main courses",
+      "tags": [
+        "cheese",
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-chicken-parmigiana-1-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-california-chicken-1-5",
+      "restaurantRef": "tuscany",
+      "name": "California Chicken",
+      "description": "Chicken flatbread with avocado and greens.",
+      "price": 1495,
+      "cuisine": "Italian",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-california-chicken-1-5.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-chocolate-fudge-brownie-skillet-2-0",
+      "restaurantRef": "tuscany",
+      "name": "Chocolate Fudge Brownie Skillet",
+      "description": "Chocolate fudge brownie on a skillet.",
+      "price": 1375,
+      "cuisine": "Italian",
+      "category": "Desserts",
+      "tags": [
+        "chocolate"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-chocolate-fudge-brownie-skillet-2-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-cheese-cake-slice-2-1",
+      "restaurantRef": "tuscany",
+      "name": "Cheese Cake Slice",
+      "description": "Cheesecake slice.",
+      "price": 1145,
+      "cuisine": "Italian",
+      "category": "Desserts",
+      "tags": [
+        "cheese"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-cheese-cake-slice-2-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-tres-leches-cake-slice-2-2",
+      "restaurantRef": "tuscany",
+      "name": "Tres Leches Cake Slice",
+      "description": "Three-milk cake.",
+      "price": 1395,
+      "cuisine": "Italian",
+      "category": "Desserts",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-tres-leches-cake-slice-2-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-tuscany-mint-margarita-3-0",
+      "restaurantRef": "tuscany",
+      "name": "Tuscany Mint Margarita",
+      "description": "Mint-based house beverage.",
+      "price": 725,
+      "cuisine": "Italian",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-tuscany-mint-margarita-3-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-peach-iced-tea-3-1",
+      "restaurantRef": "tuscany",
+      "name": "Peach Iced Tea",
+      "description": "Peach iced tea.",
+      "price": 695,
+      "cuisine": "Italian",
+      "category": "Drinks",
+      "tags": [
+        "tea"
+      ],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-peach-iced-tea-3-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-tuscany-cappuccino-3-2",
+      "restaurantRef": "tuscany",
+      "name": "Cappuccino",
+      "description": "Espresso with steamed milk.",
+      "price": 895,
+      "cuisine": "Italian",
+      "category": "Drinks",
+      "tags": [],
+      "spiceLevel": "mild",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-tuscany-cappuccino-3-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/bjtm/tuscany-courtyard-bjtm"
+    },
+    {
+      "refId": "catalogue-asian-wok-chinese-spring-rolls-6-pcs-0-0",
+      "restaurantRef": "asian-wok",
+      "name": "Chinese Spring Rolls (6 Pcs)",
+      "description": "Chicken and vegetable spring rolls.",
+      "price": 2195,
+      "cuisine": "Asian",
+      "category": "Starters",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-chinese-spring-rolls-6-pcs-0-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-steamed-chicken-dumplings-8-pcs-0-1",
+      "restaurantRef": "asian-wok",
+      "name": "Steamed Chicken Dumplings (8 Pcs)",
+      "description": "Steamed chicken-filled dumplings.",
+      "price": 2275,
+      "cuisine": "Asian",
+      "category": "Starters",
+      "tags": [
+        "chicken",
+        "dumplings"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-steamed-chicken-dumplings-8-pcs-0-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-fried-wonton-8-pcs-0-2",
+      "restaurantRef": "asian-wok",
+      "name": "Fried Wonton (8 Pcs)",
+      "description": "Crispy wontons with savory filling.",
+      "price": 2895,
+      "cuisine": "Asian",
+      "category": "Starters",
+      "tags": [
+        "crispy",
+        "fried"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-fried-wonton-8-pcs-0-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-chilli-wings-8-pcs-0-3",
+      "restaurantRef": "asian-wok",
+      "name": "Chilli Wings (8 Pcs)",
+      "description": "Spicy wok-fried chicken wings.",
+      "price": 2475,
+      "cuisine": "Asian",
+      "category": "Starters",
+      "tags": [
+        "spicy",
+        "fried",
+        "chicken"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-chilli-wings-8-pcs-0-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-asian-wok-special-soup-0-4",
+      "restaurantRef": "asian-wok",
+      "name": "Asian Wok Special Soup",
+      "description": "Thick soup with chicken and prawns, listed from this price.",
+      "price": 2445,
+      "cuisine": "Asian",
+      "category": "Starters",
+      "tags": [
+        "chicken",
+        "soup"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-asian-wok-special-soup-0-4.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-hot-sour-soup-0-5",
+      "restaurantRef": "asian-wok",
+      "name": "Hot & Sour Soup",
+      "description": "Hot and sour chicken soup, listed from this price.",
+      "price": 2175,
+      "cuisine": "Asian",
+      "category": "Starters",
+      "tags": [
+        "chicken",
+        "soup"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-hot-sour-soup-0-5.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-kung-pao-chicken-1-0",
+      "restaurantRef": "asian-wok",
+      "name": "Kung Pao Chicken",
+      "description": "Chicken with red chillies and peanuts.",
+      "price": 3195,
+      "cuisine": "Asian",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-kung-pao-chicken-1-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-chicken-manchurian-1-1",
+      "restaurantRef": "asian-wok",
+      "name": "Chicken Manchurian",
+      "description": "Spicy tomato-sauce chicken.",
+      "price": 3195,
+      "cuisine": "Asian",
+      "category": "Main courses",
+      "tags": [
+        "spicy",
+        "chicken"
+      ],
+      "spiceLevel": "spicy",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-chicken-manchurian-1-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-mongolian-chicken-1-2",
+      "restaurantRef": "asian-wok",
+      "name": "Mongolian Chicken",
+      "description": "Chicken with vegetables and Mongolian seasoning.",
+      "price": 3195,
+      "cuisine": "Asian",
+      "category": "Main courses",
+      "tags": [
+        "chicken"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-mongolian-chicken-1-2.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-chicken-in-garlic-sauce-1-3",
+      "restaurantRef": "asian-wok",
+      "name": "Chicken in Garlic Sauce",
+      "description": "Garlic-seasoned chicken and vegetables.",
+      "price": 3195,
+      "cuisine": "Asian",
+      "category": "Main courses",
+      "tags": [
+        "chicken",
+        "garlic"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-chicken-in-garlic-sauce-1-3.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-masala-fries-2-0",
+      "restaurantRef": "asian-wok",
+      "name": "Masala Fries",
+      "description": "Spiced fries, listed from this price.",
+      "price": 1025,
+      "cuisine": "Asian",
+      "category": "Sides",
+      "tags": [
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-masala-fries-2-0.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    },
+    {
+      "refId": "catalogue-asian-wok-cheese-fries-2-1",
+      "restaurantRef": "asian-wok",
+      "name": "Cheese Fries",
+      "description": "Cheesy fries, listed from this price.",
+      "price": 1045,
+      "cuisine": "Asian",
+      "category": "Sides",
+      "tags": [
+        "cheesy",
+        "cheese",
+        "fries"
+      ],
+      "spiceLevel": "medium",
+      "photos": [
+        "/images/catalogue-gallery/catalogue-asian-wok-cheese-fries-2-1.webp"
+      ],
+      "photoType": "illustrative",
+      "sourceUrl": "https://www.foodpanda.pk/restaurant/wy4q/asian-wok-f-11"
+    }
+  ]
+}

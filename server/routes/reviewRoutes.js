@@ -1,0 +1,164 @@
+const express = require('express');
+const router = express.Router();
+const Review = require('../models/Review');
+const Dish = require('../models/Dish');
+const User = require('../models/User');
+require('../models/Restaurant');
+
+// Same temporary user helper until Ayaan finishes Auth middleware
+async function getActiveUserId(req) {
+  if (req.user && req.user._id) return req.user._id;
+  const testUser = await User.findOne({ email: 'foodie@dishdive.com' });
+  if (!testUser) {
+    throw new Error('Test user not found. Run "node seed.js" inside server/ first.');
+  }
+  return testUser._id;
+}
+
+// Automatically recalculates avgRating & reviewCount on the Dish
+async function recalculateDishRating(dishId) {
+  const reviews = await Review.find({ dish: dishId }).select('rating');
+  const reviewCount = reviews.length;
+  const avgRating =
+    reviewCount === 0
+      ? 0
+      : Number((reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1));
+
+  await Dish.findByIdAndUpdate(dishId, { avgRating, reviewCount });
+  return { avgRating, reviewCount };
+}
+
+// 1. GET /api/reviews/dish/:dishId — dish summary + all reviews for that dish
+router.get('/dish/:dishId', async (req, res) => {
+  try {
+    const currentUserId = await getActiveUserId(req);
+    const dish = await Dish.findById(req.params.dishId).populate('restaurant', 'name location');
+
+    if (!dish) {
+      return res.status(404).json({ message: 'Dish not found.' });
+    }
+
+    const reviews = await Review.find({ dish: req.params.dishId })
+      .populate('user', 'name username email')
+      .sort({ createdAt: -1 });
+
+    res.json({
+      dish,
+      reviews,
+      currentUserId: currentUserId.toString()
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// 2. POST /api/reviews/dish/:dishId — create a review
+router.post('/dish/:dishId', async (req, res) => {
+  try {
+    const userId = await getActiveUserId(req);
+    const dishId = req.params.dishId;
+    const rating = Number(req.body.rating);
+    const comment = req.body.comment ? req.body.comment.trim() : '';
+
+    if (!rating || rating < 1 || rating > 5) {
+      return res.status(400).json({ message: 'Rating must be between 1 and 5.' });
+    }
+
+    const existing = await Review.findOne({ dish: dishId, user: userId });
+    if (existing) {
+      return res
+        .status(400)
+        .json({ message: 'You already reviewed this dish. Edit your existing review instead.' });
+    }
+
+    const review = await Review.create({
+      user: userId,
+      dish: dishId,
+      rating,
+      comment,
+      photos: []
+    });
+
+    await review.populate('user', 'name username email');
+    const stats = await recalculateDishRating(dishId);
+
+    res.status(201).json({ review, stats });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// 3. PUT /api/reviews/:id — edit your own review
+router.put('/:id', async (req, res) => {
+  try {
+    const userId = await getActiveUserId(req);
+    const review = await Review.findById(req.params.id);
+
+    if (!review) {
+      return res.status(404).json({ message: 'Review not found.' });
+    }
+    if (review.user.toString() !== userId.toString()) {
+      return res.status(403).json({ message: 'You can only edit your own review.' });
+    }
+
+    const rating = Number(req.body.rating);
+    if (!rating || rating < 1 || rating > 5) {
+      return res.status(400).json({ message: 'Rating must be between 1 and 5.' });
+    }
+
+    review.rating = rating;
+    review.comment = req.body.comment ? req.body.comment.trim() : '';
+    await review.save();
+    await review.populate('user', 'name username email');
+
+    const stats = await recalculateDishRating(review.dish);
+    res.json({ review, stats });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// 4. DELETE /api/reviews/:id — delete your own review
+router.delete('/:id', async (req, res) => {
+  try {
+    const userId = await getActiveUserId(req);
+    const review = await Review.findById(req.params.id);
+
+    if (!review) {
+      return res.status(404).json({ message: 'Review not found.' });
+    }
+    if (review.user.toString() !== userId.toString()) {
+      return res.status(403).json({ message: 'You can only delete your own review.' });
+    }
+
+    const dishId = review.dish;
+    await review.deleteOne();
+    const stats = await recalculateDishRating(dishId);
+
+    res.json({ message: 'Review deleted.', stats });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// 5. POST /api/reviews/:id/report — flag a review for Malaika's Admin panel
+router.post('/:id/report', async (req, res) => {
+  try {
+    const reason = req.body.reason ? req.body.reason.trim() : 'Inappropriate content';
+    const review = await Review.findByIdAndUpdate(
+      req.params.id,
+      { isReported: true, reportReason: reason },
+      { returnDocument: 'after' }
+    ).populate('user', 'name username email');
+
+    if (!review) {
+      return res.status(404).json({ message: 'Review not found.' });
+    }
+
+    res.json(review);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+module.exports = router;
