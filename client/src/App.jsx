@@ -1,5 +1,6 @@
 import './styles/theme.css';
 import './styles/discover.css';
+
 import {
   BrowserRouter,
   Routes,
@@ -16,16 +17,21 @@ import ComparePage from './pages/discovery/ComparePage';
 import CataloguePage from './pages/discovery/CataloguePage';
 import DishDetailsPage from './pages/discovery/DishDetailsPage';
 
-// Ayaan: authentication, role-based access and AI craving search
+// Owner, admin and profile modules
+import OwnerDashboard from './pages/owner/OwnerDashboard';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import ProfilePage from './pages/profile/ProfilePage';
+import ModuleDemoLogin from './pages/owner/ModuleDemoLogin';
+
+// Authentication and AI craving search
 import { useAuth, ROLES } from './context/AuthContext';
 import ProtectedRoute from './pages/auth/ProtectedRoute';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
-import Profile from './pages/auth/Profile';
 import RoleDashboard from './pages/auth/RoleDashboard';
 import CravingSearch from './pages/ai/CravingSearch';
 
-// Haider: collections
+// Collections
 import MyCollections from './pages/collections/MyCollections';
 
 const dashboard = (role, title, endpoint) => (
@@ -56,22 +62,27 @@ function TopBar() {
           <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
             Discover
           </NavLink>
+
           <NavLink to="/catalogue" className={({ isActive }) => (isActive ? 'active' : '')}>
             Menus
           </NavLink>
+
           <NavLink to="/compare" className={({ isActive }) => (isActive ? 'active' : '')}>
             Compare
           </NavLink>
+
           <NavLink to="/collections" className={({ isActive }) => (isActive ? 'active' : '')}>
             My Collections
           </NavLink>
+
           {role === ROLES.RESTAURANT && (
-            <NavLink to="/account/restaurant" className={({ isActive }) => (isActive ? 'active' : '')}>
+            <NavLink to="/owner" className={({ isActive }) => (isActive ? 'active' : '')}>
               Owner Dashboard
             </NavLink>
           )}
+
           {role === ROLES.ADMIN && (
-            <NavLink to="/account/admin" className={({ isActive }) => (isActive ? 'active' : '')}>
+            <NavLink to="/admin" className={({ isActive }) => (isActive ? 'active' : '')}>
               Admin Panel
             </NavLink>
           )}
@@ -88,7 +99,12 @@ function TopBar() {
               <Link to="/account/me" className="dd-user-pill">
                 {user.name} · {role}
               </Link>
-              <button type="button" className="dd-btn-outline" onClick={handleLogout}>
+
+              <button
+                type="button"
+                className="dd-btn-outline"
+                onClick={handleLogout}
+              >
                 Logout
               </button>
             </>
@@ -106,7 +122,8 @@ function AppContent() {
 
       <div className="dd-main">
         <Routes>
-          {/* Discovery, menus, details & comparison */}
+
+          {/* Discovery and menus */}
           <Route path="/" element={<FoodDiscoverPage />} />
           <Route path="/discover" element={<FoodDiscoverPage />} />
           <Route path="/catalogue" element={<CataloguePage />} />
@@ -120,37 +137,83 @@ function AppContent() {
             element={<div className="dd-container"><MyCollections /></div>}
           />
 
-          {/* Auth, RBAC & AI search */}
-          <Route path="/ai" element={<div className="dd-container"><CravingSearch /></div>} />
-          <Route path="/ai-search" element={<div className="dd-container"><CravingSearch /></div>} />
-          <Route path="/login" element={<div className="dd-container"><Login /></div>} />
-          <Route path="/register" element={<div className="dd-container"><Register /></div>} />
+          {/* AI search */}
+          <Route
+            path="/ai"
+            element={<div className="dd-container"><CravingSearch /></div>}
+          />
+
+          <Route
+            path="/ai-search"
+            element={<div className="dd-container"><CravingSearch /></div>}
+          />
+
+          {/* Authentication */}
+          <Route
+            path="/login"
+            element={<div className="dd-container"><Login /></div>}
+          />
+
+          <Route
+            path="/register"
+            element={<div className="dd-container"><Register /></div>}
+          />
+
+          {/* User profile */}
           <Route
             path="/account/me"
-            element={<ProtectedRoute><div className="dd-container"><Profile /></div></ProtectedRoute>}
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
+              </ProtectedRoute>
+            }
           />
-          <Route path="/account/user" element={dashboard(ROLES.USER, 'Registered User Dashboard', '/auth/access/user')} />
-          <Route path="/account/restaurant" element={dashboard(ROLES.RESTAURANT, 'Restaurant Dashboard', '/auth/access/restaurant')} />
-          <Route path="/account/admin" element={dashboard(ROLES.ADMIN, 'Admin Dashboard', '/auth/access/admin')} />
 
-          {/* Role-gated placeholders for Malaika's upcoming views */}
-          <Route path="/restaurants/:id" element={<div className="dd-container"><h1>Restaurant Menu Page</h1></div>} />
+          {/* Role dashboards */}
+          <Route
+            path="/account/user"
+            element={dashboard(ROLES.USER, 'Registered User Dashboard', '/auth/access/user')}
+          />
+
+          <Route
+            path="/account/restaurant"
+            element={dashboard(ROLES.RESTAURANT, 'Restaurant Dashboard', '/auth/access/restaurant')}
+          />
+
+          <Route
+            path="/account/admin"
+            element={dashboard(ROLES.ADMIN, 'Admin Dashboard', '/auth/access/admin')}
+          />
+
+          {/* Restaurant menu placeholder */}
+          <Route
+            path="/restaurants/:id"
+            element={<div className="dd-container"><h1>Restaurant Menu Page</h1></div>}
+          />
+
+          {/* Module 7 - Owner dashboard */}
           <Route
             path="/owner"
             element={
               <ProtectedRoute roles={[ROLES.RESTAURANT, ROLES.ADMIN]}>
-                <div className="dd-container"><h1>Owner Dashboard</h1></div>
+                <OwnerDashboard />
               </ProtectedRoute>
             }
           />
+
+          {/* Module 8 - Admin dashboard */}
           <Route
             path="/admin"
             element={
               <ProtectedRoute roles={[ROLES.ADMIN]}>
-                <div className="dd-container"><h1>Admin Panel</h1></div>
+                <AdminDashboard />
               </ProtectedRoute>
             }
           />
+
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/module-login" element={<ModuleDemoLogin />} />
+
         </Routes>
       </div>
 
@@ -164,5 +227,8 @@ function AppContent() {
 
 export default function App() {
   const alreadyInsideRouter = useInRouterContext();
-  return alreadyInsideRouter ? <AppContent /> : <BrowserRouter><AppContent /></BrowserRouter>;
+
+  return alreadyInsideRouter
+    ? <AppContent />
+    : <BrowserRouter><AppContent /></BrowserRouter>;
 }
