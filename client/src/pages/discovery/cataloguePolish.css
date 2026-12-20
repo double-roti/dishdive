@@ -1,0 +1,29 @@
+/* DISHDIVE Catalogue: rounded editorial cards and soft organic corner details. */
+.dd-catalogue-page { --leaf:#284b36; --cream:#f8f7f1; --menu-border:#dce5da; background:linear-gradient(180deg,#fbfaf6 0%,#f7f8f5 60%,#fff 100%)!important; color:#243329; }
+.dd-catalogue-page .menu-intro { border-radius:34px; border:1px solid #d9e4d8; background:radial-gradient(ellipse at right top,#e8efdf 0%,transparent 37%),radial-gradient(circle at left bottom,#f4eede 0%,transparent 38%),#fff; box-shadow:0 20px 50px #233a260b; }
+.dd-catalogue-page .menu-intro:before, .dd-catalogue-page .menu-intro:after { content:'';pointer-events:none;position:absolute; width:240px;height:190px; border-radius:50% 35% 70% 30%; border:2px solid #73946a33; right:-96px;top:-102px; transform:rotate(23deg);}
+.dd-catalogue-page .menu-intro:after {width:170px;height:140px;right:auto;left:-75px;top:auto;bottom:-75px;transform:rotate(-15deg);background:#e2e9d655;}
+.dd-catalogue-page .menu-kicker, .dd-catalogue-page .menu-restaurant-tag { color:#5a795b; }
+.dd-catalogue-page .menu-restaurant {position:relative;border-radius:28px;background:#fff;box-shadow:0 15px 38px #1f3b250b;overflow:hidden;}
+.dd-catalogue-page .menu-restaurant:before { content:'';position:absolute;top:0;right:0;width:130px;height:115px;border-radius:0 0 0 100%;background:linear-gradient(135deg,#dce8d3,#faf7eb);opacity:.65;pointer-events:none; }
+.dd-catalogue-page .menu-restaurant-heading{position:relative;z-index:1}
+.dd-catalogue-page .menu-course-rule{background:#537f5b}
+.dd-catalogue-page .menu-masonry{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important;align-items:stretch!important;}
+.dd-catalogue-page .menu-card{height:100%!important;min-width:0;min-height:430px!important;position:relative;display:flex!important;flex-direction:column!important;background:#fff;border:1px solid #dfe4db!important;border-radius:23px!important;box-shadow:0 8px 22px #21352a12!important;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease;}
+.dd-catalogue-page .menu-card:hover{transform:translateY(-5px);box-shadow:0 22px 38px #21352a23!important;}
+.dd-catalogue-page .menu-card-photo-trigger{border:0!important;padding:0!important;min-height:0!important;width:100%!important;display:block!important;background:#f3f4ed!important;overflow:hidden;flex:0 0 auto;}
+.dd-catalogue-page .menu-card .menu-photo,.dd-catalogue-page .menu-card:nth-child(3n+2) .menu-photo,.dd-catalogue-page .menu-card:nth-child(4n+3) .menu-photo{width:100%!important;aspect-ratio:4/3!important;height:auto!important;min-height:0!important;position:relative!important;padding:0!important;overflow:hidden!important;}
+.dd-catalogue-page .menu-card .menu-photo img {position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;}
+.dd-catalogue-page .menu-card .menu-photo:after{content:'';position:absolute;top:0;right:0;width:42px;height:42px;background:linear-gradient(135deg,#ffffff77,#fff4);border-radius:0 0 0 100%;pointer-events:none;}
+.dd-catalogue-page .menu-card .menu-card-body{display:flex!important;flex-direction:column!important;flex:1!important;padding:16px 16px 17px;}
+.dd-catalogue-page .menu-card h4{min-height:45px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;overflow:hidden;color:#223527;}
+.dd-catalogue-page .menu-card p{min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;overflow:hidden;}
+.dd-catalogue-page .menu-card .menu-card-actions{margin-top:auto!important;}
+.dd-catalogue-page .menu-link,.dd-catalogue-page .menu-primary-btn{background:#254931!important;border-color:#254931!important;color:#fff!important;border-radius:12px!important;}
+.dd-catalogue-page .menu-photo-credit{background:#fffffff0!important;color:#395a42;border-radius:999px!important;border:1px solid #d6e1d4;font-size:10px;}
+.dd-catalogue-page .menu-course-pills button.active{background:#254931;border-color:#254931;}
+.dd-catalogue-page .menu-course-pills button:hover,.dd-catalogue-page .menu-restaurant-jump a:hover{border-color:#69906d;}
+.dd-catalogue-page .menu-hero-photos img{object-fit:cover}
+@media(max-width:1170px){.dd-catalogue-page .menu-masonry{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
+@media(max-width:850px){.dd-catalogue-page .menu-masonry{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;}.dd-catalogue-page .menu-card{min-height:415px!important;}}
+@media(max-width:530px){.dd-catalogue-page .menu-masonry{grid-template-columns:1fr!important;}.dd-catalogue-page .menu-card{min-height:405px!important;}}
