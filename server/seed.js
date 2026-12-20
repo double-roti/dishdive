@@ -39,6 +39,8 @@ async function seedDatabase() {
       location: 'F-7, Islamabad',
       address: 'Jinnah Super Market, F-7',
       isApproved: true
+    
+
     },
     {
       owner: ownerUser._id,

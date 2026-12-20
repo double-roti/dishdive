@@ -1,122 +1,46 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import MyCollections from './pages/collections/MyCollections';
+// Teammates will uncomment / add their 1 import line here when ready:
+// import Login from './pages/auth/Login';
+// import CravingSearch from './pages/ai/CravingSearch';
+// import HomeFeed from './pages/discovery/HomeFeed';
+// import CompareDishes from './pages/discovery/CompareDishes';
+// import OwnerDashboard from './pages/owner/OwnerDashboard';
+// import AdminPanel from './pages/admin/AdminPanel';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <BrowserRouter>
+      {/* Shared temp navbar so everyone can click straight to their own page */}
+      <nav>
+        <Link to="/">Feed</Link> |{' '}
+        <Link to="/ai-search">AI Search</Link> |{' '}
+        <Link to="/compare">Compare</Link> |{' '}
+        <Link to="/collections">My Collections</Link> |{' '}
+        <Link to="/owner">Owner Dashboard</Link> |{' '}
+        <Link to="/admin">Admin</Link> |{' '}
+        <Link to="/login">Login</Link>
+      </nav>
+      <hr />
 
-      <div className="ticks"></div>
+      <Routes>
+        {/* Aimen's routes */}
+        <Route path="/" element={<h1>Home Feed (Aimen)</h1>} />
+        <Route path="/compare" element={<h1>Compare Dishes (Aimen)</h1>} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        {/* Ayaan's routes */}
+        <Route path="/login" element={<h1>Login / Register (Ayaan)</h1>} />
+        <Route path="/ai-search" element={<h1>AI Craving Search (Ayaan)</h1>} />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {/* Haider's routes */}
+        <Route path="/collections" element={<MyCollections />} />
+        <Route path="/dishes/:id" element={<h1>Dish Detail Page (Aimen + Your Reviews go here)</h1>} />
+<Route path="/restaurants/:id" element={<h1>Restaurant Menu Page (Aimen/Malaika go here)</h1>} />
+
+        {/* Malaika's routes */}
+        <Route path="/owner" element={<h1>Owner Dashboard (Malaika)</h1>} />
+        <Route path="/admin" element={<h1>Profile &amp; Admin (Malaika)</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
-export default App
