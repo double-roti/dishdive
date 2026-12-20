@@ -304,7 +304,7 @@ body {
 .dd-container .hero h1 {
   font-family: Georgia, serif;
   font-size: clamp(30px, 4vw, 48px);
-  margin: 0 0 10px;
+  margin: 0 0 28px;
   color: var(--dd-ink);
 }
 

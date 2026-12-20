@@ -1,12 +1,13 @@
 const gemini = require("./geminiService"); // used via the module object so tests can stub it
 const aliasService = require("./aliasService");
-const { sanitizeFilters, normalizePhrase } = require("../validators/aiSearchValidator");
+const { sanitizeFilters, normalizePhrase, normalizePrices } = require("../validators/aiSearchValidator");
 
 // craving -> { filters, source }.
 // 1) a saved Alias answers repeat cravings with NO Gemini call
 // 2) otherwise Gemini interprets it and we save the result for next time
 // Alias problems never break a search: they are logged and we fall back to Gemini.
-const interpret = async (query) => {
+const interpret = async (rawQuery) => {
+  const query = normalizePrices(rawQuery); // "Rs500" / "500 rs" / "Rs. 500" all become "Rs. 500"
   const phrase = normalizePhrase(query);
 
   if (phrase) {

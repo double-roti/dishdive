@@ -334,7 +334,7 @@ test("WHOLE WORD: egg matches egg/eggs but not eggplant; plural typed matches si
 test("SINGULAR RULE: both prompts ask for singular forms and prompt versions were bumped", () => {
   assert.match(gemini.SEARCH_INSTRUCTION, /SINGULAR/);
   assert.match(gemini.TAG_INSTRUCTION, /SINGULAR/);
-  assert.equal(gemini.PROMPT_VERSION, "search-v3");
+  assert.equal(gemini.PROMPT_VERSION, "search-v4");
   assert.equal(gemini.TAG_PROMPT_VERSION, "tags-v2");
 });
 
@@ -363,3 +363,33 @@ test("regex special characters in terms are escaped", () => {
 
 
 
+
+// ---------------------------------------------------------------- price spellings
+const { normalizePrices } = require("../validators/aiSearchValidator");
+
+test("PRICES: every way of writing 500 rupees becomes the same text", () => {
+  for (const w of ["Rs500", "Rs. 500", "rs 500", "Rs.500", "500 Rs.", "500rs", "500 rs", "500/-", "PKR 500", "pkr500", "500 rupees", "500 rupay", "\u20a8500"]) {
+    assert.equal(normalizePrices(`burger under ${w}`), "burger under Rs. 500", w);
+  }
+});
+
+test("PRICES: thousands separators and k are expanded; plain numbers and look-alike words untouched", () => {
+  assert.equal(normalizePrices("pizza 1,000 rupees"), "pizza Rs. 1000");
+  assert.equal(normalizePrices("pizza under Rs 2k"), "pizza under Rs. 2000");
+  assert.equal(normalizePrices("pizza under 1.5k"), "pizza under 1500");
+  assert.equal(normalizePrices("Rs. 300 se Rs. 600 tak"), "Rs. 300 se Rs. 600 tak");
+  assert.equal(normalizePrices("under 500"), "under 500");
+  assert.equal(normalizePrices("bars 500"), "bars 500");
+  assert.equal(normalizePrices("500 rs pizza and 200 rs fries"), "Rs. 500 pizza and Rs. 200 fries");
+});
+
+test("PRICES: different spellings of one price share ONE saved search and Gemini sees the same text", async () => {
+  const spy = mock.method(gemini, "interpretCraving", async () => ({ ...base, mainDish: "burger", maxPrice: 500 }));
+  await search({ query: "burger under Rs500" });
+  const second = await search({ query: "burger under 500 Rs." });
+  const third = await search({ query: "Burger under Rs. 500" });
+  assert.equal(spy.mock.callCount(), 1);
+  assert.equal(spy.mock.calls[0].arguments[0], "burger under Rs. 500");
+  assert.equal(second.body.source, "alias");
+  assert.equal(third.body.source, "alias");
+});

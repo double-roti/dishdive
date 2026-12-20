@@ -216,9 +216,6 @@ export default function FoodDiscoverPage() {
       <section className="dd-hero-banner">
         <span className="dd-eyebrow">DISCOVER FOOD, NOT RESTAURANTS</span>
         <h1>What are you craving right now?</h1>
-        <p className="dd-hero-sub">
-          Describe a flavor, dish, or budget in plain English or Roman Urdu—or browse top-rated dishes across Islamabad below.
-        </p>
 
         <form
           className="dd-ai-bar"
@@ -233,10 +230,10 @@ export default function FoodDiscoverPage() {
             onChange={(e) => setAiQuery(e.target.value)}
             maxLength={300}
             placeholder="Try: spicy cheesy burger under Rs. 1000, creamy pasta, sweet brownie..."
-            aria-label="AI Craving Search"
+            aria-label="Search for a dish"
           />
           <button type="submit" className="dd-btn-solid" disabled={aiLoading}>
-            {aiLoading ? 'Searching…' : '✨ AI Craving Search'}
+            {aiLoading ? 'Searching…' : 'Search'}
           </button>
           {aiResult && (
             <button
@@ -274,7 +271,7 @@ export default function FoodDiscoverPage() {
         <section className="dd-shelf dd-ai-results-box">
           <div className="dd-shelf-head">
             <div>
-              <span className="dd-eyebrow">AI CRAVING MATCHES</span>
+              <span className="dd-eyebrow">YOUR MATCHES</span>
               <h2>
                 {aiResult.foodRelated === false
                   ? 'Not a food craving'

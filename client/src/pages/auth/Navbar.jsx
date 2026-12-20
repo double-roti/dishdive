@@ -12,7 +12,7 @@ export default function Navbar() {
     <header className="nav">
       <Link to="/" className="brand">🍽️ DishDive</Link>
       <nav>
-        <NavLink to="/ai">Craving Search</NavLink>
+        <NavLink to="/ai">Search</NavLink>
         {role === ROLES.GUEST && (<><NavLink to="/login">Login</NavLink><NavLink to="/register">Register</NavLink></>)}
         {role === ROLES.USER && <NavLink to="/account/user">My Dashboard</NavLink>}
         {role === ROLES.RESTAURANT && <NavLink to="/account/restaurant">Restaurant Dashboard</NavLink>}

@@ -14,7 +14,9 @@ const errorHandler = (err, _req, res, _next) => {
 
   if (status >= 500) {
     console.error(err);
-    message = "Internal server error";
+    // Our own AppErrors (e.g. 502 AI unavailable, 503 not configured) carry a safe, user-facing message.
+    // Anything unexpected stays generic so internals are never leaked.
+    if (!(err instanceof AppError)) message = "Internal server error";
   }
   res.status(status).json({ success: false, message, ...(err.details && { errors: err.details }) });
 };

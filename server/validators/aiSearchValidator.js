@@ -64,6 +64,25 @@ const hasSearchableFilters = (f) =>
 const normalizePhrase = (q) =>
   String(q).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
 
+// People write prices many ways: "Rs500", "Rs. 500", "rs 500", "500 rs", "500Rs.", "500/-", "PKR 500",
+// "500 rupees", "1,000", "1.5k". Rewrite them ALL to one canonical form ("Rs. 500") BEFORE the saved-search
+// lookup and before Gemini, so every spelling is cached together and interpreted the same way.
+// Plain numbers with no currency ("under 500") are left alone.
+const CUR = "(?:rs\\.?|pkr|rupees?|rupay[ae]?|\u20a8)";
+const NUM = "(\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?)(k\\b)?";
+const BEFORE = new RegExp(`(?<![\\p{L}\\p{N}])${CUR}\\s*[-:]?\\s*${NUM}(?:\\s*/-)?`, "giu"); // Rs500, Rs. 500, rs-500, PKR 500
+const AFTER = new RegExp(`${NUM}\\s*(?:/-|${CUR}(?![\\p{L}\\p{N}]))`, "giu");                     // 500 rs, 500Rs., 500/-, 500 rupees
+const money = (n, k) => {
+  const v = Number(n.replace(/,/g, "")) * (k ? 1000 : 1);
+  return `Rs. ${Number.isInteger(v) ? v : v.toFixed(2).replace(/\.?0+$/, "")}`;
+};
+const BARE_K = /(?<![\p{L}\p{N}.])(\d+(?:\.\d+)?)k\b/giu; // "1.5k" with no currency -> 1500
+const normalizePrices = (q) =>
+  String(q)
+    .replace(BEFORE, (_m, n, k) => money(n, k))
+    .replace(AFTER, (_m, n, k) => money(n, k))
+    .replace(BARE_K, (_m, n) => String(Math.round(Number(n) * 1000)));
+
 // Sanitises the tags Gemini writes for a dish (open-ended, but still cleaned and capped).
 const sanitizeDishTags = (raw) => {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("AI response is not a JSON object");
@@ -73,6 +92,6 @@ const sanitizeDishTags = (raw) => {
 };
 
 module.exports = {
-  validateSearchInput, sanitizeFilters, hasSearchableFilters, normalizePhrase, sanitizeDishTags,
+  validateSearchInput, sanitizeFilters, hasSearchableFilters, normalizePhrase, normalizePrices, sanitizeDishTags,
   cleanStrings, MAX_QUERY_LENGTH, SPICE_LEVELS,
 };
