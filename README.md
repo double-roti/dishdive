@@ -29,15 +29,16 @@ cp .env.example .env      # Windows PowerShell: Copy-Item .env.example .env
 
 Fill in `server/.env`:
 
-| Variable | Required | Notes |
-| --- | --- | --- |
-| `MONGO_URI` | yes | MongoDB connection string |
-| `JWT_SECRET` | yes | Any long random string |
-| `PORT` | no | Defaults to 5000 |
-| `JWT_EXPIRES_IN` | no | Defaults to `1d` |
-| `GEMINI_API_KEY` | no | Without it, search shows a friendly "unavailable" message; the rest of the app works |
-| `GEMINI_MODEL` | no | Defaults to `gemini-3.5-flash-lite` |
-| `MALAIKA_DEMO_MODE` | no | `true` enables the `/module-login` test page (development only) |
+| Variable              | Required | Notes                                                                                |
+| --------------------- | -------- | ------------------------------------------------------------------------------------ |
+| `MONGO_URI`         | yes      | MongoDB connection string                                                            |
+| `JWT_SECRET`        | yes      | Any long random string                                                               |
+| `PORT`              | no       | Defaults to 5000                                                                     |
+| `JWT_EXPIRES_IN`    | no       | Defaults to `1d`                                                                   |
+| `GEMINI_API_KEY`    | no       | Without it, search shows a friendly "unavailable" message; the rest of the app works |
+| `GEMINI_MODEL`      | no       | Defaults to `gemini-3.5-flash-lite`                                                |
+| `AUTO_TAG` | no | Defaults to on when a Gemini key exists: new dishes get search tags automatically in the background. `false` turns it off |
+| `MALAIKA_DEMO_MODE` | no       | `true` enables the `/module-login` test page (development only)                  |
 
 `.env` is git-ignored. **Never commit it or share keys in chat or in the repository.**
 
@@ -59,12 +60,12 @@ The client calls the API at `http://localhost:5000/api`, so start the backend fi
 
 There are exactly four roles. Authorization is enforced on the backend (JWT + role middleware), not just by hiding links in the UI.
 
-| Role | Stored in DB as | What they can do |
-| --- | --- | --- |
-| Guest | not stored (not logged in) | Browse dishes and menus, view reviews, search |
-| Registered User | `user` | Everything a guest can, plus favourites/collections, writing reviews, profile |
-| Restaurant | `owner` | Registered User abilities plus the owner dashboard to manage their own restaurant's dishes |
-| Admin | `admin` | Everything, plus the admin panel to moderate restaurants, users and reviews |
+| Role            | Stored in DB as            | What they can do                                                                           |
+| --------------- | -------------------------- | ------------------------------------------------------------------------------------------ |
+| Guest           | not stored (not logged in) | Browse dishes and menus, view reviews, search                                              |
+| Registered User | `user`                   | Everything a guest can, plus favourites/collections, writing reviews, profile              |
+| Restaurant      | `owner`                  | Registered User abilities plus the owner dashboard to manage their own restaurant's dishes |
+| Admin           | `admin`                  | Everything, plus the admin panel to moderate restaurants, users and reviews                |
 
 - Anyone can register as a Registered User or Restaurant at `/register`.
 - **Admins can never self-register.** Create one from the server folder:
@@ -85,15 +86,16 @@ Type something like `spicy chicken under Rs. 800` or `bbq`. Gemini only turns th
 
 ## Useful scripts
 
-| Where | Command | Purpose |
-| --- | --- | --- |
-| `server` | `npm run dev` | Start API with auto-reload |
-| `server` | `npm test` | Run the backend test suite (uses its own throwaway test database setup) |
-| `server` | `npm run create-admin` | Create or promote an admin (see above) |
-| `server` | `npm run tag-dishes` | Pre-generate search tags for dishes (needs `GEMINI_API_KEY`) |
-| `client` | `npm run dev` | Start the frontend |
-| `client` | `npm run build` | Production build into `client/dist` |
-| `client` | `npm run lint` | Lint the frontend |
+| Where      | Command                  | Purpose                                                                 |
+| ---------- | ------------------------ | ----------------------------------------------------------------------- |
+| `server` | `npm run dev`          | Start API with auto-reload                                              |
+| `server` | `npm test`             | Run the backend test suite (uses its own throwaway test database setup) |
+| `server` | `npm run create-admin` | Create or promote an admin (see above)                                  |
+| `server` | `npm run seed-demo-reviews` | Adds clearly-labelled demo reviews (8 dishes x 6) from "Demo Reviewer" accounts. Dry run by default; `-- --apply` writes, `-- --remove --apply` undoes. Local DB only unless `--allow-remote` |
+| `server` | `npm run tag-dishes`   | Pre-generate search tags for dishes (needs `GEMINI_API_KEY`)          |
+| `client` | `npm run dev`          | Start the frontend                                                      |
+| `client` | `npm run build`        | Production build into `client/dist`                                   |
+| `client` | `npm run lint`         | Lint the frontend                                                       |
 
 > Warning: `server/seed.js` wipes the database it is pointed at. Never run it against the shared Atlas database.
 
@@ -107,4 +109,4 @@ Type something like `spicy chicken under Rs. 800` or `bbq`. Gemini only turns th
 
 ## Team
 
-Team 404, CS-05 A, Web Technologies. Authentication, role-based access control and craving search: Syed Ayaan Ahmed Mumtaz. Other modules (discovery and comparison, collections and reviews, owner dashboard, profile and admin moderation) were built by teammates.
+Team 404, CS-05 A, Web Technologies. Authentication, role-based access control and craving search: Syed Ayaan, discovery and comparison: Aimen Ijaz, collections and reviews: Haider Asif, owner dashboard, profile and admin moderation: Malaika Baqi.

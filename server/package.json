@@ -7,6 +7,7 @@
     "dev": "nodemon server.js",
     "tag-dishes": "node scripts/tagDishes.js",
     "create-admin": "node scripts/createAdmin.js",
+    "seed-demo-reviews": "node scripts/seedDemoReviews.js",
     "test": "node --test --test-concurrency=1 tests/*.test.js"
   },
   "keywords": [],
