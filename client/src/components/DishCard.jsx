@@ -55,6 +55,12 @@ export default function DishCard({ dish, selected = false, onToggleCompare }) {
           <p className="dd-food-card-desc">{dish.description}</p>
         )}
 
+        {dish.reviewMentions?.length > 0 && (
+          <p className="dd-food-card-desc">
+            <em>Reviewers mention: {dish.reviewMentions.join(", ")}</em>
+          </p>
+        )}
+
         <div className="dd-food-card-rating">
           <span>{ratingLabel}</span>
           {dish.cuisine && <span>{dish.cuisine}</span>}

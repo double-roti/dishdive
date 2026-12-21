@@ -334,7 +334,7 @@ test("WHOLE WORD: egg matches egg/eggs but not eggplant; plural typed matches si
 test("SINGULAR RULE: both prompts ask for singular forms and prompt versions were bumped", () => {
   assert.match(gemini.SEARCH_INSTRUCTION, /SINGULAR/);
   assert.match(gemini.TAG_INSTRUCTION, /SINGULAR/);
-  assert.equal(gemini.PROMPT_VERSION, "search-v5");
+  assert.equal(gemini.PROMPT_VERSION, "search-v6");
   assert.equal(gemini.TAG_PROMPT_VERSION, "tags-v3");
 });
 
@@ -459,4 +459,86 @@ test("TAGS: the tag prompt gets the restaurant name and sanitizeDishTags allows 
   const r = await tagDish(dish._id);
   assert.match(sent[0], /Test Kitchen/);
   assert.equal(r.tags.length, 16);
+});
+
+
+// ---------------------------------------------------------------- quality words + what reviewers say
+const makeReviewers = async (n) => Promise.all(Array.from({ length: n }, (_, i) => h.User.create({ name: "Rev " + i, email: "rev" + i + "@example.com", password: "x", role: "user" })));
+const review = (dish, user, rating, comment, extra = {}) => h.Review.create({ dish: dish._id, user: user._id, rating, comment, ...extra });
+
+test("QUALITY: authentic / best / traditional are sorted into qualityTags and never stay in extras or vibeTags", () => {
+  const f = sanitizeFilters({ isFoodRelated: true, mainDish: "pho", extras: ["Authentic", "beef"], vibeTags: ["traditional", "rich"], qualityTags: ["best"] });
+  assert.deepEqual(f.extras, ["beef"]);
+  assert.deepEqual(f.vibeTags, ["rich"]);
+  assert.deepEqual(f.qualityTags.sort(), ["authentic", "best", "traditional"]);
+  assert.equal(hasSearchableFilters(sanitizeFilters({ isFoodRelated: true, qualityTags: ["authentic"] })), true);
+  assert.match(gemini.SEARCH_INSTRUCTION, /qualityTags/);
+});
+
+test("QUALITY: 'authentic' next to a dish only ranks: the dish is still found even if nothing says authentic", async () => {
+  stub({ mainDish: "paratha", qualityTags: ["authentic"] });
+  const res = await search({ query: "authentic paratha" });
+  assert.deepEqual(names(res).sort(), ["Egg Paratha", "Paratha Omelette"]);
+});
+
+test("REVIEWS: with no dish named, a quality word brings the dishes that several different reviewers describe with it", async () => {
+  const [a, b, c] = await makeReviewers(3);
+  const paratha = await h.Dish.findOne({ name: "Egg Paratha" });
+  const naan = await h.Dish.findOne({ name: "Naan" });
+  await review(paratha, a, 5, "Truly authentic taste, just like home");
+  await review(paratha, b, 4, "Feels authentic and fresh");
+  await review(naan, c, 5, "authentic but only one person said so");
+  stub({ qualityTags: ["authentic"] });
+  const res = await search({ query: "something authentic" });
+  assert.deepEqual(names(res), ["Egg Paratha"], "only the dish with 2+ different reviewers qualifies, never the whole menu");
+  assert.deepEqual(res.body.dishes[0].reviewMentions, ["authentic"]);
+});
+
+test("REVIEWS: one person cannot make a dish match by repeating themselves; reported reviews are ignored", async () => {
+  const [a, b] = await makeReviewers(2);
+  const paratha = await h.Dish.findOne({ name: "Egg Paratha" });
+  await review(paratha, a, 5, "authentic");
+  await review(paratha, b, 5, "authentic", { isReported: true });
+  stub({ qualityTags: ["authentic"] });
+  const res = await search({ query: "authentic" });
+  assert.equal(res.body.count, 0);
+  assert.equal(res.body.message, "No dishes found for that search.");
+});
+
+test("REVIEWS: feeling words are found in reviews even when the dish has no tags (needs 2+ reviewers)", async () => {
+  const [a, b] = await makeReviewers(2);
+  const naan = await h.Dish.findOne({ name: "Naan" });
+  await review(naan, a, 4, "So greasy but I loved it");
+  await review(naan, b, 5, "greasy, buttery, filling");
+  stub({ vibeTags: ["greasy"] });
+  const res = await search({ query: "something greasy" });
+  assert.deepEqual(names(res), ["Naan"]);
+});
+
+test("REVIEWS: when a dish is named, reviews rank but never add other dishes (a review about a burger cannot pull in a pizza)", async () => {
+  const [a, b] = await makeReviewers(2);
+  const pizza = await h.Dish.findOne({ name: "Spicy Cheese Pizza" });
+  await review(pizza, a, 5, "better than any burger I have had");
+  await review(pizza, b, 5, "this burger-style crust is great, burger lovers will agree");
+  stub({ mainDish: "burger" });
+  assert.deepEqual(names(await search({ query: "burger" })), ["Egg Anda Burger"]);
+});
+
+test("REVIEWS: higher-rated mentions rank a dish above one with low-rated mentions of the same word", async () => {
+  const [a, b, c, d] = await makeReviewers(4);
+  const egg = await h.Dish.findOne({ name: "Egg Paratha" });
+  const omelette = await h.Dish.findOne({ name: "Paratha Omelette" });
+  await review(egg, a, 5, "crispy and authentic"); await review(egg, b, 5, "authentic crispy");
+  await review(omelette, c, 1, "supposedly authentic"); await review(omelette, d, 1, "not authentic at all, authentic claims");
+  stub({ mainDish: "paratha", qualityTags: ["authentic"] });
+  assert.equal(names(await search({ query: "authentic paratha" }))[0], "Egg Paratha");
+});
+
+test("QUALITY: 'best' with no dish returns only dishes rated clearly above the site average", async () => {
+  await h.Dish.updateOne({ name: "Egg Paratha" }, { avgRating: 4.8, reviewCount: 20 });
+  await h.Dish.updateOne({ name: "Boiled Egg" }, { avgRating: 2, reviewCount: 20 });
+  stub({ qualityTags: ["best"] });
+  const res = await search({ query: "the best food" });
+  assert.ok(names(res).includes("Egg Paratha"));
+  assert.ok(!names(res).includes("Boiled Egg"));
 });

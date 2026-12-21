@@ -9,6 +9,7 @@ export default function AiDishCard({ dish }) {
         <h3>{dish.name}</h3>
         {where && <p className="muted small">{where}</p>}
         {dish.description && <p>{dish.description}</p>}
+        {dish.reviewMentions?.length > 0 && <p className="muted small"><em>Reviewers mention: {dish.reviewMentions.join(", ")}</em></p>}
         <p className="meta">
           <strong>Rs. {dish.price}</strong> <span>⭐ {Number(dish.avgRating || 0).toFixed(1)} ({dish.reviewCount || 0} reviews)</span>
         </p>

@@ -3,6 +3,8 @@ const DishTags = require("../models/DishTags");
 require("../models/Restaurant"); // registers the model so populate("restaurant") works on its own
 const { normalizePhrase } = require("../validators/aiSearchValidator");
 const { weightedRating, getSiteAverage } = require("../utils/rating");
+const Review = require("../models/Review");
+const { RATING_WORDS } = require("../validators/aiSearchValidator");
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -100,8 +102,46 @@ const dishIdsByGeneratedTags = async (terms) => {
   return docs.map((d) => d.dish);
 };
 
+// ---- What reviewers say -----------------------------------------------------------------------------------
+// A term (authentic, greasy, huge portion...) counts for a dish only when at least MIN_REVIEWERS DIFFERENT people mention it
+// (one vote per reviewer, reported reviews ignored). Reviews only add a capped bonus and, when no dish was named, bring extra
+// candidates. Review text is matched as plain words by our own code: it is never sent to Gemini.
+const MIN_REVIEWERS = 2;
+
+// -> Map(dishId -> Map(term -> Map(reviewerId -> rating))), keeping only terms with enough distinct reviewers.
+const reviewSupport = async (terms, dishIds = null) => {
+  const out = new Map();
+  if (!terms.length || (dishIds && !dishIds.length)) return out;
+  const where = { isReported: { $ne: true }, comment: { $in: terms.map(rx) } };
+  if (dishIds) where.dish = { $in: dishIds };
+  const reviews = await Review.find(where).select("dish user rating comment").limit(3000).lean();
+  for (const r of reviews) {
+    for (const t of terms) {
+      if (!has(r.comment || "", t)) continue;
+      const byTerm = out.get(String(r.dish)) || new Map();
+      out.set(String(r.dish), byTerm);
+      const voters = byTerm.get(t) || new Map();
+      byTerm.set(t, voters);
+      voters.set(String(r.user), r.rating);
+    }
+  }
+  for (const [dish, byTerm] of out) {
+    for (const [t, voters] of byTerm) if (voters.size < MIN_REVIEWERS) byTerm.delete(t);
+    if (!byTerm.size) out.delete(dish);
+  }
+  return out;
+};
+
+// Bonus from review mentions: each supported term adds up to 1.5 (higher-rated mentions count more), total capped at 3.
+const reviewBonus = (byTerm) => {
+  if (!byTerm) return 0;
+  let s = 0;
+  for (const voters of byTerm.values()) s += Math.min(1.5, 0.4 * [...voters.values()].reduce((a, r) => a + r / 5, 0));
+  return Math.min(3, s);
+};
+
 // Relevance score. Main-dish match counts most (name > elsewhere); extras/cuisine/dietary add on top.
-const scoreDish = (dish, gen, f, required) => {
+const scoreDish = (dish, gen, f, required, extra = {}) => {
   const name = (dish.name || "").toLowerCase();
   const hay = [dish.description, dish.cuisine, dish.category, ...(dish.tags || []), ...gen.tags, ...gen.synonyms, ...gen.ingredients]
     .join(" ").toLowerCase();
@@ -114,6 +154,11 @@ const scoreDish = (dish, gen, f, required) => {
   const soft = [...f.extras, ...f.dietaryPreferences, ...(f.cuisine ? [f.cuisine] : [])].filter((t) => !required.includes(t));
   for (const t of soft) score += has(name, t) ? 2 : has(hay, t) ? 1 : 0;
   if (!f.mainDish) score += required.reduce((s, t) => s + (has(name, t) ? 2 : has(hay, t) ? 1 : 0), 0);
+  score += extra.reviewBonus || 0;
+  // "best / top / famous / popular": favour dishes rated clearly above the site average (capped).
+  if ((f.qualityTags || []).some((w) => RATING_WORDS.has(w)) && extra.rating !== undefined) {
+    score += Math.min(2, Math.max(0, (extra.rating - extra.siteAvg) * 2));
+  }
   return score;
 };
 
@@ -122,7 +167,11 @@ const searchDishes = async (filters, { query = "", limit = 20 } = {}) => {
   const tagIds = await dishIdsByGeneratedTags(required);
   const siteAvg = await getSiteAverage();
 
-  const candidates = await Dish.find(buildMongoFilter(filters, required, tagIds))
+  // No dish named ("something greasy", "authentic"): dishes whose reviewers keep using the word also become candidates.
+  let reviewIds = [];
+  if (!filters.mainDish && required.length) reviewIds = [...(await reviewSupport(required)).keys()];
+
+  const candidates = await Dish.find(buildMongoFilter(filters, required, [...tagIds, ...reviewIds]))
     .populate("restaurant", "name location address")
     .limit(200)
     .lean();
@@ -130,12 +179,24 @@ const searchDishes = async (filters, { query = "", limit = 20 } = {}) => {
   const genDocs = await DishTags.find({ dish: { $in: candidates.map((d) => d._id) } }).lean();
   const genById = new Map(genDocs.map((g) => [String(g.dish), g]));
 
+  // What reviewers say about the candidates, for the soft terms (and the required ones when no dish was named).
+  const reviewTerms = [...new Set([...(filters.extras || []), ...(filters.vibeTags || []), ...(filters.qualityTags || []), ...(filters.mainDish ? [] : required)])];
+  const support = await reviewSupport(reviewTerms, candidates.map((d) => d._id));
+
+  // With no dish, cuisine or other required word, only dishes with some real signal are returned (never the whole menu)
+  // unless a hard filter (price, rating, spice) was given.
+  const hardFilter = filters.minPrice !== null || filters.maxPrice !== null || filters.minRating !== null || (filters.spiceLevel || []).length > 0;
+  const needSignal = !required.length && !hardFilter;
+
   return candidates
     .map((d) => {
       const g = genById.get(String(d._id)) || {};
       const gen = { tags: g.tags || [], synonyms: g.synonyms || [], ingredients: g.ingredients || [] };
-      return { d: { ...d, autoTags: gen.tags }, s: scoreDish(d, gen, filters, required) };
+      const byTerm = support.get(String(d._id));
+      const extra = { reviewBonus: reviewBonus(byTerm), rating: weightedRating(d.avgRating, d.reviewCount, siteAvg), siteAvg };
+      return { d: { ...d, autoTags: gen.tags, reviewMentions: byTerm ? [...byTerm.keys()] : [] }, s: scoreDish(d, gen, filters, required, extra) };
     })
+    .filter(({ s }) => !needSignal || s > 0)
     // best match first; the weighted rating (not the raw average) only breaks ties
     .sort((a, b) => b.s - a.s || weightedRating(b.d.avgRating, b.d.reviewCount, siteAvg) - weightedRating(a.d.avgRating, a.d.reviewCount, siteAvg))
     .slice(0, limit)

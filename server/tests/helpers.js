@@ -12,6 +12,7 @@ const Restaurant = require("../models/Restaurant");
 const Dish = require("../models/Dish");
 const DishTags = require("../models/DishTags");
 const Alias = require("../models/Alias");
+const Review = require("../models/Review");
 const { ROLES, toDbRole } = require("../constants/roles");
 
 // Minimal app that mounts ONLY my two routers (the team's server.js is not needed for tests).
@@ -22,7 +23,7 @@ app.use("/api/ai-search", require("../routes/aiRoutes"));
 const TEST_URI = process.env.TEST_MONGO_URI || "mongodb://127.0.0.1:27017/dishdive_test";
 
 const connect = async () => { await mongoose.connect(TEST_URI); };
-const reset = async () => { await Promise.all([User.deleteMany({}), Restaurant.deleteMany({}), Dish.deleteMany({}), DishTags.deleteMany({}), Alias.deleteMany({})]); };
+const reset = async () => { await Promise.all([User.deleteMany({}), Restaurant.deleteMany({}), Dish.deleteMany({}), DishTags.deleteMany({}), Alias.deleteMany({}), Review.deleteMany({})]); };
 const disconnect = async () => { await mongoose.disconnect(); };
 
 const registerBody = (over = {}) => ({
@@ -36,7 +37,7 @@ const createAdmin = async (email = "admin@example.com", password = "AdminPass1")
   return { email, password };
 };
 
-module.exports = { app, request, mongoose, toDbRole, connect, reset, disconnect, register, registerBody, createAdmin, User, Restaurant, Dish, DishTags, Alias, ROLES };
+module.exports = { app, request, mongoose, toDbRole, connect, reset, disconnect, register, registerBody, createAdmin, User, Restaurant, Dish, DishTags, Alias, Review, ROLES };
 
 
 

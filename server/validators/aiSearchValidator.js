@@ -22,6 +22,12 @@ const cleanStrings = (v, max = 8) =>
       )].slice(0, max)
     : [];
 
+// Words about QUALITY that no menu or database can verify. They must never be required to match: they only rank
+// (reviewers who say "authentic", then the weighted rating). "Rating words" additionally favour well-rated dishes.
+const QUALITY_WORDS = new Set(["authentic", "traditional", "original", "genuine", "legit", "real", "proper", "best", "famous", "popular", "finest", "top", "greatest"]);
+const RATING_WORDS = new Set(["best", "top", "famous", "popular", "finest", "greatest"]);
+const isQuality = (w) => QUALITY_WORDS.has(w);
+
 const cleanPhrase = (v) => (typeof v === "string" ? cleanStrings([v], 1)[0] || null : null);
 
 const cleanNumber = (v, min, max) => {
@@ -42,11 +48,17 @@ const sanitizeFilters = (raw) => {
   let maxPrice = cleanNumber(raw.maxPrice, 0, 1_000_000);
   if (minPrice !== null && maxPrice !== null && minPrice > maxPrice) [minPrice, maxPrice] = [maxPrice, minPrice];
 
+  // Quality words may arrive in qualityTags, extras or vibeTags: always sort them into qualityTags.
+  const allExtras = cleanStrings(raw.extras);
+  const allVibes = cleanStrings(raw.vibeTags, 8);
+  const qualityTags = [...new Set([...cleanStrings(raw.qualityTags, 4), ...allExtras.filter(isQuality), ...allVibes.filter(isQuality)])].slice(0, 4);
+
   return {
     isFoodRelated: raw.isFoodRelated === true, // anything but a real `true` counts as "not food"
     mainDish: cleanPhrase(raw.mainDish),
-    extras: cleanStrings(raw.extras),
-    vibeTags: cleanStrings(raw.vibeTags, 8),
+    extras: allExtras.filter((w) => !isQuality(w)),
+    vibeTags: allVibes.filter((w) => !isQuality(w)),
+    qualityTags,
     cuisine: cleanPhrase(raw.cuisine),
     // The Dish schema has no dietary field, so these are matched as text (tags/description).
     dietaryPreferences: cleanStrings(raw.dietaryPreferences, 4),
@@ -60,7 +72,7 @@ const sanitizeFilters = (raw) => {
 // Food gate helper: true if there is at least something concrete to search for.
 // Prevents "no filters" from returning the whole menu.
 const hasSearchableFilters = (f) =>
-  !!(f.mainDish || f.extras.length || (f.vibeTags || []).length || f.cuisine || f.dietaryPreferences.length || f.spiceLevel.length ||
+  !!(f.mainDish || f.extras.length || (f.vibeTags || []).length || (f.qualityTags || []).length || f.cuisine || f.dietaryPreferences.length || f.spiceLevel.length ||
      f.minPrice !== null || f.maxPrice !== null || f.minRating !== null);
 
 // Normal form of a craving, used as the Alias cache key.
@@ -95,6 +107,6 @@ const sanitizeDishTags = (raw) => {
 };
 
 module.exports = {
-  validateSearchInput, sanitizeFilters, hasSearchableFilters, normalizePhrase, normalizePrices, sanitizeDishTags,
+  QUALITY_WORDS, RATING_WORDS, validateSearchInput, sanitizeFilters, hasSearchableFilters, normalizePhrase, normalizePrices, sanitizeDishTags,
   cleanStrings, MAX_QUERY_LENGTH, SPICE_LEVELS,
 };
