@@ -6,7 +6,7 @@
 //
 // - Reviewers are accounts named "Demo Reviewer N" with emails demo-reviewer-N@dishdive.invalid (.invalid can never
 //   receive mail) and a random password nobody knows, so nobody can log in as them.
-// - 8 dishes x 6 reviews. Safe to re-run: a demo reviewer never reviews the same dish twice.
+// - 8 dishes x 6 reviews, plus 10 more dishes x 2 hand-written reviews (68 in all). Safe to re-run: a demo reviewer never reviews the same dish twice.
 // - Refuses to touch a remote database (Atlas) unless you also pass --allow-remote. Never run it against the team's
 //   shared database without telling the team: it adds demo data everyone will see.
 const crypto = require("crypto");
@@ -98,6 +98,21 @@ const COMMENTS = {
   },
 };
 
+// A second batch spread over other restaurants: exactly 2 hand-written reviews per dish. Both reviewers of a dish use some of
+// the same words (authentic, spicy, greasy...), so review-based search has something real to find.
+const EXTRA = [
+  { name: "Doodh Patti", reviews: [[5, "Tastes authentic, just like the chai at home."], [4, "Authentic doodh patti, strong and creamy."]] },
+  { name: "Khageena", reviews: [[5, "Authentic desi breakfast, spicy and filling."], [5, "Proper authentic khageena, great with paratha."]] },
+  { name: "Poached Eggs & Paratha", reviews: [[4, "Crispy paratha, eggs poached perfectly, very filling."], [4, "Filling breakfast, though the paratha was a bit oily."]] },
+  { name: "Mughlai Pizza", reviews: [[5, "Spicy and full of desi flavour, loved the topping."], [3, "Spicy kick and a smoky desi twist."]] },
+  { name: "Tandoori Pizza", reviews: [[4, "Smoky tandoori flavour, very satisfying."], [5, "Smoky and juicy, a little greasy."]] },
+  { name: "Hot & Sour Soup", reviews: [[4, "Warming, tangy and comforting on a cold day."], [3, "Tangy and spicy, perfect comfort food."]] },
+  { name: "Kung Pao Chicken", reviews: [[5, "Spicy and authentic Chinese flavour."], [4, "Tastes authentic, nice heat and crunch."]] },
+  { name: "Chicken Parmesan", reviews: [[3, "Cheesy and greasy in the best way, very filling."], [4, "Rich, cheesy comfort food but quite greasy."]] },
+  { name: "Fish & Chips", reviews: [[4, "Crispy batter, a bit greasy but filling."], [3, "Crispy fish and thick chips, greasy for me."]] },
+  { name: "Hot Chocolate Lava Cake", reviews: [[5, "Rich, gooey and chocolatey. Absolutely worth it."], [5, "Gooey centre, rich and sweet, perfect to share."]] },
+];
+
 const pick = (arr, i) => arr[i % arr.length];
 const bucket = (r) => (r >= 4 ? "high" : r === 3 ? "mid" : "low");
 
@@ -147,6 +162,16 @@ const main = async () => {
   console.log(`\nWill add ${REVIEWS_PER_DISH} demo review(s) to each of ${chosen.length} dish(es):`);
   chosen.forEach((c, i) => console.log(`  - ${c.dish.name} (${c.dish.restaurant?.name || "?"}) ratings ${PATTERNS[i % PATTERNS.length].join(",")}`));
 
+  // The second batch: find each dish by its exact name.
+  const extraDishes = [];
+  for (const e of EXTRA) {
+    const dish = await Dish.findOne({ isAvailable: true, name: new RegExp("^" + e.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i") }).populate("restaurant", "name owner").lean();
+    if (dish) extraDishes.push({ ...e, dish });
+    else console.log(`  (skipping "${e.name}": not found in this database)`);
+  }
+  console.log(`\nAnd 2 hand-written demo review(s) each on ${extraDishes.length} more dish(es):`);
+  extraDishes.forEach((e) => console.log(`  - ${e.dish.name} (${e.dish.restaurant?.name || "?"})`));
+
   if (!APPLY) {
     console.log("\nDry run: nothing written. Add --apply to create the demo accounts and reviews.");
     return;
@@ -189,6 +214,17 @@ const main = async () => {
       created += 1;
     }
     await recalc(c.dish._id);
+  }
+  for (const [i, e] of extraDishes.entries()) {
+    const ownerId = String(e.dish.restaurant?.owner || "");
+    const eligible = reviewers.filter((r) => String(r._id) !== ownerId);
+    for (const [k, [rating, comment]] of e.reviews.entries()) {
+      const user = eligible[(i * 2 + k + 3) % eligible.length];
+      if (await Review.exists({ dish: e.dish._id, user: user._id })) continue;
+      await Review.create({ dish: e.dish._id, user: user._id, rating, comment, createdAt: new Date(Date.now() - (2 + ((i * 5 + k * 11) % 50)) * 86400000) });
+      created += 1;
+    }
+    await recalc(e.dish._id);
   }
   console.log(`\nCreated ${created} demo review(s) from ${reviewers.length} demo account(s). Ratings updated.`);
   console.log("Undo any time with:  node scripts/seedDemoReviews.js --remove --apply");

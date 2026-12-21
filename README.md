@@ -91,7 +91,7 @@ Type something like `spicy chicken under Rs. 800` or `bbq`. Gemini only turns th
 | `server` | `npm run dev`          | Start API with auto-reload                                              |
 | `server` | `npm test`             | Run the backend test suite (uses its own throwaway test database setup) |
 | `server` | `npm run create-admin` | Create or promote an admin (see above)                                  |
-| `server` | `npm run seed-demo-reviews` | Adds clearly-labelled demo reviews (8 dishes x 6) from "Demo Reviewer" accounts. Dry run by default; `-- --apply` writes, `-- --remove --apply` undoes. Local DB only unless `--allow-remote` |
+| `server` | `npm run seed-demo-reviews` | Adds clearly-labelled demo reviews (68 across 18 dishes) from "Demo Reviewer" accounts. Dry run by default; `-- --apply` writes, `-- --remove --apply` undoes. Local DB only unless `--allow-remote` |
 | `server` | `npm run tag-dishes`   | Pre-generate search tags for dishes (needs `GEMINI_API_KEY`)          |
 | `client` | `npm run dev`          | Start the frontend                                                      |
 | `client` | `npm run build`        | Production build into `client/dist`                                   |
