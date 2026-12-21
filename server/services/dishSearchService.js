@@ -8,9 +8,38 @@ const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // Whole-word match with an optional plural ending: "egg" matches "egg", "eggs", "Egg Paratha"
 // but NOT "eggplant" or "beggar".
 // A typed plural ("burgers") is reduced to its base first, so it matches "Burger" too.
+// SPELLING variants of the SAME word (not meanings): a search for any one finds dishes written with any other.
+// Everything beyond plain spelling (synonyms, new vocabulary) is handled by Gemini + the generated DishTags.
+const VARIANT_GROUPS = [
+  ["bbq", "barbeque", "barbecue", "barbq", "bar-b-q"],
+  ["kebab", "kabab", "kebap", "kabob", "kebob"],
+  ["karahi", "karai", "kadai", "kadhai", "karhai"],
+  ["biryani", "biriyani", "briyani", "biryiani"],
+  ["paratha", "parantha", "parata", "parathas"],
+  ["tikka", "tika"],
+  ["omelette", "omelet"],
+  ["doughnut", "donut"],
+  ["yogurt", "yoghurt"],
+  ["chili", "chilli"],
+  ["mayo", "mayonnaise"],
+  ["noodle", "noodles"],
+  ["haleem", "daleem"],
+  ["nihari", "nehari"],
+  ["falooda", "faluda"],
+  ["gulab jamun", "gulabjamun"],
+];
+const VARIANTS = new Map();
+for (const g of VARIANT_GROUPS) for (const w of g) VARIANTS.set(w, g);
+
+const wordPattern = (w) => {
+  const group = VARIANTS.get(w);
+  return group ? "(?:" + group.map(escapeRegex).join("|") + ")" : escapeRegex(w);
+};
+
 const rx = (t) => {
   const base = t.length > 3 && /[^s]s$/.test(t) ? t.slice(0, -1) : t;
-  return new RegExp("\\b" + escapeRegex(base) + "(?:e?s)?\\b", "i");
+  const whole = VARIANTS.get(base) ? wordPattern(base) : base.split(" ").map(wordPattern).join(" ");
+  return new RegExp("\\b" + whole + "(?:e?s)?\\b", "i");
 };
 const has = (text, term) => rx(term).test(text);
 

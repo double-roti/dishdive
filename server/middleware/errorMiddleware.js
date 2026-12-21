@@ -2,7 +2,7 @@
 
 // Consistent error shape: { success:false, message, errors? }. Internals are never leaked.
 // eslint-disable-next-line no-unused-vars
-const errorHandler = (err, _req, res, _next) => {
+const errorHandler = (err, req, res, _next) => {
   let status = err.status || 500;
   let message = err.message;
 
@@ -13,10 +13,16 @@ const errorHandler = (err, _req, res, _next) => {
   else if (err.code === 11000) { status = 409; message = "Duplicate value"; }
 
   if (status >= 500) {
-    console.error(err);
-    // Our own AppErrors (e.g. 502 AI unavailable, 503 not configured) carry a safe, user-facing message.
-    // Anything unexpected stays generic so internals are never leaked.
-    if (!(err instanceof AppError)) message = "Internal server error";
+    // Console (VS Code terminal): one clear labelled line; full stack only for unexpected crashes.
+    const where = `${req.method} ${req.originalUrl}`;
+    if (err instanceof AppError) {
+      console.error(`[error] ${where} -> ${status}: ${err.message}`);
+    } else {
+      console.error(`[error] ${where} -> unexpected ${err.name}: ${err.message}`);
+      console.error(err.stack);
+      // Users never see internals.
+      message = "Something went wrong. Please try again.";
+    }
   }
   res.status(status).json({ success: false, message, ...(err.details && { errors: err.details }) });
 };

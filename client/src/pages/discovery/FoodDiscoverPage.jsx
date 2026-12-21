@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../axios';
-import { errorMessage } from '../../context/authHelpers';
+import { searchErrorMessage } from '../../context/authHelpers';
 import DishCard from '../../components/DishCard';
 
 const COMPARE_KEY = 'dishdive.compare.ids';
@@ -94,7 +94,7 @@ export default function FoodDiscoverPage() {
       const res = await api.post('/ai-search', { query: q });
       setAiResult(res.data);
     } catch (err) {
-      setAiError(errorMessage(err));
+      setAiError(searchErrorMessage(err));
     } finally {
       setAiLoading(false);
     }
@@ -229,7 +229,7 @@ export default function FoodDiscoverPage() {
             value={aiQuery}
             onChange={(e) => setAiQuery(e.target.value)}
             maxLength={300}
-            placeholder="Try: spicy cheesy burger under Rs. 1000, creamy pasta, sweet brownie..."
+            placeholder="Search for a dish or craving…"
             aria-label="Search for a dish"
           />
           <button type="submit" className="dd-btn-solid" disabled={aiLoading}>
@@ -274,7 +274,7 @@ export default function FoodDiscoverPage() {
               <span className="dd-eyebrow">YOUR MATCHES</span>
               <h2>
                 {aiResult.foodRelated === false
-                  ? 'Not a food craving'
+                  ? 'No match found'
                   : `${aiResult.count} matching dish${aiResult.count === 1 ? '' : 'es'} for "${aiResult.query}"`}
               </h2>
             </div>

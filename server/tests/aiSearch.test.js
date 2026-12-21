@@ -104,7 +104,7 @@ test("FOOD GATE: non-food query never queries or dumps the menu", async () => {
   assert.equal(res.body.foodRelated, false);
   assert.equal(res.body.count, 0);
   assert.deepEqual(res.body.dishes, []);
-  assert.match(res.body.message, /food craving/i);
+  assert.match(res.body.message, /food search/i);
 });
 
 test("FOOD GATE: food-related but no concrete filters -> no menu dump", async () => {
@@ -392,4 +392,27 @@ test("PRICES: different spellings of one price share ONE saved search and Gemini
   assert.equal(spy.mock.calls[0].arguments[0], "burger under Rs. 500");
   assert.equal(second.body.source, "alias");
   assert.equal(third.body.source, "alias");
+});
+
+// ---------------------------------------------------------------- spelling variants
+test("VARIANTS: bbq / barbeque / barbecue find each other (both directions)", async () => {
+  await h.Dish.insertMany([
+    { restaurant: restaurantId, name: "Beef BBQ Platter", description: "grilled", price: 900, cuisine: "desi", category: "BBQ", avgRating: 4.5 },
+    { restaurant: restaurantId, name: "Smoky Ribs", description: "slow cooked barbecue ribs", price: 1200, cuisine: "american", category: "Grill", avgRating: 4.2 },
+    { restaurant: restaurantId, name: "Seekh Kabab", description: "minced beef", price: 500, cuisine: "desi", category: "Grill", avgRating: 4.1 },
+  ]);
+  for (const typed of ["bbq", "barbeque", "barbecue"]) {
+    stub({ mainDish: typed });
+    const res = await search({ query: typed });
+    assert.deepEqual(names(res).sort(), ["Beef BBQ Platter", "Smoky Ribs"], typed);
+  }
+  stub({ mainDish: "kebab" });
+  assert.deepEqual(names(await search({ query: "kebab" })), ["Seekh Kabab"]);
+});
+
+test("VARIANTS: a multi-word phrase maps each word; unrelated words are not widened", async () => {
+  assert.ok(requiredTerms({ ...base, mainDish: "barbeque chicken" }, "barbeque chicken").length);
+  const q = JSON.stringify(buildMongoFilter({ ...base, mainDish: "barbeque chicken" }, ["barbeque chicken"]), (_k, v) => (v instanceof RegExp ? v.source : v));
+  assert.match(q, /bbq\|barbeque\|barbecue/);
+  assert.doesNotMatch(q, /kebab/);
 });

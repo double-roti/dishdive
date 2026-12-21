@@ -5,7 +5,7 @@
   padding: 28px 28px 96px;
 }
 
-.dd-hero-banner {
+.dd-discover-page .dd-hero-banner {
   border: 1px solid var(--dd-border);
   border-radius: 28px;
   padding: 46px clamp(24px, 4vw, 60px);
@@ -16,7 +16,7 @@
     #ffffff;
 }
 
-.dd-eyebrow {
+.dd-discover-page .dd-eyebrow {
   display: inline-block;
   font-size: 11px;
   font-weight: 800;
@@ -26,30 +26,31 @@
   margin-bottom: 8px;
 }
 
-.dd-hero-banner h1 {
-  font-family: Georgia, serif;
+.dd-discover-page .dd-hero-banner h1 {
+  font-family: inherit;
+  font-weight: 800;
   font-size: clamp(32px, 4.6vw, 56px);
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   margin: 4px 0 30px;
   color: var(--dd-ink);
 }
 
-.dd-hero-sub {
+.dd-discover-page .dd-hero-sub {
   max-width: 680px;
   color: var(--dd-muted);
   font-size: 16px;
   margin: 0 0 22px;
 }
 
-.dd-ai-bar {
+.dd-discover-page .dd-ai-bar {
   display: flex;
   gap: 10px;
   max-width: 820px;
   flex-wrap: wrap;
 }
 
-.dd-ai-bar input {
+.dd-discover-page .dd-ai-bar input {
   flex: 1 1 300px;
   padding: 13px 16px;
   border-radius: 12px;
@@ -59,20 +60,20 @@
   color: var(--dd-ink);
 }
 
-.dd-ai-bar input:focus {
+.dd-discover-page .dd-ai-bar input:focus {
   outline: none;
   border-color: var(--dd-green);
   box-shadow: 0 0 0 3px rgba(37, 73, 49, 0.12);
 }
 
-.dd-ai-chips {
+.dd-discover-page .dd-ai-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 14px;
 }
 
-.dd-chip-btn {
+.dd-discover-page .dd-chip-btn {
   padding: 7px 13px;
   border-radius: 999px;
   border: 1px solid #d4dfd1;
@@ -83,7 +84,7 @@
   cursor: pointer;
 }
 
-.dd-chip-btn:hover {
+.dd-discover-page .dd-chip-btn:hover {
   background: #e6f0e3;
 }
 
