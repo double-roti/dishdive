@@ -98,7 +98,7 @@ function TopBar() {
           ) : (
             <>
               <Link to="/account/me" className="dd-user-pill">
-                {user.name} · {role}
+                {user.name}
               </Link>
 
               <button

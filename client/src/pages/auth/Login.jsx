@@ -1,10 +1,11 @@
 ﻿import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useAuth, ROLES } from "../../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 import { errorMessage } from "../../context/authHelpers";
 
-export const homeFor = (role) =>
-  role === ROLES.ADMIN ? "/account/admin" : role === ROLES.RESTAURANT ? "/account/restaurant" : "/account/user";
+// Everyone lands on the home page after signing in. Their role is shown only on the profile page.
+// eslint-disable-next-line no-unused-vars
+export const homeFor = (_role) => "/";
 
 export default function Login() {
   const { login } = useAuth();

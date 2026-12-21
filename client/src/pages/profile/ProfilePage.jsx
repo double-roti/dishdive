@@ -12,6 +12,7 @@ function Profile({account}){
  }catch(e){setError(messageOf(e));}finally{setBusy(false)}}
  return <ModuleLayout title="My profile" description="Your account details, food preferences and past reviews.">
   {status&&<div className="mm-success" role="status">{status}</div>}{error&&<div className="mm-error" role="alert">{error}</div>}
+  <p className="mm-muted">You are signed in as {{user:'a Registered User',owner:'a Restaurant account',admin:'an Admin'}[account.role]||account.role}.</p>
   <div className="mm-columns"><section className="mm-card"><h2>Account settings</h2><form className="mm-form" onSubmit={save}>
    <label>Full name<input value={name} onChange={e=>setName(e.target.value)} required/></label>
    <label>Email (managed by authentication)<input value={account.email} readOnly/></label>
