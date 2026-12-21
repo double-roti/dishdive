@@ -15,7 +15,7 @@ function Profile({account}){
   <div className="mm-columns"><section className="mm-card"><h2>Account settings</h2><form className="mm-form" onSubmit={save}>
    <label>Full name<input value={name} onChange={e=>setName(e.target.value)} required/></label>
    <label>Email (managed by authentication)<input value={account.email} readOnly/></label>
-   <label>Role<input value={account.role} readOnly/></label>
+   <label>Role<input value={{user:'Registered User',owner:'Restaurant',admin:'Admin'}[account.role]||account.role} readOnly/></label>
    <label>Dietary preferences (comma-separated)<input placeholder="vegetarian, halal" value={dietary} onChange={e=>setDietary(e.target.value)}/></label>
    <label>Favourite cuisines (comma-separated)<input placeholder="Pakistani, Italian" value={cuisines} onChange={e=>setCuisines(e.target.value)}/></label>
    <label>Spice tolerance<select value={spice} onChange={e=>setSpice(e.target.value)}>{['mild','medium','spicy','extra-spicy'].map(x=><option key={x}>{x}</option>)}</select></label>

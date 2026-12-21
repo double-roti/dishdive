@@ -9,7 +9,7 @@ export default function ModuleDemoLogin(){
  async function login(event){event.preventDefault();setBusy(true);setError('');try{
   const {data}=await api.post('/module-demo/login',{email,password});
   localStorage.setItem('token',data.token);
-  navigate(data.user?.role==='admin'?'/admin':'/owner');
+  window.location.assign(data.user?.role==='admin'?'/admin':'/owner'); // full reload so the app reads the new login
  }catch(e){setError(messageOf(e))}finally{setBusy(false)}}
  return <ModuleLayout title="Module test login" description="For local development only, until the regular DISHDIVE authentication pages are integrated.">
   <section className="mm-card mm-login"><h2>Owner / admin test account</h2>

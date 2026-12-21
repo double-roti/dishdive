@@ -180,3 +180,13 @@ test("deleted user's token stops working", async () => {
 });
 
 
+
+test("tokens from the team's demo login ({ userId }) are accepted like normal ones", async () => {
+  const user = await h.User.create({ name: "Demo Admin", email: "demo-admin@example.com", password: "x", role: "admin" });
+  const token = jwt.sign({ userId: String(user._id) }, process.env.JWT_SECRET, { expiresIn: "1h" });
+  const res = await request(app).get("/api/auth/me").set("Authorization", `Bearer ${token}`);
+  assert.equal(res.status, 200);
+  assert.equal(res.body.user.role, ROLES.ADMIN);
+  const bad = await request(app).get("/api/auth/me").set("Authorization", `Bearer ${jwt.sign({ nothing: 1 }, process.env.JWT_SECRET)}`);
+  assert.equal(bad.status, 401);
+});

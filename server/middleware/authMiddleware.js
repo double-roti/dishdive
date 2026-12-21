@@ -27,7 +27,8 @@ const protect = async (req, _res, next) => {
       throw new AppError("Invalid token", 401);
     }
 
-    const user = await User.findById(payload.id);
+    // Teammates' demo login signs { userId }, the real login signs { id }: accept both (same secret, same DB lookup).
+    const user = await User.findById(payload.id || payload.userId);
     if (!user) throw new AppError("User no longer exists", 401);
     if (user.isBanned) throw new AppError("This account has been suspended", 403);
     const role = toApiRole(user.role);

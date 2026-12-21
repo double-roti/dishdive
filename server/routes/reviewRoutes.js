@@ -1,5 +1,8 @@
 const express = require('express');
+const { protect, extractToken } = require('../middleware/authMiddleware');
 const router = express.Router();
+// Reading reviews is public; anything else (and any request that sends a token) is checked by protect.
+router.use((req, res, next) => (req.method === 'GET' && !extractToken(req) ? next() : protect(req, res, next)));
 const Review = require('../models/Review');
 const Dish = require('../models/Dish');
 const User = require('../models/User');
@@ -7,12 +10,7 @@ require('../models/Restaurant');
 
 // Same temporary user helper until Ayaan finishes Auth middleware
 async function getActiveUserId(req) {
-  if (req.user && req.user._id) return req.user._id;
-  const testUser = await User.findOne({ email: 'foodie@dishdive.com' });
-  if (!testUser) {
-    throw new Error('Test user not found. Run "node seed.js" inside server/ first.');
-  }
-  return testUser._id;
+  return req.user ? req.user.id : null; // null for guests reading reviews
 }
 
 // Automatically recalculates avgRating & reviewCount on the Dish
@@ -45,7 +43,7 @@ router.get('/dish/:dishId', async (req, res) => {
     res.json({
       dish,
       reviews,
-      currentUserId: currentUserId.toString()
+      currentUserId: currentUserId ? currentUserId.toString() : null
     });
   } catch (err) {
     res.status(500).json({ message: err.message });

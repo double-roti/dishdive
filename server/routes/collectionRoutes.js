@@ -1,5 +1,7 @@
 const express = require('express');
+const { protect } = require('../middleware/authMiddleware');
 const router = express.Router();
+router.use(protect); // every collection route needs a logged-in user
 const Collection = require('../models/Collection');
 const Dish = require('../models/Dish');
 const User = require('../models/User');
@@ -13,26 +15,37 @@ const dishPopulate = {
 
 // Temporary helper until Ayaan finishes Auth middleware
 async function getActiveUserId(req) {
-  if (req.user && req.user._id) return req.user._id;
-  const testUser = await User.findOne({ email: 'foodie@dishdive.com' });
-  if (!testUser) {
-    throw new Error('Test user not found. Run "node seed.js" inside server/ first.');
-  }
-  return testUser._id;
+  return req.user.id; // set by protect (the real logged-in user)
 }
 
-// Makes sure the user always has a default "Favorites" list
+// Makes sure the user always has exactly ONE default "Favorites" list.
+// The page loads collections from many dish cards at once, so several requests can try to create
+// the list at the same moment. We therefore (1) create it with an upsert and (2) merge any
+// duplicates that still slip in (or already exist) into one list, keeping every saved dish.
+const findFavorites = (userId) =>
+  Collection.find({ user: userId, isDefaultFavorites: true }).sort({ createdAt: 1, _id: 1 });
+
 async function getOrCreateFavorites(userId) {
-  let favorites = await Collection.findOne({ user: userId, isDefaultFavorites: true });
-  if (!favorites) {
-    favorites = await Collection.create({
-      user: userId,
-      name: 'Favorites',
-      isDefaultFavorites: true,
-      dishes: []
-    });
+  let all = await findFavorites(userId);
+  if (all.length === 0) {
+    await Collection.findOneAndUpdate(
+      { user: userId, isDefaultFavorites: true },
+      { $setOnInsert: { name: 'Favorites', dishes: [] } },
+      { upsert: true }
+    );
+    all = await findFavorites(userId);
   }
-  return favorites;
+  if (all.length <= 1) return all[0];
+
+  // Keep the list with the most dishes (ties: the oldest), fold the others into it, delete the extras.
+  const keeper = [...all].sort((x, y) => y.dishes.length - x.dishes.length || String(x._id).localeCompare(String(y._id)))[0];
+  const extras = all.filter((c) => String(c._id) !== String(keeper._id));
+  const movedDishes = extras.flatMap((c) => c.dishes);
+  if (movedDishes.length) {
+    await Collection.updateOne({ _id: keeper._id }, { $addToSet: { dishes: { $each: movedDishes } } });
+  }
+  await Collection.deleteMany({ _id: { $in: extras.map((c) => c._id) } });
+  return Collection.findById(keeper._id);
 }
 
 // 1. GET /api/collections
