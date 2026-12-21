@@ -7,6 +7,8 @@ const emptyRestaurant={name:'',location:'',address:'',description:'',logoUrl:''}
 const emptyDish={name:'',description:'',price:'',cuisine:'',category:'Main courses',tags:'',spiceLevel:'medium',photos:'',isAvailable:true};
 
 function Dashboard({account}) {
+ const isAdmin=account.role==='admin'; // admins can manage every restaurant and dish
+ const [dishQuery,setDishQuery]=useState(''),[dishMatches,setDishMatches]=useState([]);
  const [restaurants,setRestaurants]=useState([]),[stats,setStats]=useState({});
  const [chosen,setChosen]=useState(''),[dishes,setDishes]=useState([]);
  const [restaurantForm,setRestaurantForm]=useState(emptyRestaurant),[restaurantEditing,setRestaurantEditing]=useState('');
@@ -25,6 +27,12 @@ function Dashboard({account}) {
  },[]);
  useEffect(()=>{load().catch(e=>setError(messageOf(e)));},[load]);
  useEffect(()=>{loadDishes(chosen).catch(e=>setError(messageOf(e)));},[chosen,loadDishes]);
+ useEffect(()=>{
+  const q=dishQuery.trim();
+  if(!isAdmin||q.length<2){setDishMatches([]);return;}
+  const timer=setTimeout(()=>{api.get('/owner/dishes/search',{params:{q}}).then(r=>setDishMatches(r.data.dishes)).catch(e=>setError(messageOf(e)));},250);
+  return ()=>clearTimeout(timer);
+ },[dishQuery,isAdmin]);
  const current=restaurants.find(x=>x._id===chosen);
  const updateRestaurant=(k,v)=>setRestaurantForm(x=>({...x,[k]:v}));
  const updateDish=(k,v)=>setDishForm(x=>({...x,[k]:v}));
@@ -46,6 +54,7 @@ function Dashboard({account}) {
   catch(e){fail(e)}finally{setBusy(false)}
  }
  function editDish(d){setDishEditing(d._id);setDishForm({name:d.name,description:d.description||'',price:String(d.price),cuisine:d.cuisine||'',category:d.category||'',tags:fromTags(d.tags),spiceLevel:d.spiceLevel||'medium',photos:fromPhotos(d.photos),isAvailable:d.isAvailable!==false});setConfirmDish('');}
+ function pickFoundDish(d){setChosen(d.restaurant?._id||'');editDish(d);setDishQuery('');setDishMatches([]);window.scrollTo({top:0,behavior:'smooth'});}
  function resetDish(){setDishEditing('');setDishForm(emptyDish);setConfirmDish('');}
  async function saveDish(event){
   event.preventDefault();if(!chosen)return;
@@ -72,14 +81,14 @@ function Dashboard({account}) {
    notify(`Image uploaded (${data.storage}). Save the form to attach it.`);
   }catch(e){fail(e)}finally{setBusy(false);event.target.value=''}
  }
- return <ModuleLayout title="Restaurant management" description={`Welcome, ${account.name}. Manage your restaurant details, dishes, menus and photos.`}>
+ return <ModuleLayout title="Restaurant management" description={isAdmin?`Welcome, ${account.name}. As an admin you can manage every restaurant and dish.`:`Welcome, ${account.name}. Manage your restaurant details, dishes, menus and photos.`}>
    {status&&<div className="mm-success" role="status">{status}</div>}{error&&<div className="mm-error" role="alert">{error}</div>}
-   <div className="mm-stats"><div><b>{stats.restaurants??0}</b><span>My restaurants</span></div><div><b>{stats.dishes??0}</b><span>Menu dishes</span></div><div><b>{stats.available??0}</b><span>Available dishes</span></div><div><b>{stats.reviews??0}</b><span>Customer reviews</span></div></div>
+   <div className="mm-stats"><div><b>{stats.restaurants??0}</b><span>{isAdmin?'All restaurants':'My restaurants'}</span></div><div><b>{stats.dishes??0}</b><span>Menu dishes</span></div><div><b>{stats.available??0}</b><span>Available dishes</span></div><div><b>{stats.reviews??0}</b><span>Customer reviews</span></div></div>
    <section className="mm-columns">
-     <div className="mm-card"><div className="mm-card-heading"><h2>My restaurants</h2><span>{restaurants.length} registered</span></div>
+     <div className="mm-card"><div className="mm-card-heading"><h2>{isAdmin?'All restaurants':'My restaurants'}</h2><span>{restaurants.length} registered</span></div>
        {restaurants.length===0&&<p className="mm-muted">No restaurants yet. Create one below.</p>}
        <div className="mm-list">{restaurants.map(r=><button type="button" key={r._id} onClick={()=>{setChosen(r._id);resetDish()}} className={`mm-list-item ${chosen===r._id?'active':''}`}>
-         <b>{r.name}</b><small>{r.location} · {r.isApproved?'Approved':'Pending approval'}</small></button>)}</div>
+         <b>{r.name}</b><small>{r.location} · {r.isApproved?'Approved':'Pending approval'}{isAdmin&&r.owner?.name?` · Owner: ${r.owner.name}`:''}</small></button>)}</div>
        <hr/><h3>{restaurantEditing?'Edit restaurant':'Add a restaurant'}</h3>
        <form onSubmit={saveRestaurant} className="mm-form">
          <label>Name *<input value={restaurantForm.name} required maxLength="100" onChange={e=>updateRestaurant('name',e.target.value)}/></label>
@@ -94,6 +103,10 @@ function Dashboard({account}) {
        {current&&<div className="mm-danger-zone"><h4>Restaurant settings</h4><button type="button" className="mm-ghost" onClick={()=>editRestaurant(current)}>Edit selected restaurant</button><p className="mm-muted">Delete an empty restaurant only. Type its exact name to confirm.</p><input aria-label="Confirm restaurant name" placeholder={current.name} value={confirmRestaurant} onChange={e=>setConfirmRestaurant(e.target.value)}/><button type="button" className="mm-danger" disabled={busy||confirmRestaurant!==current.name} onClick={deleteRestaurant}>Delete restaurant</button></div>}
      </div>
      <div className="mm-card"><div className="mm-card-heading"><h2>Dish Menu</h2><span>{current?.name||'Select a restaurant'}</span></div>
+       {isAdmin&&<div className="mm-form"><label>Find any dish by name<input type="search" value={dishQuery} placeholder="Type at least 2 letters, e.g. burger" onChange={e=>setDishQuery(e.target.value)}/></label>
+         {dishQuery.trim().length>=2&&dishMatches.length===0&&<p className="mm-muted">No dish matches that name.</p>}
+         {dishMatches.length>0&&<div className="mm-list">{dishMatches.map(d=><button type="button" key={d._id} className="mm-list-item" onClick={()=>pickFoundDish(d)}><b>{d.name}</b><small>{d.restaurant?.name||'Unknown restaurant'} · {currency(d.price)} · click to edit</small></button>)}</div>}
+       </div>}
        {!current?<p className="mm-muted">Create or choose a restaurant to manage its menu.</p>:<>
          <p className="mm-muted">Menu: {dishes.length} dishes. New restaurants must be approved by an admin before they appear in public discovery.</p>
          <div className="mm-dishes">{dishes.map(d=><article key={d._id} className="mm-dish-row">
@@ -112,7 +125,7 @@ function Dashboard({account}) {
            <label className="mm-inline"><input type="checkbox" checked={dishForm.isAvailable} onChange={e=>updateDish('isAvailable',e.target.checked)}/> Available on menu</label>
            <div className="mm-actions"><button className="mm-button" disabled={busy}>{dishEditing?'Save dish':'Add dish'}</button>{dishEditing&&<button type="button" className="mm-ghost" onClick={resetDish}>Cancel edit</button>}</div>
          </form>
-         {dishEditing&&<div className="mm-danger-zone"><p>Delete this dish only if it has no reviews. Type the dish name exactly:</p><input aria-label="Confirm dish name" placeholder={dishForm.name} value={confirmDish} onChange={e=>setConfirmDish(e.target.value)}/><button type="button" className="mm-danger" disabled={busy||confirmDish!==dishForm.name} onClick={deleteDish}>Delete dish</button></div>}
+         {dishEditing&&<div className="mm-danger-zone"><p>{isAdmin?'Admin: deleting removes the dish and all its reviews. Type the dish name exactly:':'Delete this dish only if it has no reviews. Type the dish name exactly:'}</p><input aria-label="Confirm dish name" placeholder={dishForm.name} value={confirmDish} onChange={e=>setConfirmDish(e.target.value)}/><button type="button" className="mm-danger" disabled={busy||confirmDish!==dishForm.name} onClick={deleteDish}>Delete dish</button></div>}
        </>}
      </div>
    </section>

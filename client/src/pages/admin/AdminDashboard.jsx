@@ -2,6 +2,7 @@ import {useCallback,useEffect,useState} from 'react';
 import ModuleLayout from '../../components/management/ModuleLayout';
 import RoleGate from '../../components/management/RoleGate';
 import {api,messageOf} from '../../components/management/api';
+import AdminDishes from './AdminDishes';
 
 function Dashboard({account}){
  const [stats,setStats]=useState({}),[restaurants,setRestaurants]=useState([]),[reports,setReports]=useState([]),[users,setUsers]=useState([]);
@@ -24,6 +25,7 @@ function Dashboard({account}){
   <div className="mm-stats"><div><b>{stats.pending??'—'}</b><span>Pending restaurants</span></div><div><b>{stats.reported??'—'}</b><span>Reported reviews</span></div><div><b>{stats.users??'—'}</b><span>Registered users</span></div><div><b>{stats.dishes??'—'}</b><span>Total dishes</span></div></div>
   <div className="mm-tabs" role="tablist" aria-label="Moderation sections">
     <button type="button" role="tab" aria-selected={tab==='restaurants'} onClick={()=>setTab('restaurants')}>Restaurants ({restaurants.length})</button>
+    <button type="button" role="tab" aria-selected={tab==='dishes'} onClick={()=>setTab('dishes')}>Dishes ({stats.dishes??'…'})</button>
     <button type="button" role="tab" aria-selected={tab==='reports'} onClick={()=>setTab('reports')}>Reported reviews ({reports.length})</button>
     <button type="button" role="tab" aria-selected={tab==='users'} onClick={()=>setTab('users')}>Users</button>
   </div>
@@ -33,6 +35,7 @@ function Dashboard({account}){
      <td><span className={`mm-pill ${r.isApproved?'green':'amber'}`}>{r.isApproved?'Approved':'Pending'}</span></td><td><button className="mm-button small" type="button" disabled={busy} onClick={()=>approve(r,!r.isApproved)}>{r.isApproved?'Unapprove':'Approve'}</button></td></tr>)}
    </tbody></table></div>{restaurants.length===0&&<p>No restaurant registrations yet.</p>}
   </section>}
+  {tab==='dishes'&&<AdminDishes onChanged={()=>load(query).catch(e=>setError(messageOf(e)))} notify={m=>{setStatus(m);setError('');}} fail={e=>{setError(messageOf(e));setStatus('');}}/>}
   {tab==='reports'&&<section className="mm-card"><h2>Reported reviews</h2><p className="mm-muted">Dismiss a false report or remove the offending review. Removal updates the dish rating.</p>
    {reports.length===0?<p>No reported reviews.</p>:reports.map(r=><article className="mm-report" key={r._id}><div><strong>{r.dish?.name||'Removed dish'}</strong> · {r.rating}/5 stars<p>{r.comment}</p><small>Reported for: {r.reportReason||'No reason provided'}</small><small>Posted by {r.user?.name||'Unknown'}</small></div><div className="mm-actions"><button type="button" className="mm-ghost" disabled={busy} onClick={()=>dismiss(r)}>Dismiss report</button><button type="button" className="mm-danger" disabled={busy} onClick={()=>removeReview(r)}>Remove review</button></div></article>)}
   </section>}

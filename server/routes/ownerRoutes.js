@@ -12,11 +12,15 @@ const { isId, asText, strings, url, invalid, safeAsync } = require('../utils/mod
 
 const router = express.Router();
 router.use(requireLogin, allowRoles('owner', 'admin'));
+// Admins have full access to every restaurant and dish; owners only to their own.
+const isAdmin = user => user.role === 'admin';
 const own = async (id, user) => {
   if (!isId(id)) return null;
   const r = await Restaurant.findById(id);
-  return r && String(r.owner) === String(user._id) ? r : null;
+  if (!r) return null;
+  return isAdmin(user) || String(r.owner) === String(user._id) ? r : null;
 };
+const escapeRegex = text => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const permittedDish = async (dishId, user) => {
   if (!isId(dishId)) return null;
   const d = await Dish.findById(dishId);
@@ -24,8 +28,9 @@ const permittedDish = async (dishId, user) => {
   return await own(String(d.restaurant), user) ? d : null;
 };
 
+const scope = user => isAdmin(user) ? {} : {owner:user._id};
 router.get('/overview', safeAsync(async (req,res) => {
-  const restaurants = await Restaurant.find({owner:req.account._id}).sort({createdAt:-1}).lean();
+  const restaurants = await Restaurant.find(scope(req.account)).populate('owner','name email').sort({createdAt:-1}).lean();
   const ids = restaurants.map(r=>r._id);
   const [dishCount, availableCount, reviewsCount] = await Promise.all([
     Dish.countDocuments({restaurant:{$in:ids}}),
@@ -35,21 +40,31 @@ router.get('/overview', safeAsync(async (req,res) => {
   res.json({ restaurants, stats:{restaurants:restaurants.length,dishes:dishCount,available:availableCount,reviews:reviewsCount} });
 }));
 router.get('/restaurants', safeAsync(async (req,res) => {
-  res.json({restaurants:await Restaurant.find({owner:req.account._id}).sort({createdAt:-1}).lean()});
+  res.json({restaurants:await Restaurant.find(scope(req.account)).populate('owner','name email').sort({createdAt:-1}).lean()});
+}));
+// Find dishes by name across the restaurants you may manage (admins: every restaurant).
+router.get('/dishes/search', safeAsync(async (req,res) => {
+  const q = asText(req.query.q,80);
+  if (q.length < 2) return res.json({dishes:[]});
+  const where = {name:{$regex:escapeRegex(q),$options:'i'}};
+  if (!isAdmin(req.account)) where.restaurant = {$in: await Restaurant.find({owner:req.account._id}).distinct('_id')};
+  const dishes = await Dish.find(where).populate('restaurant','name location').sort({name:1}).limit(30).lean();
+  res.json({dishes});
 }));
 router.post('/restaurants', safeAsync(async (req,res) => {
   const name = asText(req.body?.name,100), location = asText(req.body?.location,100);
   if (!name || !location) return invalid(res,'Restaurant name and location are required.');
   const logo = url(req.body.logoUrl);
   if (logo === null) return invalid(res,'Logo must be a valid http(s) or uploaded image URL.');
+  const admin = isAdmin(req.account);
   const restaurant = await Restaurant.create({owner:req.account._id, name, location,
     address:asText(req.body.address,200), description:asText(req.body.description,800), logoUrl:logo,
-    isApproved:false});
-  res.status(201).json({restaurant,message:'Restaurant submitted for admin approval.'});
+    isApproved:admin});
+  res.status(201).json({restaurant,message:admin?'Restaurant created.':'Restaurant submitted for admin approval.'});
 }));
 router.patch('/restaurants/:id', safeAsync(async (req,res) => {
   const restaurant=await own(req.params.id,req.account);
-  if(!restaurant) return res.status(404).json({message:'Restaurant not found in your account.'});
+  if(!restaurant) return res.status(404).json({message:isAdmin(req.account)?'Restaurant not found.':'Restaurant not found in your account.'});
   const updates={};
   for(const k of ['name','location','address','description']){
     if(Object.hasOwn(req.body||{},k)) updates[k]=asText(req.body[k],{name:100,location:100,address:200,description:800}[k]);
@@ -60,7 +75,7 @@ router.patch('/restaurants/:id', safeAsync(async (req,res) => {
     if(updates.logoUrl===null) return invalid(res,'Invalid logo URL.');
   }
   // Re-review substantive restaurant identity changes.
-  if(updates.name !== undefined || updates.location !== undefined || updates.address !== undefined){
+  if(!isAdmin(req.account) && (updates.name !== undefined || updates.location !== undefined || updates.address !== undefined)){
     updates.isApproved=false;
   }
   Object.assign(restaurant,updates);
@@ -135,7 +150,11 @@ router.delete('/dishes/:id', safeAsync(async(req,res)=>{
   const dish=await permittedDish(req.params.id,req.account);
   if(!dish)return res.status(404).json({message:'Dish not found in your restaurants.'});
   if(req.body?.confirmName!==dish.name)return invalid(res,'Type the dish name to confirm deletion.');
-  if(await Review.exists({dish:dish._id}))return res.status(409).json({message:'Dish has reviews. Mark unavailable instead to preserve customer reviews.'});
+  if(await Review.exists({dish:dish._id})){
+    // Owners keep customer reviews (they hide the dish instead); admins may remove a dish together with its reviews.
+    if(!isAdmin(req.account))return res.status(409).json({message:'Dish has reviews. Mark unavailable instead to preserve customer reviews.'});
+    await Review.deleteMany({dish:dish._id});
+  }
   await Collection.updateMany({dishes:dish._id},{$pull:{dishes:dish._id}});
   await dish.deleteOne();
   // If this was an imported reference item, remove the old mapping so it cannot point to a deleted document.

@@ -26,6 +26,19 @@ router.patch('/restaurants/:id/approval',safeAsync(async(req,res)=>{
   if(!restaurant)return res.status(404).json({message:'Restaurant not found.'});
   res.json({restaurant,message:restaurant.isApproved?'Restaurant approved.':'Restaurant hidden from public catalogue.'});
 }));
+// Every dish grouped by restaurant, for the admin "Dishes" tab. Editing and deleting reuse /api/owner/dishes/:id (admins may touch any dish).
+router.get('/dishes',safeAsync(async(req,res)=>{
+  const search=asText(req.query.search,80);
+  const dishWhere=search?{name:{$regex:search.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),$options:'i'}}:{};
+  const [restaurants,dishes]=await Promise.all([
+    Restaurant.find().select('name location isApproved').sort({name:1}).lean(),
+    Dish.find(dishWhere).sort({name:1}).limit(1500).lean()
+  ]);
+  const byRestaurant=new Map(restaurants.map(r=>[String(r._id),{...r,dishes:[]}]));
+  for(const d of dishes){const g=byRestaurant.get(String(d.restaurant));if(g)g.dishes.push(d);}
+  const groups=[...byRestaurant.values()].filter(g=>!search||g.dishes.length>0);
+  res.json({restaurants:groups});
+}));
 router.get('/reports',safeAsync(async(req,res)=>{
   const reviews=await Review.find({isReported:true}).sort({updatedAt:-1}).limit(200)
     .populate('user','name email isBanned').populate({path:'dish',select:'name restaurant',populate:{path:'restaurant',select:'name'}}).lean();
