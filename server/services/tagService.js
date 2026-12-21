@@ -1,12 +1,13 @@
 const Dish = require("../models/Dish");
 const DishTags = require("../models/DishTags");
+require("../models/Restaurant"); // registers the model so populate("restaurant") works when this runs on its own (scripts)
 const AppError = require("../utils/AppError");
 const gemini = require("./geminiService");
 
 // Generates (or refreshes) the open-ended tags for ONE dish and stores them in DishTags.
 // Teammates can optionally call this after saving a dish:  await tagDish(dish._id)
 const tagDish = async (dishId, { force = false } = {}) => {
-  const dish = await Dish.findById(dishId).lean();
+  const dish = await Dish.findById(dishId).populate("restaurant", "name description").lean();
   if (!dish) throw new AppError("Dish not found", 404);
 
   if (!force && (await DishTags.exists({ dish: dish._id, promptVersion: gemini.TAG_PROMPT_VERSION })))
@@ -40,3 +41,37 @@ const tagUntaggedDishes = async ({ limit = 50 } = {}) => {
 };
 
 module.exports = { tagDish, tagUntaggedDishes };
+
+// ---- Automatic tagging -----------------------------------------------------------------------------
+// New dishes (added by owners or imported) get their tags without anyone running a script:
+// shortly after the server starts, and then every few minutes, dishes with no current tags are tagged in small batches.
+// Only runs when a Gemini key exists. Turn it off with AUTO_TAG=false. Never changes Dish documents.
+let autoTimer = null;
+let running = false;
+let backoff = 0;
+
+const autoTagOnce = async (batch) => {
+  if (running) return;
+  if (backoff > 0) { backoff -= 1; return; }
+  running = true;
+  try {
+    const r = await tagUntaggedDishes({ limit: batch });
+    if (r.tagged || r.failed) console.log(`[tags] tagged ${r.tagged} dish(es)${r.failed ? `, ${r.failed} failed (will retry later)` : ""}`);
+    if (r.failed && !r.tagged) backoff = 4; // e.g. quota used up: pause a few rounds instead of hammering Gemini
+  } catch (err) {
+    console.error("[tags] automatic tagging stopped this round:", err.message);
+  } finally {
+    running = false;
+  }
+};
+
+const startAutoTagging = ({ batch = 10, everyMs = 3 * 60 * 1000 } = {}) => {
+  if (autoTimer || process.env.AUTO_TAG === "false" || !process.env.GEMINI_API_KEY || process.env.NODE_ENV === "test") return false;
+  setTimeout(() => autoTagOnce(batch), 15 * 1000).unref(); // first pass shortly after start
+  autoTimer = setInterval(() => autoTagOnce(batch), everyMs);
+  autoTimer.unref();
+  return true;
+};
+
+module.exports.startAutoTagging = startAutoTagging;
+module.exports.autoTagOnce = autoTagOnce;

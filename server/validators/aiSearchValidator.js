@@ -33,6 +33,8 @@ const cleanNumber = (v, min, max) => {
 // Anything unknown is dropped; throws if the input is not a JSON object at all.
 //   mainDish : the dish/food type asked for (REQUIRED to match in search)
 //   extras   : other food words (ingredient, taste, style) - used to rank, not to exclude
+//   vibeTags : the craving translated into tag-like words ("greasy but satisfying" -> fried, cheesy, rich, filling).
+//              Used to rank dishes by overlap with their tags; they only become required when nothing else was asked for.
 const sanitizeFilters = (raw) => {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("AI response is not a JSON object");
 
@@ -44,6 +46,7 @@ const sanitizeFilters = (raw) => {
     isFoodRelated: raw.isFoodRelated === true, // anything but a real `true` counts as "not food"
     mainDish: cleanPhrase(raw.mainDish),
     extras: cleanStrings(raw.extras),
+    vibeTags: cleanStrings(raw.vibeTags, 8),
     cuisine: cleanPhrase(raw.cuisine),
     // The Dish schema has no dietary field, so these are matched as text (tags/description).
     dietaryPreferences: cleanStrings(raw.dietaryPreferences, 4),
@@ -57,7 +60,7 @@ const sanitizeFilters = (raw) => {
 // Food gate helper: true if there is at least something concrete to search for.
 // Prevents "no filters" from returning the whole menu.
 const hasSearchableFilters = (f) =>
-  !!(f.mainDish || f.extras.length || f.cuisine || f.dietaryPreferences.length || f.spiceLevel.length ||
+  !!(f.mainDish || f.extras.length || (f.vibeTags || []).length || f.cuisine || f.dietaryPreferences.length || f.spiceLevel.length ||
      f.minPrice !== null || f.maxPrice !== null || f.minRating !== null);
 
 // Normal form of a craving, used as the Alias cache key.
@@ -86,7 +89,7 @@ const normalizePrices = (q) =>
 // Sanitises the tags Gemini writes for a dish (open-ended, but still cleaned and capped).
 const sanitizeDishTags = (raw) => {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("AI response is not a JSON object");
-  const tags = cleanStrings(raw.tags, 12);
+  const tags = cleanStrings(raw.tags, 16);
   if (!tags.length) throw new Error("AI returned no tags");
   return { tags, ingredients: cleanStrings(raw.ingredients, 10), synonyms: cleanStrings(raw.synonyms, 8) };
 };

@@ -334,8 +334,8 @@ test("WHOLE WORD: egg matches egg/eggs but not eggplant; plural typed matches si
 test("SINGULAR RULE: both prompts ask for singular forms and prompt versions were bumped", () => {
   assert.match(gemini.SEARCH_INSTRUCTION, /SINGULAR/);
   assert.match(gemini.TAG_INSTRUCTION, /SINGULAR/);
-  assert.equal(gemini.PROMPT_VERSION, "search-v4");
-  assert.equal(gemini.TAG_PROMPT_VERSION, "tags-v2");
+  assert.equal(gemini.PROMPT_VERSION, "search-v5");
+  assert.equal(gemini.TAG_PROMPT_VERSION, "tags-v3");
 });
 
 test("SINGULAR RULE: aliases from the old prompt version are ignored and re-asked", async () => {
@@ -415,4 +415,48 @@ test("VARIANTS: a multi-word phrase maps each word; unrelated words are not wide
   const q = JSON.stringify(buildMongoFilter({ ...base, mainDish: "barbeque chicken" }, ["barbeque chicken"]), (_k, v) => (v instanceof RegExp ? v.source : v));
   assert.match(q, /bbq\|barbeque\|barbecue/);
   assert.doesNotMatch(q, /kebab/);
+});
+
+
+// ---------------------------------------------------------------- vibe tags (feelings -> tag words)
+test("VIBE: vibeTags are sanitised (lowercase, capped, junk dropped) and count as something searchable", () => {
+  const f = sanitizeFilters({ isFoodRelated: true, vibeTags: ["Fried", "CHEESY!!", 5, "", "rich", "a", "x".repeat(60), "loaded", "filling", "crispy", "juicy", "sweet", "salty"] });
+  assert.deepEqual(f.vibeTags.slice(0, 3), ["fried", "cheesy", "rich"]);
+  assert.ok(f.vibeTags.length <= 8);
+  assert.equal(hasSearchableFilters(sanitizeFilters({ isFoodRelated: true, vibeTags: ["fried"] })), true);
+  assert.deepEqual(sanitizeFilters({ isFoodRelated: true }).vibeTags, []);
+});
+
+test("VIBE: a feeling with no dish name matches dishes by their generated tags and ranks the best overlap first", async () => {
+  const dishes = await h.Dish.find({ name: { $in: ["Spicy Cheese Pizza", "Creamy Pasta", "Naan"] } });
+  const byName = Object.fromEntries(dishes.map((d) => [d.name, d._id]));
+  await h.DishTags.create({ dish: byName["Spicy Cheese Pizza"], tags: ["fried", "cheesy", "rich", "comfort food"], promptVersion: gemini.TAG_PROMPT_VERSION });
+  await h.DishTags.create({ dish: byName["Creamy Pasta"], tags: ["rich"], promptVersion: gemini.TAG_PROMPT_VERSION });
+  stub({ vibeTags: ["fried", "cheesy", "rich", "comfort food"] });
+  const res = await search({ query: "something really greasy but satisfying" });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.foodRelated, true);
+  assert.equal(names(res)[0], "Spicy Cheese Pizza");
+  assert.ok(names(res).includes("Creamy Pasta"));
+  assert.ok(!names(res).includes("Naan"), "a dish with none of the vibe tags must not appear");
+});
+
+test("VIBE: with a named dish the vibe tags only rank, they never exclude", async () => {
+  stub({ mainDish: "paratha", vibeTags: ["crispy", "savory"] });
+  const res = await search({ query: "crispy paratha" });
+  assert.deepEqual(names(res).sort(), ["Egg Paratha", "Paratha Omelette"]);
+});
+
+test("VIBE: the search instruction explains vibeTags to the model", () => {
+  assert.match(gemini.SEARCH_INSTRUCTION, /vibeTags/);
+  assert.match(gemini.TAG_INSTRUCTION, /richness|greasy/);
+});
+
+test("TAGS: the tag prompt gets the restaurant name and sanitizeDishTags allows up to 16 tags", async () => {
+  const sent = [];
+  gemini.setClientForTests({ models: { generateContent: async (req) => { sent.push(req.contents); return { text: JSON.stringify({ tags: Array.from({ length: 20 }, (_, i) => "tag" + i), ingredients: [], synonyms: [] }) }; } } });
+  const dish = await h.Dish.findOne({ name: "Naan" });
+  const r = await tagDish(dish._id);
+  assert.match(sent[0], /Test Kitchen/);
+  assert.equal(r.tags.length, 16);
 });

@@ -42,6 +42,8 @@ mongoose.connect(process.env.MONGO_URI)
 
         app.listen(PORT, () => {
             console.log(`Server is running on port ${PORT}`);
+            // Gives newly added dishes their search tags automatically (needs GEMINI_API_KEY; AUTO_TAG=false turns it off).
+            if (require('./services/tagService').startAutoTagging()) console.log('[tags] automatic dish tagging is on');
         });
     })
     .catch(err => {

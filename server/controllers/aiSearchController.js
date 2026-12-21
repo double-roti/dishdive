@@ -22,7 +22,7 @@ const aiSearch = async (req, res, next) => {
     }
 
     const dishes = await searchDishes(filters, { query });
-    log(`${dishes.length} dish${dishes.length === 1 ? "" : "es"} (${JSON.stringify({ main: filters.mainDish, extras: filters.extras, maxPrice: filters.maxPrice })})`);
+    log(`${dishes.length} dish${dishes.length === 1 ? "" : "es"} (${JSON.stringify({ main: filters.mainDish, extras: filters.extras, vibe: filters.vibeTags, maxPrice: filters.maxPrice })})`);
     res.json({
       success: true,
       query,

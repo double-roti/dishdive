@@ -2,6 +2,7 @@
 const DishTags = require("../models/DishTags");
 require("../models/Restaurant"); // registers the model so populate("restaurant") works on its own
 const { normalizePhrase } = require("../validators/aiSearchValidator");
+const { weightedRating, getSiteAverage } = require("../utils/rating");
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -63,6 +64,8 @@ const requiredTerms = (f, query = "") => {
   if (f.extras.length) return f.extras;
   if (f.dietaryPreferences.length) return f.dietaryPreferences;
   if (f.cuisine) return [f.cuisine];
+  // Only a feeling was described ("something greasy but satisfying"): a dish must match at least one of the vibe tags.
+  if ((f.vibeTags || []).length) return f.vibeTags;
   return [];
 };
 
@@ -104,6 +107,9 @@ const scoreDish = (dish, gen, f, required) => {
     .join(" ").toLowerCase();
 
   let score = 0;
+  // Vibe tags (the craving translated into tag words) only RANK; each overlap adds a little, capped so it cannot dominate.
+  const vibes = (f.vibeTags || []).filter((t) => !required.includes(t));
+  score += Math.min(3, vibes.reduce((s, t) => s + (has(name, t) ? 0.75 : has(hay, t) ? 0.5 : 0), 0));
   if (f.mainDish) score += Math.max(0, ...required.map((t) => (has(name, t) ? 3 : has(hay, t) ? 1.5 : 0)));
   const soft = [...f.extras, ...f.dietaryPreferences, ...(f.cuisine ? [f.cuisine] : [])].filter((t) => !required.includes(t));
   for (const t of soft) score += has(name, t) ? 2 : has(hay, t) ? 1 : 0;
@@ -114,6 +120,7 @@ const scoreDish = (dish, gen, f, required) => {
 const searchDishes = async (filters, { query = "", limit = 20 } = {}) => {
   const required = requiredTerms(filters, query);
   const tagIds = await dishIdsByGeneratedTags(required);
+  const siteAvg = await getSiteAverage();
 
   const candidates = await Dish.find(buildMongoFilter(filters, required, tagIds))
     .populate("restaurant", "name location address")
@@ -129,7 +136,8 @@ const searchDishes = async (filters, { query = "", limit = 20 } = {}) => {
       const gen = { tags: g.tags || [], synonyms: g.synonyms || [], ingredients: g.ingredients || [] };
       return { d: { ...d, autoTags: gen.tags }, s: scoreDish(d, gen, filters, required) };
     })
-    .sort((a, b) => b.s - a.s || (b.d.avgRating || 0) - (a.d.avgRating || 0)) // best match first; rating only breaks ties
+    // best match first; the weighted rating (not the raw average) only breaks ties
+    .sort((a, b) => b.s - a.s || weightedRating(b.d.avgRating, b.d.reviewCount, siteAvg) - weightedRating(a.d.avgRating, a.d.reviewCount, siteAvg))
     .slice(0, limit)
     .map(({ d }) => d);
 };
