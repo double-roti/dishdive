@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import api from '../../axios';
 import { searchErrorMessage } from '../../context/authHelpers';
 import DishCard from '../../components/DishCard';
+import { siteAverageRating, weightedRating } from './dishHelpers';
 
 const COMPARE_KEY = 'dishdive.compare.ids';
 const AI_EXAMPLES = [
@@ -111,10 +112,12 @@ export default function FoodDiscoverPage() {
   );
 
   const shelves = useMemo(() => {
+    // Weighted rating: a single 5-star review cannot beat a dish with many reviews and a high average.
+    const siteAvg = siteAverageRating(dishes);
     const byTop = (arr) =>
       [...arr].sort(
         (a, b) =>
-          (b.avgRating || 0) - (a.avgRating || 0) ||
+          weightedRating(b, siteAvg) - weightedRating(a, siteAvg) ||
           (b.reviewCount || 0) - (a.reviewCount || 0)
       );
 
@@ -202,7 +205,8 @@ export default function FoodDiscoverPage() {
     });
 
     if (sort === 'rating') {
-      list.sort((a, b) => (b.avgRating || 0) - (a.avgRating || 0));
+      const siteAvg = siteAverageRating(dishes);
+      list.sort((a, b) => weightedRating(b, siteAvg) - weightedRating(a, siteAvg));
     } else if (sort === 'low') {
       list.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
     } else if (sort === 'high') {

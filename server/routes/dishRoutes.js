@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Dish = require('../models/Dish');
 const Restaurant = require('../models/Restaurant');
+const { weightedRating, getSiteAverage } = require('../utils/rating');
 
 const router = express.Router();
 
@@ -69,15 +70,28 @@ router.get('/', async (req, res) => {
     const sortOptions = {
       priceLow: { price: 1 },
       priceHigh: { price: -1 },
-      rating: { avgRating: -1 },
       newest: { createdAt: -1 }
     };
 
-    const dishes = await Dish.find(filters)
-      .populate('restaurant', 'name location address')
-      .sort(sortOptions[sort] || { createdAt: -1 })
-      .limit(250)
-      .lean();
+    let dishes;
+    if (sort === 'rating') {
+      // Weighted rating: one 5-star review must not beat 100 reviews averaging 4.6.
+      const [found, siteAvg] = await Promise.all([
+        Dish.find(filters).populate('restaurant', 'name location address').limit(1000).lean(),
+        getSiteAverage()
+      ]);
+      dishes = found
+        .map(d => ({ d, score: weightedRating(d.avgRating, d.reviewCount, siteAvg) }))
+        .sort((a, b) => b.score - a.score || (b.d.reviewCount || 0) - (a.d.reviewCount || 0))
+        .slice(0, 250)
+        .map(x => x.d);
+    } else {
+      dishes = await Dish.find(filters)
+        .populate('restaurant', 'name location address')
+        .sort(sortOptions[sort] || { createdAt: -1 })
+        .limit(250)
+        .lean();
+    }
 
     res.json({ dishes: dishes.map(formatDish) });
   } catch (error) {

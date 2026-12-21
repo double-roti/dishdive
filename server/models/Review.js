@@ -10,4 +10,14 @@ const reviewSchema = new mongoose.Schema({
   reportReason: { type: String, default: '' }
 }, { timestamps: true });
 
-module.exports = mongoose.model('Review', reviewSchema);
+// One review per person per dish, enforced by the database itself (parallel requests cannot sneak a second one in).
+reviewSchema.index({ user: 1, dish: 1 }, { unique: true });
+
+const Review = mongoose.models.Review || mongoose.model('Review', reviewSchema);
+
+// If old duplicate reviews already exist, MongoDB refuses to build the unique index. Say so instead of failing silently.
+Review.on('index', (err) => {
+  if (err) console.error('[reviews] could not build the one-review-per-user index (duplicate reviews exist?):', err.message);
+});
+
+module.exports = Review;

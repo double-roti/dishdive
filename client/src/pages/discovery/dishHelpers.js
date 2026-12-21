@@ -21,6 +21,27 @@ export function priceText(price, tags = []) {
   return `Rs. ${Number(price).toLocaleString('en-PK')}`;
 }
 
+// Weighted rating: a dish with one 5-star review must not outrank 100 reviews averaging 4.6.
+// score = (v*R + m*C) / (v+m)  (R = dish average, v = review count, C = site average, m = reviews needed to be trusted)
+const RATING_CONFIDENCE = 10;
+
+export function siteAverageRating(dishes) {
+  let sum = 0;
+  let n = 0;
+  for (const d of dishes) {
+    const v = Number(d.reviewCount) || 0;
+    sum += (Number(d.avgRating) || 0) * v;
+    n += v;
+  }
+  return n ? sum / n : 3.5;
+}
+
+export function weightedRating(dish, siteAvg) {
+  const v = Number(dish.reviewCount) || 0;
+  const r = Number(dish.avgRating) || 0;
+  return (v * r + RATING_CONFIDENCE * siteAvg) / (v + RATING_CONFIDENCE);
+}
+
 export function ratingText(rating, reviewCount) {
   if (!reviewCount) return 'Not rated yet';
   return `${Number(rating).toFixed(1)}/5 (${reviewCount} reviews)`;

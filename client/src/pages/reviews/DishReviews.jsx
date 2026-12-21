@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../../api/axios';
+import { useAuth } from '../../context/AuthContext';
 
 // Drag-and-drop usage on any Dish Detail page:
 // <DishReviews dishId={dish._id} onStatsChange={(stats) => ...} />
 export default function DishReviews({ dishId, onStatsChange }) {
+  // Guests (not logged in) can read reviews but cannot write, edit, delete or report them.
+  const { user, loading: authLoading } = useAuth();
+  const isLoggedIn = Boolean(user);
   const [reviews, setReviews] = useState([]);
   const [currentUserId, setCurrentUserId] = useState('');
   const [stats, setStats] = useState({ avgRating: 0, reviewCount: 0 });
@@ -186,8 +191,14 @@ export default function DishReviews({ dishId, onStatsChange }) {
         </dialog>
       )}
 
-      {/* Write a Review Form */}
-      {userAlreadyReviewed ? (
+      {/* Write a Review Form: only for logged-in users */}
+      {authLoading ? null : !isLoggedIn ? (
+        <p>
+          <em>
+            <Link to="/login">Log in</Link> or <Link to="/register">create an account</Link> to write a review.
+          </em>
+        </p>
+      ) : userAlreadyReviewed ? (
         <p><em>You have already reviewed this dish. Use Edit on your review below to update it.</em></p>
       ) : (
         <fieldset>
@@ -281,13 +292,13 @@ export default function DishReviews({ dishId, onStatsChange }) {
                       </>
                     )}
 
-                    {rev.isReported ? (
+                    {isLoggedIn && !isMine && (rev.isReported ? (
                       <small><em>(Reported: {rev.reportReason})</em></small>
                     ) : (
                       <button type="button" onClick={() => setReviewToReport(rev)}>
                         Report
                       </button>
-                    )}
+                    ))}
                   </p>
                 </div>
               )}
