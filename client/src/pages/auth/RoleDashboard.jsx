@@ -15,6 +15,8 @@ export default function RoleDashboard({ title, endpoint }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [probes, setProbes] = useState({});
+  // The role-check demo is a developer/viva tool: hidden for normal users, shown only at  ...?demo=1
+  const showDemo = new URLSearchParams(window.location.search).has("demo");
 
   useEffect(() => {
     api.get(endpoint).then((r) => setData(r.data)).catch((e) => setError(errorMessage(e)));
@@ -36,7 +38,7 @@ export default function RoleDashboard({ title, endpoint }) {
         {data?.restaurant && <p className="muted">Restaurant profile: <strong>{data.restaurant.name}</strong> · {data.dishCount} dish(es)</p>}
       </div>
 
-      <div className="card">
+      {showDemo && <div className="card">
         <h3>Backend authorization demo</h3>
         <p className="muted">Each button calls a real API route. The server answers 200 or 403 depending on your role.</p>
         {PROBES.map((p) => (
@@ -45,7 +47,7 @@ export default function RoleDashboard({ title, endpoint }) {
             <code>GET /api{p.path}</code> → <strong>{probes[p.path] || "not tried"}</strong>
           </p>
         ))}
-      </div>
+      </div>}
     </>
   );
 }

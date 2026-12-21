@@ -1,0 +1,38 @@
+/* One image shape for every dish card: 16:9 widescreen, photo cropped to fill (never stretched).
+   Loaded last (see App.jsx) so it wins over the older per-page rules. */
+.dd-food-card-media,
+.dd-container .dish img,
+.dd-container .dish .noimg,
+.dd-catalogue-page .menu-card .menu-photo,
+.dd-catalogue-page .menu-card:nth-child(3n+2) .menu-photo,
+.dd-catalogue-page .menu-card:nth-child(4n+3) .menu-photo,
+.dd-catalogue-page .menu-card-photo-trigger .menu-photo,
+.dd-catalogue-page .menu-card:nth-child(3n+2) .menu-card-photo-trigger .menu-photo,
+.dd-catalogue-page .menu-card:nth-child(4n+3) .menu-card-photo-trigger .menu-photo {
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding-top: 0 !important;
+}
+.dd-food-card-media img,
+.dd-container .dish img,
+.dd-catalogue-page .menu-card .menu-photo img {
+  object-fit: cover !important;
+}
+@media (max-width: 430px) {
+  .dd-catalogue-page .menu-card-photo-trigger .menu-photo { aspect-ratio: 16 / 9 !important; }
+}
+
+/* Dish detail page: the photo fills its whole box (no blank strip now the caption is gone). */
+.dd-detail-image-box { display: flex; }
+.dd-detail-image-box .dd-detail-main-image {
+  flex: 1;
+  height: auto;
+  max-height: none !important;
+  min-height: 420px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+@media (max-width: 900px) {
+  .dd-detail-image-box .dd-detail-main-image { aspect-ratio: 16 / 9; min-height: 0; }
+}

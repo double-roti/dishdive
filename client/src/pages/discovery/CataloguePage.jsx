@@ -4,7 +4,8 @@ import './cataloguePolish.css';
 import { dishImage } from './cataloguePhotoLibrary';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { catalogueRestaurants, catalogueDishes } from './catalogueData';
+import { catalogueRestaurants } from './catalogueData';
+import api from '../../axios';
 import './catalogue.css';
 
 const allSections = ['All', 'Starters', 'Main courses', 'Sides', 'Breakfast', 'Desserts', 'Drinks'];
@@ -17,16 +18,39 @@ function matchesSection(section, category) {
 }
 
 function FoodPhoto({ dish, large = false }) {
-  const local = dishImage(dish);
+  const local = dish.dbId ? (dish.image || '/images/catalogue-gallery/fallback.svg') : dishImage(dish);
   const [src, setSrc] = useState(local);
   useEffect(() => { setSrc(local); }, [local]);
   return (
     <div className={`menu-photo ${large ? 'is-large' : ''}`}>
       <img src={src} alt={`Illustrative photo: ${dish.name}`} loading="lazy"
         onError={() => { if (!src.endsWith('/fallback.svg')) setSrc('/images/catalogue-gallery/fallback.svg'); }} />
-      <span className="menu-photo-credit">Illustrative food photo</span>
     </div>
   );
+}
+
+// Restaurants and dishes added through the owner dashboard live in MongoDB, not in the curated list above.
+// Turn the ones that are NOT already in the curated list into the same restaurant -> section -> dish shape.
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const curatedNames = new Set(catalogueRestaurants.map(r => norm(r.name)));
+function buildDbRestaurants(dishes) {
+  const byName = new Map();
+  for (const d of dishes) {
+    const key = norm(d.restaurantName);
+    if (!key || curatedNames.has(key)) continue;
+    if (!byName.has(key)) {
+      byName.set(key, { id: `db-${key.replace(/ /g, '-')}`, name: d.restaurantName, area: d.restaurantLocation || '',
+        tag: 'Restaurant menu', summary: '', site: null, logo: null,
+        monogram: d.restaurantName.trim().slice(0, 2).toUpperCase(), sections: new Map() });
+    }
+    const r = byName.get(key);
+    const section = d.category || 'Menu';
+    if (!r.sections.has(section)) r.sections.set(section, []);
+    r.sections.get(section).push({ id: `db-${d._id}`, dbId: d._id, name: d.name, price: d.price, image: d.photos?.[0] || null,
+      description: d.description || '', category: section, restaurantId: r.id, restaurantName: r.name,
+      restaurantLocation: r.area, publishedMenuUrl: null });
+  }
+  return [...byName.values()].map(r => ({ ...r, sections: [...r.sections].map(([name, items]) => ({ name, items })) }));
 }
 
 function RestaurantMark({ r }) {
@@ -47,7 +71,7 @@ function MenuCard({ dish, selected, onToggle, onOpen }) {
       <p>{dish.description}</p>
       <div className="menu-card-actions">
         <button className="menu-link" onClick={() => onOpen(dish)} type="button">See dish ↗</button>
-        <label className="menu-compare-control"><input type="checkbox" checked={selected} onChange={() => onToggle(dish.id)}/> Compare</label>
+        {!dish.dbId && <label className="menu-compare-control"><input type="checkbox" checked={selected} onChange={() => onToggle(dish.id)}/> Compare</label>}
       </div>
     </div>
   </article>;
@@ -63,10 +87,17 @@ export default function CataloguePage() {
   useEffect(() => { saveCatalogueSelection(selected); }, [selected]);
   const [openDish, setOpenDish] = useState(null);
   const [notice, setNotice] = useState('');
+  const [dbRestaurants, setDbRestaurants] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    api.get('/dishes').then(res => { if (alive) setDbRestaurants(buildDbRestaurants(res.data.dishes || [])); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const restaurants = useMemo(() => [...catalogueRestaurants, ...dbRestaurants], [dbRestaurants]);
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return catalogueRestaurants.filter(r => restaurant === 'all' || r.id === restaurant).map(r => ({
+    return restaurants.filter(r => restaurant === 'all' || r.id === restaurant).map(r => ({
       ...r,
       sections:r.sections.map(s => ({
         ...s,
@@ -75,7 +106,7 @@ export default function CataloguePage() {
           .sort((a,b) => sort === 'low' ? (a.price ?? Infinity)-(b.price ?? Infinity) : sort === 'high' ? (b.price ?? -1)-(a.price ?? -1) : 0)
       })).filter(s => s.items.length > 0)
     })).filter(r => r.sections.length > 0);
-  }, [query, restaurant, category, sort]);
+  }, [restaurants, query, restaurant, category, sort]);
 
   const count = visible.reduce((n,r) => n + r.sections.reduce((m,s) => m + s.items.length,0),0);
 
@@ -98,7 +129,7 @@ export default function CataloguePage() {
     <div className="menu-topbar">
       <Link to="/discover">← Back to discovery</Link>
       <span>DISHDIVE · ISLAMABAD MENU EDITION</span>
-      <span>{catalogueRestaurants.length} restaurants / {catalogueDishes.length} dishes</span>
+      <span>{restaurants.length} restaurants / {restaurants.reduce((n, r) => n + r.sections.reduce((m, s) => m + s.items.length, 0), 0)} dishes</span>
     </div>
     <header className="menu-intro">
       <div>
@@ -116,12 +147,12 @@ export default function CataloguePage() {
     </header>
 
     <nav className="menu-restaurant-jump" aria-label="Jump to a restaurant">
-      {catalogueRestaurants.map(r => <a href={`#${r.id}`} key={r.id} onClick={() => setRestaurant('all')}>{r.name} <span>↗</span></a>)}
+      {restaurants.map(r => <a href={`#${r.id}`} key={r.id} onClick={() => setRestaurant('all')}>{r.name} <span>↗</span></a>)}
     </nav>
 
     <section className="menu-controls" aria-label="Catalogue filters">
       <label className="menu-search"><span>Search dishes</span><input type="search" placeholder="Try: cheese, brownie, burger, fries..." value={query} onChange={e => setQuery(e.target.value)}/></label>
-      <label><span>Restaurant</span><select value={restaurant} onChange={e => setRestaurant(e.target.value)}><option value="all">All restaurants</option>{catalogueRestaurants.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select></label>
+      <label><span>Restaurant</span><select value={restaurant} onChange={e => setRestaurant(e.target.value)}><option value="all">All restaurants</option>{restaurants.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select></label>
       <label><span>Sort</span><select value={sort} onChange={e => setSort(e.target.value)}><option value="recommended">Menu order</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
       <button className="menu-reset" onClick={() => {setQuery('');setRestaurant('all');setCategory('All');setSort('recommended');}}>Clear</button>
     </section>
@@ -134,12 +165,12 @@ export default function CataloguePage() {
     {visible.map(r => <section className="menu-restaurant" key={r.id} id={r.id}>
       <div className="menu-restaurant-heading">
         <div className="menu-restaurant-heading-main"><RestaurantMark r={r}/><div><span className="menu-restaurant-tag">RESTAURANT MENU</span><h2>{r.name}</h2><p>{r.tag} <span aria-hidden="true">·</span> {r.area}</p></div></div>
-        <a href={r.site} target="_blank" rel="noopener noreferrer" className="menu-restaurant-website">Published menu ↗</a>
+        {r.site && <a href={r.site} target="_blank" rel="noopener noreferrer" className="menu-restaurant-website">Published menu ↗</a>}
       </div>
       <div className="menu-restaurant-note"><span>{r.summary}</span><span>{r.sections.reduce((sum,s)=>sum+s.items.length,0)} dishes</span></div>
       {r.sections.map(s => <div className="menu-course" key={`${r.id}-${s.name}`}>
         <div className="menu-course-heading"><div><span className="menu-course-rule"/><h3>{s.name}</h3></div><span>{s.items.length} dishes</span></div>
-        <div className="menu-masonry">{s.items.map((dish,i) => <MenuCard key={dish.id} dish={dish} selected={selected.includes(dish.id)} onToggle={toggle} onOpen={setOpenDish}/>)}</div>
+        <div className="menu-masonry">{s.items.map((dish,i) => <MenuCard key={dish.id} dish={dish} selected={selected.includes(dish.id)} onToggle={toggle} onOpen={d => (d.dbId ? navigate(`/dishes/${d.dbId}`) : setOpenDish(d))}/>)}</div>
       </div>)}
     </section>)}
     <div className="menu-disclaimer">This is a student-built menu-discovery prototype, not an ordering service or an official partnership. Menu names and snapshot prices are based on publicly listed menus; availability and prices can vary. Cards show local illustrative food photographs matched by dish type. Photos may differ from the restaurant serving or plating. Published photos remain property of their publishers. Visit the linked restaurant menus for current details.</div>

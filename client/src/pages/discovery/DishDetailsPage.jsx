@@ -4,7 +4,6 @@ import api from '../../axios';
 import {
   dishPhoto,
   imageFallback,
-  isDemoPhoto,
   priceText,
   ratingText,
 } from './dishHelpers';
@@ -52,11 +51,6 @@ export default function DishDetailsPage() {
             onError={imageFallback}
             alt={dish.name}
           />
-          {isDemoPhoto(dish) && (
-            <p className="dd-photo-disclaimer">
-              Illustrative food photograph for preview.
-            </p>
-          )}
         </section>
 
         <section className="dd-detail-content">

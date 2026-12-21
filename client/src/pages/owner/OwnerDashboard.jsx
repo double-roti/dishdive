@@ -93,7 +93,7 @@ function Dashboard({account}) {
        </form>
        {current&&<div className="mm-danger-zone"><h4>Restaurant settings</h4><button type="button" className="mm-ghost" onClick={()=>editRestaurant(current)}>Edit selected restaurant</button><p className="mm-muted">Delete an empty restaurant only. Type its exact name to confirm.</p><input aria-label="Confirm restaurant name" placeholder={current.name} value={confirmRestaurant} onChange={e=>setConfirmRestaurant(e.target.value)}/><button type="button" className="mm-danger" disabled={busy||confirmRestaurant!==current.name} onClick={deleteRestaurant}>Delete restaurant</button></div>}
      </div>
-     <div className="mm-card"><div className="mm-card-heading"><h2>Dish & menu CRUD</h2><span>{current?.name||'Select a restaurant'}</span></div>
+     <div className="mm-card"><div className="mm-card-heading"><h2>Dish Menu</h2><span>{current?.name||'Select a restaurant'}</span></div>
        {!current?<p className="mm-muted">Create or choose a restaurant to manage its menu.</p>:<>
          <p className="mm-muted">Menu: {dishes.length} dishes. New restaurants must be approved by an admin before they appear in public discovery.</p>
          <div className="mm-dishes">{dishes.map(d=><article key={d._id} className="mm-dish-row">

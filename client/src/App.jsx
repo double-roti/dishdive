@@ -33,6 +33,7 @@ import CravingSearch from './pages/ai/CravingSearch';
 
 // Collections
 import MyCollections from './pages/collections/MyCollections';
+import './styles/cardImages.css'; // keep LAST of the style imports: 16:9 images on every dish card
 
 const dashboard = (role, title, endpoint) => (
   <ProtectedRoute roles={[role]}>
