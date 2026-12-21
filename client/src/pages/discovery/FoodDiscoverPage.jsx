@@ -126,7 +126,8 @@ export default function FoodDiscoverPage() {
         id: 'top-rated',
         eyebrow: 'CROWD FAVORITES',
         title: 'Top Rated Dishes',
-        items: byTop(dishes.filter((d) => (d.avgRating || 0) > 0)).slice(0, 4),
+        // Only dishes with real reviews qualify: an average without any reviews behind it is not a rating.
+        items: byTop(dishes.filter((d) => (d.reviewCount || 0) > 0 && (d.avgRating || 0) > 0)).slice(0, 4),
       },
       {
         id: 'burgers',
